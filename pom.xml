@@ -5,4 +5,10 @@
   <version>0.0.1</version>
   <name>org.openmarkov.io.elvira</name>
   <description>Elvira parser and writer</description>
+  <dependencies>
+  	<dependency>
+  		<groupId>org.openmarkov</groupId>
+  		<artifactId>org.openmarkov.core</artifactId>
+  	</dependency>
+  </dependencies>
 </project>
