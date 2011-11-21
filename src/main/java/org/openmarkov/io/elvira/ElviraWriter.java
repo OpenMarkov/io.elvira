@@ -1,4 +1,4 @@
-package openmarkov.io.networks.elvira2;
+package org.openmarkov.io.elvira;
 
 import java.io.FileWriter;
 import java.io.IOException;
@@ -6,10 +6,10 @@ import java.io.PrintWriter;
 import java.util.ArrayList;
 import java.util.HashMap;
 
-import openmarkov.exceptions.NotEnoughMemoryException;
-import openmarkov.exceptions.WriterException;
-import openmarkov.graphs.Node;
-import openmarkov.io.networks.Writer;
+import org.openmarkov.core.exception.NotEnoughMemoryException;
+import org.openmarkov.core.exception.WriterException;
+import org.openmarkov.core.model.graph.Node;
+import org.openmarkov.core.io.ProbNetWriter;
 import openmarkov.networks.NodeType;
 import openmarkov.networks.ProbNet;
 import openmarkov.networks.ProbNode;

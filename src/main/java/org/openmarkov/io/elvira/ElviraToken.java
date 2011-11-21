@@ -1,9 +1,4 @@
-package openmarkov.io.networks.elvira2;
-
-import java.util.ArrayList;
-
-import openmarkov.networks.State;
-
+package org.openmarkov.io.elvira;
 
 /** A token represents an identifier or a reserved word or a number. */
 public class ElviraToken {

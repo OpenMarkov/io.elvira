@@ -6,11 +6,10 @@ import java.io.PrintWriter;
 
 import org.openmarkov.core.exception.NotEnoughMemoryException;
 import org.openmarkov.core.exception.WriterException;
-import org.openmarkov.core.io.InputOutput;
+import org.openmarkov.core.io.ProbNetWriter;
 import org.openmarkov.core.model.network.EvidenceCase;
 import org.openmarkov.core.model.network.Finding;
 import org.openmarkov.core.model.network.Variable;
-
 
 // TODO Limpiar y documentar esta clase
 // TODO Ver si se puede eliminar la clase WriterException

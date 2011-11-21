@@ -1,38 +1,37 @@
-package openmarkov.io.networks.elvira2;
+package org.openmarkov.io.elvira;
 
 import java.io.FileNotFoundException;
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.HashMap;
 
-import openmarkov.exceptions.ConstraintViolationException;
-import openmarkov.exceptions.NotEnoughMemoryException;
-import openmarkov.exceptions.ParserException;
-import openmarkov.exceptions.ProbNodeNotFoundException;
-import openmarkov.io.networks.Reader;
-import openmarkov.networks.NodeType;
-import openmarkov.networks.ProbNet;
-import openmarkov.networks.ProbNode;
-import openmarkov.networks.State;
-import openmarkov.networks.UtilityCombinationFunction;
-import openmarkov.networks.Variable;
-import openmarkov.networks.VariableType;
-import openmarkov.networks.constraints.CEConstraint;
-import openmarkov.networks.constraints.compound.BNConstraint;
-import openmarkov.networks.constraints.compound.IDConstraint;
-import openmarkov.networks.potentials.Potential;
-import openmarkov.networks.potentials.PotentialRole;
-import openmarkov.networks.potentials.TablePotential;
-import openmarkov.networks.potentials.canonical.ICIModel;
-import openmarkov.networks.potentials.canonical.ICIPotential;
-import openmarkov.networks.potentials.canonical.MaxPotential;
-import openmarkov.networks.potentials.canonical.MinPotential;
-import openmarkov.networks.potentials.operations.DiscretePotentialOperations;
+import org.openmarkov.core.exception.ConstraintViolationException;
+import org.openmarkov.core.exception.NotEnoughMemoryException;
+import org.openmarkov.core.exception.ParserException;
+import org.openmarkov.core.exception.ProbNodeNotFoundException;
+import org.openmarkov.core.io.ProbNetReader;
+import org.openmarkov.core.model.network.NodeType;
+import org.openmarkov.core.model.network.ProbNet;
+import org.openmarkov.core.model.network.ProbNode;
+import org.openmarkov.core.model.network.State;
+import org.openmarkov.core.model.network.UtilityCombinationFunction;
+import org.openmarkov.core.model.network.Variable;
+import org.openmarkov.core.model.network.VariableType;
+import org.openmarkov.core.model.network.potential.Potential;
+import org.openmarkov.core.model.network.potential.PotentialRole;
+import org.openmarkov.core.model.network.potential.TablePotential;
+import org.openmarkov.core.model.network.potential.canonical.ICIModel;
+import org.openmarkov.core.model.network.potential.canonical.ICIPotential;
+import org.openmarkov.core.model.network.potential.canonical.MaxPotential;
+import org.openmarkov.core.model.network.potential.canonical.MinPotential;
+import org.openmarkov.core.model.network.potential.operation.DiscretePotentialOperations;
+import org.openmarkov.core.model.network.type.BayesianNetworkType;
+import org.openmarkov.core.model.network.type.InfluenceDiagramType;
 
 
 /** Reads a probabilistic network in Elvira format and builds a 
  *  <code>ProbNet</code> */
-public class ElviraParser implements Reader {
+public class ElviraParser implements ProbNetReader {
 
 	// Attributes
 	private static ElviraParser parser = null;
@@ -79,22 +78,38 @@ public class ElviraParser implements Reader {
 		return parser;
 	}
 	
-	@Override
-	public ProbNet loadProbNet(String fileName) throws IOException, 
-			ParserException, NotEnoughMemoryException, 
-			ProbNodeNotFoundException, ConstraintViolationException {
+	public ProbNet loadProbNet(String fileName) throws ParserException {
 		this.fileName = fileName;
-		scanner.initializeScanner(fileName);
+		try {
+			scanner.initializeScanner(fileName);
+		} catch (FileNotFoundException e) {
+			throw new ParserException("File: " + fileName +" not found.");
+		}
 		// Load probNet
 		probNet = new ProbNet();
-		getConstraints();
-		ElviraToken token = getGeneralInfo();
-		
-		token = getNodes(token);
-		if (token.getReservedWord() == ReservedWord.LINK) {
-			token = getLinks(token);
+		try {
+			getConstraints();
+		} catch (IOException e) {
+			throw new ParserException("General input/output error reading " +
+					"the constraints of the probablistic network: " + fileName);
 		}
-		getPotentials(token);
+		ElviraToken token;
+		try {
+			token = getGeneralInfo();
+			if (token.getReservedWord() == ReservedWord.LINK) {
+				token = getLinks(token);
+			}
+			getPotentials(token);
+			
+		} catch (IOException e) {
+			throw new ParserException("Error reading general information in :" +
+					fileName + ".");
+		} catch (ProbNodeNotFoundException e) {
+			throw new ParserException("Error reading:" + fileName + 
+					", node not found.");
+		} catch (NotEnoughMemoryException e) {
+			throw new ParserException("Not enough memory.");
+		}
 		
 		addSubPotentials(); // Only for canonical models
 
@@ -105,34 +120,19 @@ public class ElviraParser implements Reader {
 	 *  associate that constraint to <code>probNet</code> 
 	 * @throws ParserException 
 	 * @throws IOException */
-	private void getConstraints() throws IOException, ParserException {
+	private void getConstraints() throws ParserException {
 		ElviraToken token = scanner.getNextToken();
 		if (token.getTokenType() != TokenType.RESERVED) {
 			throw new ParserException("No probNet type.");
 		}
 		if (token.getReservedWord() == ReservedWord.BNET) {
-			/*probNet.getPNESupport().addConstraint(
-					(PNConstraint)BNConstraint.getUniqueInstance(), true);
-			probNet.properties.put("BayesNet", probNet);
-			probNet.properties.put("Name", token.getStringValue1());*/
-			probNet.setNetworkTypeConstraint(
-					BNConstraint.getUniqueInstance());
+			probNet.setNetworkType(BayesianNetworkType.getUniqueInstance());
 			probNet.setName(token.getStringValue1());
 		} else if (token.getReservedWord() == ReservedWord.IDIAGRAM) {
-			/*probNet.getPNESupport().addConstraint(
-					(PNConstraint)IDConstraint.getUniqueInstance(), true);
-			probNet.properties.put("InfluenceDiagram", probNet);
-			probNet.properties.put("Name", token.getStringValue1());*/
-			probNet.setNetworkTypeConstraint(
-					IDConstraint.getUniqueInstance());
+			probNet.setNetworkType(InfluenceDiagramType.getUniqueInstance());
 			probNet.setName(token.getStringValue1());
 		} else if (token.getReservedWord() == ReservedWord.IDIAGRAMSV) {
-			/*probNet.getPNESupport().addConstraint(
-					(PNConstraint)IDConstraint.getUniqueInstance(), true);
-			probNet.properties.put("InfluenceDiagramSV", probNet);
-			probNet.properties.put("Name", token.getStringValue1());*/
-			probNet.setNetworkTypeConstraint(
-					IDConstraint.getUniqueInstance());
+			probNet.setNetworkType(InfluenceDiagramType.getUniqueInstance());
 			probNet.setName(token.getStringValue1());
 		} else {
 			throw new ParserException("ProbNet type not recognized.");

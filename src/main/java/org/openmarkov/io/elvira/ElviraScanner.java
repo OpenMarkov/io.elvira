@@ -1,4 +1,4 @@
-package openmarkov.io.networks.elvira2;
+package org.openmarkov.io.elvira;
 
 import java.io.FileNotFoundException;
 import java.io.FileReader;
@@ -6,7 +6,7 @@ import java.io.IOException;
 import java.io.StreamTokenizer;
 import java.util.ArrayList;
 
-import openmarkov.exceptions.ParserException;
+import org.openmarkov.core.exception.ParserException;
 
 
 /** Reads a Elvira file and generates tokens.
@@ -71,7 +71,7 @@ public class ElviraScanner {
 	
 	/** @return <code>ElviraToken</code> 
 	 * @throws IOException */
-	public ElviraToken getNextToken() throws IOException, ParserException {
+	public ElviraToken getNextToken() throws ParserException, IOException {
 		ReservedWord reservedWord = readNextToken(streamTokenizer);
 		if (reservedWord != null) { // Is a reserved word
 			if ((reservedWord == ReservedWord.IDIAGRAM) || 
