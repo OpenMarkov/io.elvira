@@ -239,27 +239,6 @@ public class ElviraToken {
 	/** @param token. <code>ElviraToken</code>
 	 * @return boolean */
 	public boolean sameToken(ElviraToken token) {
-		boolean equalBoolean = 
-			((token.isBoolean == isBoolean == true) && 
-				(token.getBooleanValue() == booleanValue));
-		boolean equalDouble = 
-			((token.isDouble == isDouble == true) && 
-				(token.getDoubleValue() == doubleValue));
-		boolean equalIdentifier = 
-			((token.isIdentifier == isIdentifier == true) &&
-				(token.identifierString.contentEquals(identifierString)));
-		boolean equalInteger = 
-			((token.isInteger == isInteger == true) && 
-				(token.integerValue == integerValue));
-		boolean equalReservedWord = 
-			((token.isReservedWord == isReservedWord == true) && 
-				(token.reservedWord == reservedWord));
-		boolean equalStringValue1 = 
-			((token.stringValue1 != null) && (stringValue1 !=null) && 
-				(stringValue1.contentEquals(stringValue1)));
-		boolean equalStringValue2 = 
-			((token.stringValue2 != null) && (stringValue2 !=null) && 
-				(stringValue2.contentEquals(stringValue2)));
 		boolean equalStringList;
 		equalStringList = ((token.stringListValue == stringListValue) && 
 				(stringListValue == null));

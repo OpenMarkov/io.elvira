@@ -1,4 +1,4 @@
-package openmarkov.io.networks.elvira2;
+package org.openmarkov.io.elvira;
 
 import java.io.Serializable;
 

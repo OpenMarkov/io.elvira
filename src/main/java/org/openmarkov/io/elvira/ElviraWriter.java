@@ -10,30 +10,30 @@ import org.openmarkov.core.exception.NotEnoughMemoryException;
 import org.openmarkov.core.exception.WriterException;
 import org.openmarkov.core.model.graph.Node;
 import org.openmarkov.core.io.ProbNetWriter;
-import openmarkov.networks.NodeType;
-import openmarkov.networks.ProbNet;
-import openmarkov.networks.ProbNode;
-import openmarkov.networks.State;
-import openmarkov.networks.Variable;
-import openmarkov.networks.VariableType;
-import openmarkov.networks.constraints.compound.BNConstraint;
-import openmarkov.networks.constraints.compound.IDConstraint;
-import openmarkov.networks.constraints.compound.NetworkTypeConstraint;
-import openmarkov.networks.potentials.Potential;
-import openmarkov.networks.potentials.TablePotential;
-import openmarkov.networks.potentials.operations.DiscretePotentialOperations;
+import org.openmarkov.core.model.network.NodeType;
+import org.openmarkov.core.model.network.ProbNet;
+import org.openmarkov.core.model.network.ProbNode;
+import org.openmarkov.core.model.network.State;
+import org.openmarkov.core.model.network.Variable;
+import org.openmarkov.core.model.network.VariableType;
+import org.openmarkov.core.model.network.potential.Potential;
+import org.openmarkov.core.model.network.potential.TablePotential;
+import org.openmarkov.core.model.network.potential.operation.DiscretePotentialOperations;
+import org.openmarkov.core.model.network.type.BayesianNetworkType;
+import org.openmarkov.core.model.network.type.InfluenceDiagramType;
+import org.openmarkov.core.model.network.type.NetworkType;
 
 
 
 /** This class writes a <code>ProbNet</code> in elvira format. */
-public class ElviraWriter implements Writer {
+public class ElviraWriter implements ProbNetWriter {
 
 	// Attributes
 	/**
 	 * Attribute that points to the unique instance of this object (singleton
 	 * pattern)
 	 */
-	protected static Writer writer = null;
+	protected static ProbNetWriter writer = null;
 
 	// Constructor
 	/** Private constructor (singleton pattern) */
@@ -46,7 +46,7 @@ public class ElviraWriter implements Writer {
 	 * 
 	 * @return <code>Reader</code>
 	 */
-	public static Writer getUniqueInstance() {
+	public static ProbNetWriter getUniqueInstance() {
 		if (writer == null) {
 			writer = new ElviraWriter();
 		}
@@ -64,15 +64,24 @@ public class ElviraWriter implements Writer {
 	 * @throws NotEnoughMemoryException 
 	 */
 	public void writeProbNet(String netName, ProbNet probNet)
-			throws IOException, NotEnoughMemoryException, WriterException {
+			throws WriterException {
 		if (probNet.additionalProperties.get("hasElviraProperties") == null) {
 			generateElviraProperties(probNet);
 		}
 		FileWriter writer;
 		PrintWriter out;
-		writer = new FileWriter(netName);
+		try {
+			writer = new FileWriter(netName);
+		} catch (IOException e) {
+			throw new WriterException("Can not create file " + netName + ".");
+		}
 		out = new PrintWriter(writer);
-		writeElviraNetwork(out, probNet);
+		try {
+			writeElviraNetwork(out, probNet);
+		} catch (NotEnoughMemoryException e) {
+			throw new WriterException("Not enough memory writing file " + 
+					netName + ".");
+		}
 		out.close();
 	}
 
@@ -94,15 +103,9 @@ public class ElviraWriter implements Writer {
 		writeElviraRelations(out, probNet);
 	}
 
-	/**
-	 * @param out
-	 *            <code>PrintWriter</code>
-	 * @param infoNet
-	 *            <code>InfoNet</code>
-	 * @throws WriterException
-	 */
-	/*private void writeElviraPreamble(PrintWriter out,
-			HashMap<String, Object> infoNet) throws WriterException {*/
+	/** @param out. <code>PrintWriter</code>
+	 * @param infoNet. <code>InfoNet</code>
+	 * @throws WriterException */
 	private void writeElviraPreamble(PrintWriter out,
 				ProbNet probNet) throws WriterException {	
 		// preamble comment
@@ -110,29 +113,16 @@ public class ElviraWriter implements Writer {
 		out.println("//	   Elvira format");
 		out.println();
 
-		// bnet or influence diagram
 		//Object object = infoNet.get("InfluenceDiagram");
-		NetworkTypeConstraint networkTypeConstraint = probNet.
-		getNetworkTypeConstraint(); 
+		NetworkType networkType = probNet.getNetworkType();
 		
-		/*if (object != null) {
+		if (networkType instanceof InfluenceDiagramType){
 			out.print("idiagram ");
-		} else {
-			object = infoNet.get("BayesNet");
-			if (object != null) {
+		} else if (networkType instanceof BayesianNetworkType){
 				out.print("bnet ");
 			} else {
-				throw new WriterException("Network type unknown",
-						new Throwable("neither Bayesian or IDiagram networks"));
-			}
-		}*/
-		if (networkTypeConstraint instanceof IDConstraint){
-			out.print("idiagram ");
-		}else if (networkTypeConstraint instanceof BNConstraint){
-				out.print("bnet ");
-			} else {
-				throw new WriterException("Network type unknown",
-						new Throwable("neither Bayesian or IDiagram networks"));
+				throw new WriterException("Network type unknown: " + 
+						"neither Bayesian or IDiagram.");
 		}
 		
 		out.print('"');
@@ -267,17 +257,6 @@ public class ElviraWriter implements Writer {
 			}
 
 			out.println(") {");
-
-			// TODO Sacar esto de AdditionalProperties
-/*			// write title
-			String title = probNode.title;
-			if (title != null) {
-				out.print("title = ");
-				out.print('"');
-				out.print(title);
-				out.print('"');
-				out.println(';');
-			}*/
 
 			// write comment
 			//hay dos tipos de comentarios para un nodo (de definición y de 
@@ -514,42 +493,20 @@ public class ElviraWriter implements Writer {
 		out.println();
 	}
 
-	/**
-	 * Generate a <code>HashMap</code> with the <code>probNet</code> adittionalProperties
-	 * to write in a elvira format file.
-	 */
+	/** Generate a <code>HashMap</code> with the <code>probNet</code> 
+	 * adittionalProperties to write in a elvira format file.
+	 * @param probNet. <code>ProbNet</code> */
 	private void generateElviraProperties(ProbNet probNet) {
 		HashMap<Object, Object> elviraNetworkProperties = new HashMap<Object, Object>();
-		//String[] defaultNodeStates = null;
 		elviraNetworkProperties.put("ProbNet", probNet);
-		//changed by mpalacios
-		/*
-		if (probNet.properties != null) { // get the probNet name.
-			String name = (String) probNet.properties.get("Name");
-			if (name != null) {
-				// If it is a file, eliminate the path and the extension
-				int endOfName = name.lastIndexOf('.');
-				name = name.substring(name.lastIndexOf('/') + 1,
-						endOfName == -1 ? name.length() : endOfName);
-				elviraNetworkProperties.put("Name", name);
-			}
-			defaultNodeStates = (String[]) probNet.properties
-					.get("DefaultNodeStates");
-			if (defaultNodeStates == null) {
-				defaultNodeStates = new String[] { "present", "absent" };
-			}
-			elviraNetworkProperties.put("DefaultNodeStates", defaultNodeStates);
-		} else {
-			defaultNodeStates = new String[] { "present", "absent" };
-			elviraNetworkProperties.put("DefaultNodeStates", defaultNodeStates);
-		}
-		*/
 		elviraNetworkProperties.put("Name", probNet.getName());
 		elviraNetworkProperties.put("DefaulNodeStates", probNet.getDefaultStates());
 		
-		if (probNet.hasConstraint(BNConstraint.class)) {
+		@SuppressWarnings("rawtypes")
+		Class networkTypeClass = probNet.getNetworkType().getClass();
+		if (networkTypeClass == BayesianNetworkType.class) {
 			elviraNetworkProperties.put("BayesNet", probNet);
-		} else if (probNet.hasConstraint(IDConstraint.class)) {
+		} else if (networkTypeClass == InfluenceDiagramType.class) {
 			elviraNetworkProperties.put("InfluenceDiagram", probNet);
 		}
 		

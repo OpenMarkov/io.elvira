@@ -10,7 +10,6 @@ import org.openmarkov.core.exception.NotEnoughMemoryException;
 import org.openmarkov.core.exception.ParserException;
 import org.openmarkov.core.exception.ProbNodeNotFoundException;
 import org.openmarkov.core.io.ProbNetReader;
-import org.openmarkov.core.model.network.NodeType;
 import org.openmarkov.core.model.network.ProbNet;
 import org.openmarkov.core.model.network.ProbNode;
 import org.openmarkov.core.model.network.State;
@@ -27,7 +26,6 @@ import org.openmarkov.core.model.network.potential.canonical.MinPotential;
 import org.openmarkov.core.model.network.potential.operation.DiscretePotentialOperations;
 import org.openmarkov.core.model.network.type.BayesianNetworkType;
 import org.openmarkov.core.model.network.type.InfluenceDiagramType;
-
 
 /** Reads a probabilistic network in Elvira format and builds a 
  *  <code>ProbNet</code> */
@@ -54,8 +52,6 @@ public class ElviraParser implements ProbNetReader {
 	 *  sub-potentials. */
 	private HashMap<String, TablePotential> subPotentials;
 
-	private boolean continuousVariable;
-	
 	// Constructor
 	/** @param scanner. <code>ElviraScanner</code>  */
 	private ElviraParser(ElviraScanner scanner) {
@@ -87,12 +83,7 @@ public class ElviraParser implements ProbNetReader {
 		}
 		// Load probNet
 		probNet = new ProbNet();
-		try {
-			getConstraints();
-		} catch (IOException e) {
-			throw new ParserException("General input/output error reading " +
-					"the constraints of the probablistic network: " + fileName);
-		}
+		getConstraints();
 		ElviraToken token;
 		try {
 			token = getGeneralInfo();
@@ -121,21 +112,33 @@ public class ElviraParser implements ProbNetReader {
 	 * @throws ParserException 
 	 * @throws IOException */
 	private void getConstraints() throws ParserException {
-		ElviraToken token = scanner.getNextToken();
+		ElviraToken token;
+		try {
+			token = scanner.getNextToken();
+		} catch (IOException e) {
+			throw new ParserException("Problem reading constraints.");
+		}
 		if (token.getTokenType() != TokenType.RESERVED) {
 			throw new ParserException("No probNet type.");
 		}
-		if (token.getReservedWord() == ReservedWord.BNET) {
-			probNet.setNetworkType(BayesianNetworkType.getUniqueInstance());
-			probNet.setName(token.getStringValue1());
-		} else if (token.getReservedWord() == ReservedWord.IDIAGRAM) {
-			probNet.setNetworkType(InfluenceDiagramType.getUniqueInstance());
-			probNet.setName(token.getStringValue1());
-		} else if (token.getReservedWord() == ReservedWord.IDIAGRAMSV) {
-			probNet.setNetworkType(InfluenceDiagramType.getUniqueInstance());
-			probNet.setName(token.getStringValue1());
-		} else {
-			throw new ParserException("ProbNet type not recognized.");
+		try {
+			if (token.getReservedWord() == ReservedWord.BNET) {
+				probNet.setNetworkType(BayesianNetworkType.getUniqueInstance());
+				probNet.setName(token.getStringValue1());
+			} else if (token.getReservedWord() == ReservedWord.IDIAGRAM) {
+				probNet.setNetworkType(
+						InfluenceDiagramType.getUniqueInstance());
+				probNet.setName(token.getStringValue1());
+			} else if (token.getReservedWord() == ReservedWord.IDIAGRAMSV) {
+				probNet.setNetworkType(
+						InfluenceDiagramType.getUniqueInstance());
+				probNet.setName(token.getStringValue1());
+			} else {
+				throw new ParserException("ProbNet type not recognized.");
+			}
+		} catch (ConstraintViolationException e) {
+			throw new ParserException("ProbNet violates exception " + 
+					e.toString());
 		}
 	}
 
@@ -177,160 +180,6 @@ public class ElviraParser implements ProbNetReader {
 			token = scanner.getNextToken();
 			reservedWord = token.getReservedWord();
 		}
-		return token;
-	}
-
-	/** Reads nodes (variables)
-	 * @param token. <code>ElviraToken</code> 
-	 * @throws ParserException
-	 * @throws IOException 
-	 * @throws ConstraintViolationException */
-	private ElviraToken getNodes(ElviraToken token) 
-			throws IOException, ParserException, ConstraintViolationException {
-		do {
-			token = getNode(token);
-		} while ((token.getReservedWord() != ReservedWord.LINK)  && 
-				(token.getReservedWord() != ReservedWord.RELATION));
-		return token;
-	}
-
-	/** @param token. <code>ElviraToken</code>
-	 * @return token. <code>ElviraToken</code> 
-	 * @throws ParserException 
-	 * @throws IOException 
-	 * @throws ConstraintViolationException */
-	private ElviraToken getNode(ElviraToken token) 
-			throws IOException, ParserException, ConstraintViolationException {
-		ProbNode probNode = null;
-		String variableName = token.getStringValue1();
-		NodeType nodeType = NodeType.CHANCE;
-		Variable variable = null;
-		HashMap<String, String> infoNode = new HashMap<String, String>();
-		do {
-			token = scanner.getNextToken();
-			ReservedWord reservedWord = token.getReservedWord();
-			if (reservedWord == ReservedWord.KIND_OF_NODE) {
-				token = scanner.getNextToken();
-				reservedWord = token.getReservedWord();
-				if (reservedWord == ReservedWord.CHANCE) {
-					nodeType = NodeType.CHANCE;
-				} else if (reservedWord == ReservedWord.DECISION) {
-					nodeType = NodeType.DECISION;
-				} else {
-					nodeType = NodeType.UTILITY;
-				}
-			} else if (reservedWord == ReservedWord.TYPE_OF_VARIABLE) {
-				token = scanner.getNextToken(); // FINITE_STATES or CONTINUOUS
-				if (token.isReservedWord()) {
-					if (token.getReservedWord() == ReservedWord.CONTINUOUS) {
-						continuousVariable = true;
-						nodeType = NodeType.UTILITY;
-					} else {
-						continuousVariable = false;
-					}
-				}
-			} else if (reservedWord == ReservedWord.POSX) {
-				infoNode.put("CoordinateX", 
-						Integer.toString(token.getIntegerValue()));
-				//probNet.getPr
-			} else if (reservedWord == ReservedWord.POSY) {
-				infoNode.put("CoordinateY", 
-						Integer.toString(token.getIntegerValue()));
-			} else if (reservedWord == ReservedWord.PRECISION) {
-				infoNode.put("Precision", 
-						new Double(token.getIntegerValue()).toString());
-			} else if (reservedWord == ReservedWord.MIN) {
-				infoNode.put("Min", Double.toString(token.getDoubleValue()));
-			} else if (reservedWord == ReservedWord.MAX) {
-				infoNode.put("Max", Double.toString(token.getDoubleValue()));
-			} else if (reservedWord == ReservedWord.RELEVANCE) {
-				infoNode.put("Relevance",
-						Double.toString(token.getDoubleValue()));
-			} else if (reservedWord == ReservedWord.PURPOSE) {
-				infoNode.put("Purpose", token.getStringValue1());
-			} else if (reservedWord == ReservedWord.STATES) {
-				String[] reverseOrderStatesNames = token.getStringListValue();
-				int numStates = reverseOrderStatesNames.length;
-				State[] statesNames = new State[numStates];
-				for (int i = 0; i < numStates; i++) {
-					statesNames[i] = new State(
-							reverseOrderStatesNames[numStates - i - 1]);
-				}
-								
-				variable = new Variable(variableName, statesNames);
-				probNode =	probNet.addVariable(variable, nodeType);
-				//probNode.properties = infoNode;
-				
-			} else if (reservedWord == ReservedWord.COMMENT) {
-				infoNode.put("Comment", token.getStringValue1());
-			}
-		} while ((token.getReservedWord() != ReservedWord.NODE) && 
-				(token.getReservedWord() != ReservedWord.LINK) && 
-				(token.getReservedWord() != ReservedWord.RELATION));
-		if (variable == null) {
-			if (continuousVariable) {
-				Double min = Double.parseDouble(infoNode.get("Min"));
-				Double max = Double.parseDouble(infoNode.get("Max"));
-				Double precision = 
-					Double.parseDouble(infoNode.get("Precision"));
-				if ((min == null) || (max == null) || (precision == null)) {
-					throw new ParserException("Missing information in "
-							+ "definition of continuos variable " + variableName
-							+ " in line " +	scanner.lineno());
-				}
-				variable = 
-					new	Variable(variableName, true, min, max, true, precision);
-				
-				String lowerVariableName = variableName.toLowerCase();
-				if (lowerVariableName.contains("cost")) {
-					nodeType = NodeType.COST;
-					if (probNet.getNumNodes(NodeType.EFFECTIVENESS) > 0) {
-						probNet.setNetworkTypeConstraint(
-								CEConstraint.getUniqueInstance());
-					}
-				} else if (lowerVariableName.contains("effectiveness")) {
-					nodeType = NodeType.EFFECTIVENESS;
-					if (probNet.getNumNodes(NodeType.COST) > 0) {
-						probNet.setNetworkTypeConstraint(
-								CEConstraint.getUniqueInstance());
-					}
-				}
-				
-				probNode =	probNet.addVariable(variable, nodeType);
-				//probNode.properties = infoNode;
-				
-			} else { // default states
-				State[] statesNames = probNet.getDefaultStates();
-				//infoNode.put("NodeStates", statesNames);
-				variable = new Variable(variableName, statesNames);
-				probNode =	probNet.addVariable(variable, nodeType);
-				//probNode.properties = infoNode;
-				//changed by  mpalacios
-				//los estados ya los contiene la variable
-			}
-		}
-		probNode.getNode().setCoordinateX(Integer.parseInt(infoNode.get("CoordinateX")));
-		probNode.getNode().setCoordinateY(Integer.parseInt(infoNode.get("CoordinateY")));
-		
-		if (infoNode.get("Comment") != null)
-			probNode.setComment((String)infoNode.get("Comment"));
-		if (infoNode.get("Purpose") != null)
-			probNode.setPurpose((String)infoNode.get("Purpose"));
-		if (infoNode.get("Relevance") != null)
-			probNode.setRelevance(
-					Double.parseDouble(infoNode.get("Relevance")));
-		if (infoNode.get("Min") != null)
-			probNode.additionalProperties.put("Min",infoNode.get("Min"));
-		if (infoNode.get("Max") != null)
-			probNode.additionalProperties.put("Max",infoNode.get("Max"));
-		if (infoNode.get("Precision") != null)
-			probNode.additionalProperties.put("Precision",infoNode.get("Precision"));
-		
-		
-		
-		
-		
-		
 		return token;
 	}
 
