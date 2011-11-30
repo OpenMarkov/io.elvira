@@ -10,6 +10,7 @@ import org.openmarkov.core.exception.NotEnoughMemoryException;
 import org.openmarkov.core.exception.ParserException;
 import org.openmarkov.core.exception.ProbNodeNotFoundException;
 import org.openmarkov.core.io.ProbNetReader;
+import org.openmarkov.core.io.format.annotation.FormatType;
 import org.openmarkov.core.model.network.ProbNet;
 import org.openmarkov.core.model.network.ProbNode;
 import org.openmarkov.core.model.network.State;
@@ -29,6 +30,8 @@ import org.openmarkov.core.model.network.type.InfluenceDiagramType;
 
 /** Reads a probabilistic network in Elvira format and builds a 
  *  <code>ProbNet</code> */
+
+@FormatType( name="ElviraParser", extension = "elv", role="Reader")
 public class ElviraParser implements ProbNetReader {
 
 	// Attributes

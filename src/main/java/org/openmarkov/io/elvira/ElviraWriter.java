@@ -10,6 +10,7 @@ import org.openmarkov.core.exception.NotEnoughMemoryException;
 import org.openmarkov.core.exception.WriterException;
 import org.openmarkov.core.model.graph.Node;
 import org.openmarkov.core.io.ProbNetWriter;
+import org.openmarkov.core.io.format.annotation.FormatType;
 import org.openmarkov.core.model.network.NodeType;
 import org.openmarkov.core.model.network.ProbNet;
 import org.openmarkov.core.model.network.ProbNode;
@@ -26,6 +27,7 @@ import org.openmarkov.core.model.network.type.NetworkType;
 
 
 /** This class writes a <code>ProbNet</code> in elvira format. */
+@FormatType( name="ElviraWriter", extension = "elv", role="Writer")
 public class ElviraWriter implements ProbNetWriter {
 
 	// Attributes
