@@ -1,0 +1,471 @@
+package org.openmarkov.io.elvira;
+
+import java.io.FileNotFoundException;
+import java.io.IOException;
+import java.util.ArrayList;
+import java.util.HashMap;
+
+import org.openmarkov.core.exception.ConstraintViolationException;
+import org.openmarkov.core.exception.NotEnoughMemoryException;
+import org.openmarkov.core.exception.ParserException;
+import org.openmarkov.core.exception.ProbNodeNotFoundException;
+import org.openmarkov.core.io.ProbNetReader;
+import org.openmarkov.core.model.network.ProbNet;
+import org.openmarkov.core.model.network.ProbNode;
+import org.openmarkov.core.model.network.State;
+import org.openmarkov.core.model.network.UtilityCombinationFunction;
+import org.openmarkov.core.model.network.Variable;
+import org.openmarkov.core.model.network.VariableType;
+import org.openmarkov.core.model.network.potential.Potential;
+import org.openmarkov.core.model.network.potential.PotentialRole;
+import org.openmarkov.core.model.network.potential.TablePotential;
+import org.openmarkov.core.model.network.potential.canonical.ICIModelType;
+import org.openmarkov.core.model.network.potential.canonical.ICIPotential;
+import org.openmarkov.core.model.network.potential.canonical.MaxPotential;
+import org.openmarkov.core.model.network.potential.canonical.MinPotential;
+import org.openmarkov.core.model.network.potential.operation.DiscretePotentialOperations;
+import org.openmarkov.core.model.network.type.BayesianNetworkType;
+import org.openmarkov.core.model.network.type.InfluenceDiagramType;
+
+/** Reads a probabilistic network in Elvira format and builds a 
+ *  <code>ProbNet</code> */
+public class ElviraParser implements ProbNetReader {
+
+	// Attributes
+	private static ElviraParser parser = null;
+	
+	private ProbNet probNet;
+	
+	private ElviraScanner scanner;
+	
+	private String fileName;
+	
+	/** Store in this variable all the ICIPotentials. */
+	private ArrayList<ICIPotential> iciPotentials;
+	
+	/** Store in this variable all the sub-potentials corresponding to 
+	 *  ICIPotentials. The key = <code>String</code> is the 
+	 *  <code>name-of-relation</code>.<p>
+	 *  When the process of reading potentials finishes the 
+	 *  <code>iciPotentials</code> are traversed to read all the sub-potentials
+	 *  <code>name-of-relation</code>s and this variable is used to locate its 
+	 *  sub-potentials. */
+	private HashMap<String, TablePotential> subPotentials;
+
+	// Constructor
+	/** @param scanner. <code>ElviraScanner</code>  */
+	private ElviraParser(ElviraScanner scanner) {
+		this.scanner = scanner;
+		// Only for canonical models
+		iciPotentials = new ArrayList<ICIPotential>();
+		subPotentials = new HashMap<String, TablePotential>();
+		fileName = null;
+	}
+
+	// Methods
+	/** @precondition fullFileName is correct 
+	 * @param fullFileName. <code>String</code>
+	 * @return Unique instance of <code>ElviraParser</code> */
+	public static ElviraParser getUniqueInstance() 
+			throws FileNotFoundException {
+		// Without worrying about whether there is a parser, it creates a new 
+		// one (slight modification of singleton pattern).
+		parser = new ElviraParser(ElviraScanner.getUniqueInstance());
+		return parser;
+	}
+	
+	public ProbNet loadProbNet(String fileName) throws ParserException {
+		this.fileName = fileName;
+		try {
+			scanner.initializeScanner(fileName);
+		} catch (FileNotFoundException e) {
+			throw new ParserException("File: " + fileName +" not found.");
+		}
+		// Load probNet
+		probNet = new ProbNet();
+		getConstraints();
+		ElviraToken token;
+		try {
+			token = getGeneralInfo();
+			if (token.getReservedWord() == ReservedWord.LINK) {
+				token = getLinks(token);
+			}
+			getPotentials(token);
+			
+		} catch (IOException e) {
+			throw new ParserException("Error reading general information in :" +
+					fileName + ".");
+		} catch (ProbNodeNotFoundException e) {
+			throw new ParserException("Error reading:" + fileName + 
+					", node not found.");
+		} catch (NotEnoughMemoryException e) {
+			throw new ParserException("Not enough memory.");
+		}
+		
+		addSubPotentials(); // Only for canonical models
+
+		return probNet;
+	}
+	
+	/** Reads the probNet type, creates the right compound constraint and
+	 *  associate that constraint to <code>probNet</code> 
+	 * @throws ParserException 
+	 * @throws IOException */
+	private void getConstraints() throws ParserException {
+		ElviraToken token;
+		try {
+			token = scanner.getNextToken();
+		} catch (IOException e) {
+			throw new ParserException("Problem reading constraints.");
+		}
+		if (token.getTokenType() != TokenType.RESERVED) {
+			throw new ParserException("No probNet type.");
+		}
+		try {
+			if (token.getReservedWord() == ReservedWord.BNET) {
+				probNet.setNetworkType(BayesianNetworkType.getUniqueInstance());
+				probNet.setName(token.getStringValue1());
+			} else if (token.getReservedWord() == ReservedWord.IDIAGRAM) {
+				probNet.setNetworkType(
+						InfluenceDiagramType.getUniqueInstance());
+				probNet.setName(token.getStringValue1());
+			} else if (token.getReservedWord() == ReservedWord.IDIAGRAMSV) {
+				probNet.setNetworkType(
+						InfluenceDiagramType.getUniqueInstance());
+				probNet.setName(token.getStringValue1());
+			} else {
+				throw new ParserException("ProbNet type not recognized.");
+			}
+		} catch (ConstraintViolationException e) {
+			throw new ParserException("ProbNet violates exception " + 
+					e.toString());
+		}
+	}
+
+	/** Gets some general information of the probNet and puts it in 
+	 *  <code>probNet.properties</code>
+	 * @return Next token corresponding to a node (end of general information).
+	 *  <code>ElviraToken</code> 
+	 * @throws ParserException */
+	private ElviraToken getGeneralInfo() throws IOException, ParserException {
+		
+		ElviraToken token = scanner.getNextToken();
+		ReservedWord reservedWord = token.getReservedWord(); 
+		while (token.getReservedWord() != ReservedWord.NODE) {
+			if (reservedWord == ReservedWord.KIND_OF_NODE) {
+				probNet.additionalProperties.put("KindOfGraph", token.getStringValue1());
+			} else if (reservedWord == ReservedWord.VISUALPRECISION) {
+				probNet.additionalProperties.put("VisualPrecision", 
+						Double.toString(token.getDoubleValue()));
+			} else if (reservedWord == ReservedWord.VERSION) {
+				probNet.additionalProperties.put(
+						"Version", Double.toString(token.getDoubleValue()));
+			} else if (reservedWord == ReservedWord.DEFAULT) {
+				State states []= new State[token.getStringListValue().length];
+				int i = 0;
+				for (String value:token.getStringListValue()){
+					states[i] = new State(value);
+					i++;
+				}
+				probNet.setDefaultStates(states);
+			} else if (reservedWord == ReservedWord.KIND_OF_GRAPH) {
+				probNet.additionalProperties.put("KindOfGraph", token.getStringValue1());
+			} else if (reservedWord == ReservedWord.TITLE) {
+				probNet.additionalProperties.put("TitleNet", token.getStringValue1());
+			} else if (reservedWord == ReservedWord.WHENCHANGED) {
+				probNet.additionalProperties.put("WhenChanged", token.getStringValue1());
+			} else if (reservedWord == ReservedWord.WHOCHANGED) {
+				probNet.additionalProperties.put("WhoChanged", token.getStringValue1());
+			}
+			token = scanner.getNextToken();
+			reservedWord = token.getReservedWord();
+		}
+		return token;
+	}
+
+	/** Reads and creates links between variables.
+	 * @param token. <code>ElviraToken</code>
+	 * @return token. <code>ElviraToken</code> 
+	 * @throws IOException 
+	 * @throws ParserException 
+	 * @throws ProbNodeNotFoundException */
+	private ElviraToken getLinks(ElviraToken token) 
+			throws IOException, ParserException, ProbNodeNotFoundException {
+		do {
+			String variable1Name = token.getStringValue1();
+			String variable2Name = token.getStringValue2();
+			ProbNode probNode1 = probNet.getProbNode(variable1Name);
+			ProbNode probNode2 = probNet.getProbNode(variable2Name);
+			if ((probNode1 == null) || (probNode2 == null)) {
+				String msg = new String("");
+				if (probNode1 == null) {
+					msg = msg + "Variable " + variable1Name + 
+					        " does not exists on probNet";
+				}
+				if (probNode2 == null) {
+					if (probNode1 == null) {
+						msg = msg + " and v";
+					} else {
+						msg = msg + "V";
+					}
+					msg = msg + "ariable " + variable2Name + 
+					        " does not exists on probNet";
+				}
+				msg = msg + " adding link: " + variable1Name + "->" + 
+						variable2Name + " at line" + scanner.lineno();
+				throw new ParserException(msg);
+			}
+			probNet.getGraph().addLink(
+					probNode1.getNode(), probNode2.getNode(), true);
+			token = scanner.getNextToken();
+		} while (token.getReservedWord() == ReservedWord.LINK);
+		return token;
+	}
+
+	/** Reads potentials information and create potentials.
+	 * @param token. <code>ElviraToken</code>
+	 * @return token. <code>ElviraToken</code> 
+	 * @throws ParserException 
+	 * @throws IOException 
+	 * @throws NotEnoughMemoryException 
+	 * @throws ProbNodeNotFoundException */
+	private void getPotentials(ElviraToken token) 
+			throws NotEnoughMemoryException, IOException, ParserException, 
+					ProbNodeNotFoundException {
+		do {
+			// Gets relation variables
+			String[] variablesListNames = token.getStringListValue();
+			ArrayList<Variable> variables = new ArrayList<Variable>();
+			for (String variableName : variablesListNames) {
+				variables.add(probNet.getVariable(variableName));
+			}
+			Potential potential = getPotential(variables);
+			if (potential != null) { // null->sub-potential of a canonical model
+				probNet.addPotential(potential);
+			}
+			token = scanner.getNextToken();
+		} while (token.getReservedWord() != ReservedWord.RIGHTB);
+	}
+
+	/** Reads and create one potential 
+ 	 * @param variables. <code>ArrayList</code> of <code>Variable</code>
+	 * @return potential. <code>Potential</code> 
+	 * @throws ParserException 
+	 * @throws IOException 
+	 * @throws NotEnoughMemoryException */
+	private Potential getPotential(ArrayList<Variable> variables) 
+			throws IOException, ParserException, NotEnoughMemoryException {
+		boolean isUtilityPotential = false;
+		Variable utilityVariable = null;
+		if (variables.get(0).getVariableType() == VariableType.NUMERIC) {
+			isUtilityPotential = true;
+			utilityVariable = variables.get(0); 
+		}
+		Potential potential = null;
+		HashMap<String, Object> properties = new HashMap<String, Object>();
+		ElviraToken token = scanner.getNextToken();
+		ReservedWord reservedWord = token.getReservedWord();
+		do {
+			if (reservedWord == ReservedWord.COMMENT) {
+				properties.put("comment", token.getStringValue1());
+			} else if (reservedWord == ReservedWord.KIND_OF_RELATION) {
+				properties.put("kindrelation", token.getStringValue1());
+			} else if (reservedWord == ReservedWord.ACTIVE) {
+				properties.put("active", token.getBooleanValue());
+			} else if (reservedWord == ReservedWord.NAME) {
+				properties.put("name", token.getStringValue1());
+			} else if (reservedWord == ReservedWord.DETERMINISTIC) {
+				properties.put("deterministic", token.getBooleanValue());
+			} else if (reservedWord == ReservedWord.HENRIONVSDIEZ) {
+				properties.put("henrionVSdiez", token.getStringValue1());
+			} else if (reservedWord == ReservedWord.NAME_OF_RELATION) {
+				properties.put("nameOfRelation", token.getStringValue1());
+			} else if (reservedWord == ReservedWord.FUNCTION) {//Canonical model
+				token = scanner.getNextToken(); // Type of canonical model
+				reservedWord = token.getReservedWord();
+				ICIModelType model;
+				if (reservedWord == ReservedWord.OR) {
+					model = ICIModelType.OR;
+					potential = new MaxPotential(model, variables, 
+							PotentialRole.CONDITIONAL_PROBABILITY);
+				} else if (reservedWord == ReservedWord.CAUSAL_MAX) {
+					model = ICIModelType.CAUSAL_MAX;
+					potential = new MaxPotential(model, variables, 
+							PotentialRole.CONDITIONAL_PROBABILITY);
+				} else if (reservedWord == ReservedWord.GENERALIZED_MAX) {
+					model = ICIModelType.GENERAL_MAX;
+					potential = new MaxPotential(model, variables, 
+							PotentialRole.CONDITIONAL_PROBABILITY);
+				} else if (reservedWord == ReservedWord.AND) {
+					model = ICIModelType.AND;
+					potential = new MinPotential(model, variables, 
+							PotentialRole.CONDITIONAL_PROBABILITY);
+				} else if (reservedWord == ReservedWord.CAUSAL_MIN) {
+					model = ICIModelType.CAUSAL_MIN;
+					potential = new MinPotential(model, variables, 
+							PotentialRole.CONDITIONAL_PROBABILITY);
+				} else if (reservedWord == ReservedWord.PRODUCT) {
+					ProbNode probNode = probNet.getProbNode(variables.get(0));
+					probNode.setUtilityCombinationFunction(
+							UtilityCombinationFunction.PRODUCT);
+				} else if (reservedWord == ReservedWord.SUM) {
+					ProbNode probNode = probNet.getProbNode(variables.get(0));
+					probNode.setUtilityCombinationFunction(
+							UtilityCombinationFunction.SUM);
+				} else {
+					model = ICIModelType.GENERAL_MIN;
+					potential = new MinPotential(model, variables, 
+							PotentialRole.CONDITIONAL_PROBABILITY);
+				}
+				if (reservedWord != ReservedWord.PRODUCT && 
+						reservedWord != ReservedWord.SUM){
+					potential.properties = properties;
+					properties.put("Relations", token.getStringListValue());
+					iciPotentials.add((ICIPotential)potential);
+				}
+			} else if ((reservedWord == ReservedWord.TABLE) || 
+					(reservedWord == ReservedWord.GENERALIZED_TABLE)) {
+				PotentialRole role = PotentialRole.CONDITIONAL_PROBABILITY;
+				if (isUtilityPotential) {
+					variables.remove(utilityVariable);
+					role = PotentialRole.UTILITY;
+				}
+				variables = elvira2OpenMarkovVariables(variables);
+				TablePotential tablePotential = 
+					new TablePotential(variables, role);
+				tablePotential.values = token.getDoublesTableValue();
+				tablePotential = elvira2OpenMarkovPotential(tablePotential);
+				if (isUtilityPotential) {
+					tablePotential.setUtilityVariable(utilityVariable);
+				}
+				tablePotential.properties = properties;
+				// If it is part of a canonical model adds it to the last
+				// ICIPotential
+				String nameOfRelation = (String)
+					tablePotential.properties.get("nameOfRelation");
+				potential = tablePotential;
+				if (nameOfRelation != null) {// Canonical model sub-potential
+					// Add a sub-potential only if there is no other previously
+					// with the same name.
+					// This is impossible to happen if the writer is well done.
+					if (subPotentials.get(nameOfRelation) == null) {
+						subPotentials.put(nameOfRelation, tablePotential);
+					}
+					potential = null; // Do not add yet this potential
+				}
+			}
+			token = scanner.getNextToken();
+			reservedWord = token.getReservedWord();
+		} while (token.getReservedWord() != ReservedWord.RIGHTB);
+		return potential;
+	}
+	
+	/** This method is used to translate elvira potentials to openmarkov potentials.
+	 * @return A <code>TablePotential</code> with the same variables but
+	 * in OpenMarkov order: First the conditioned variable and the first 
+	 * configuration equals to (no, no...no), increasing first the left-most 
+	 * variable: Conf. 0 = (no, no...no) -> Conf. 1 = (yes, no...no), etc. 
+	 * @param elviraPotential A <code>TablePotential</code>
+	 * @throws <code>NotEnoughtMemoryException</code> */
+	static TablePotential elvira2OpenMarkovPotential(
+			TablePotential elviraPotential) throws NotEnoughMemoryException {
+		ArrayList<Variable> elviraVariables = elviraPotential.getVariables();
+		ArrayList<Variable> auxVariables = 
+			elvira2OpenMarkovVariables(elviraVariables);
+		
+		// Invert potential values
+		double[] table = elviraPotential.values;
+		double aux;
+		int sizePotential = table.length, halfPotential = sizePotential / 2;
+		for (int i = 0; i < halfPotential; i++) {
+			aux = table[i];
+			table[i] = table[sizePotential - i - 1];
+			table[sizePotential - i - 1] = aux;
+		}
+
+	    // Creation of openmarkov potential reordering configurations
+	    TablePotential openMarkovPotential = DiscretePotentialOperations.reorder(
+			elviraPotential, auxVariables);
+		return openMarkovPotential;
+	}
+	
+	/** This method is used to translate ICI elvira potentials to ICI openmarkov 
+	 *  potentials.
+	 * @return A <code>ICIPotential</code> with the same variables but
+	 *  in OpenMarkov order: First the conditioned variable 
+	 * @param elviraPotential A <code>ICIPotential</code>
+	 * @throws <code>NotEnoughtMemoryException</code> */
+	static ICIPotential elvira2ICIOpenMarkovPotential(
+			ICIPotential elviraPotential) throws NotEnoughMemoryException {
+		ArrayList<Variable> elviraVariables = elviraPotential.getVariables();
+		ArrayList<Variable> auxVariables = new ArrayList<Variable>();
+		int numVariables = elviraVariables.size();
+		
+		// Change variables order. Conditioned variable is the last one.
+		for (int i = numVariables - 1; i >= 0; i--) {
+			auxVariables.add(elviraVariables.get(i));
+		}
+		
+		ICIModelType model = elviraPotential.getModelType();
+		
+	    // Creation of ICI OpenMarkov potential
+		ICIPotential openMarkovPotential = null;
+		if ((model == ICIModelType.OR) || (model == ICIModelType.CAUSAL_MAX) || 
+				(model == ICIModelType.GENERAL_MAX)) {
+			openMarkovPotential = new MaxPotential(model, auxVariables, 
+					PotentialRole.CONDITIONAL_PROBABILITY);
+		} else {
+			openMarkovPotential = new MinPotential(model, auxVariables, 
+					PotentialRole.CONDITIONAL_PROBABILITY);
+		}
+	    openMarkovPotential.properties = elviraPotential.properties;
+		return openMarkovPotential;
+	}
+	
+	static ArrayList<Variable> elvira2OpenMarkovVariables(
+			ArrayList<Variable> elviraVariables) {
+		int numVariables = elviraVariables.size();	
+		ArrayList<Variable> auxVariables = new ArrayList<Variable>();
+		// Change variables order. Conditioned variable is the last one.
+		for (int i = numVariables - 1; i >= 0; i--) {
+			auxVariables.add(elviraVariables.get(i));
+		}
+		return auxVariables;
+	}
+
+	/** Adds the sub-potentials stored in <code>subPotentials</code> to 
+	 *  <code>ICIPotentials</code>.
+	 * @throws ParserException if remains one or more sub-potential or there are
+	 *  some missing relation. */
+	private void addSubPotentials() throws ParserException {
+		for (ICIPotential potential : iciPotentials) {
+			String[] relations = 
+				(String[])potential.properties.get("Relations");
+			for (String relation : relations) {
+				TablePotential subPotential = subPotentials.get(relation);
+				if (subPotential == null) {
+					throw new ParserException("Sub-potential " + relation + 
+							" does not exist.");
+				} else {
+					potential.addSubPotential(subPotential);
+					subPotentials.remove(relation);
+				}
+			}
+		}
+		if (subPotentials.size() > 0) {
+			throw new ParserException("There are " + subPotentials.size() + 
+					" sub-potentials not linked no an ICIPotential");
+		}
+	}
+	
+	public String toString() {
+		String parser = new String();
+		if (fileName != null) {
+			parser = parser + "File: " + fileName;
+		} else {
+			parser = parser + "No file";
+		}
+		return parser;
+	}
+
+}

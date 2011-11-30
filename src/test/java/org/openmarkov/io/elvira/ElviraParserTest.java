@@ -1,0 +1,134 @@
+package org.openmarkov.io.elvira;
+
+import static org.junit.Assert.*;
+
+import java.util.ArrayList;
+
+import org.junit.Before;
+import org.junit.Test;
+import org.openmarkov.core.exception.ConstraintViolationException;
+import org.openmarkov.core.model.graph.Node;
+import org.openmarkov.core.model.network.ProbNet;
+import org.openmarkov.core.model.network.ProbNode;
+import org.openmarkov.core.model.network.State;
+import org.openmarkov.core.model.network.Variable;
+import org.openmarkov.core.model.network.constraint.PNConstraint;
+import org.openmarkov.core.model.network.potential.Potential;
+import org.openmarkov.core.model.network.potential.TablePotential;
+import org.openmarkov.core.model.network.potential.canonical.ICIPotential;
+
+/** @author marias
+ * @vesion 1.0 */
+public class ElviraParserTest {
+
+	// Attributes
+	private static String testFile = "cataratas-escenarios-091123.elv";
+	
+	private ProbNet probNet;
+	
+	@Before
+	/** Create a ElviraScanner and opens a file for tests */
+	public void setUp() throws Exception {
+		String fullFileName = testFile;
+		probNet = ElviraParser.getUniqueInstance().loadProbNet(fullFileName);
+	}
+	
+	// Unit tests
+	@Test
+	public void getConstraints() throws ConstraintViolationException {
+		ArrayList<PNConstraint> constraints = probNet.getConstraints();
+		assertNotNull(constraints);
+		assertEquals(1, constraints.size());
+	}
+	
+	@Test
+	public void getGeneralInfo() throws Exception {
+		String kindOfGraph = (String)probNet.additionalProperties.get("KindOfGraph");
+		assertNotNull(kindOfGraph);
+		assertTrue(kindOfGraph.contentEquals("mixed"));
+		Double version = Double.parseDouble(probNet.additionalProperties.get("Version"));
+		assertEquals(1.0, version);
+		State[] defaultNodeStates = probNet.getDefaultStates();
+		assertNotNull(defaultNodeStates);
+		assertEquals(2, defaultNodeStates.length);
+		assertTrue(defaultNodeStates[0].getName().contentEquals("presente"));
+		assertTrue(defaultNodeStates[1].getName().contentEquals("ausente"));
+	}
+	
+	@Test
+	public void getNodes() throws Exception {
+		assertEquals(65, probNet.getNumNodes()); // Test number of nodes
+		// Test some attributes of one random node
+		String nameOfVariable = "v_ganancia_deslu"; 
+		ProbNode probNode = probNet.getProbNode(nameOfVariable);
+		assertNotNull(probNode);
+		Variable variable = probNode.getVariable();
+		assertEquals(7, variable.getNumStates());
+		assertEquals(3, variable.getStateIndex("igual"));
+		Integer posX = (int)probNode.getNode().getCoordinateX();
+		assertNotNull(posX);
+		assertEquals(429, posX);
+		// Test variables
+		ArrayList<Variable> variables = probNet.getVariables();
+		assertEquals(65, variables.size());
+	}
+	
+	@Test
+	public void getLinks() throws Exception {
+		// Test children of one random node
+		String nameOfVariable = "retinopatia_diabetic"; 
+		ProbNode probNode = probNet.getProbNode(nameOfVariable);
+		ArrayList<Node> children = probNode.getNode().getChildren();
+		assertEquals(6, children.size());
+	}
+
+	@Test
+	public void getPotentials() throws Exception {
+		ArrayList<Potential> potentials = probNet.getPotentials();
+		assertEquals(65, potentials.size());
+		// Test a canonical potential
+		// Gets variable mechaVitrea
+		Variable mechaVitreaVariable = probNet.getVariable("mecha_vitrea");
+		assertNotNull(mechaVitreaVariable);
+		// Gets potentials corresponding to variable mechaVitrea
+		ArrayList<Potential> mechaVitreaPotentials = 
+			probNet.getPotentials(mechaVitreaVariable);
+		assertEquals(5, mechaVitreaPotentials.size());
+		ICIPotential mechaVitreaPotential = 
+			(ICIPotential) mechaVitreaPotentials.get(0);
+		// Test sub-potentials
+		ArrayList<TablePotential> mechaVitreaSubPotentials = 
+			mechaVitreaPotential.getSubPotentials();
+		Variable miopiaMagnaVariable = probNet.getVariable("miopia_magna");
+		assertNotNull(miopiaMagnaVariable);
+		boolean miopiaMagnaPresent = false;
+		for (TablePotential potential : mechaVitreaSubPotentials) {
+			ArrayList<Variable> variables = potential.getVariables();
+			if (variables.contains(miopiaMagnaVariable)) {
+				miopiaMagnaPresent = true;
+				// Test conversion to OpenMarkov potential
+				// Test ordination of variables
+				assertEquals(miopiaMagnaVariable, variables.get(1));
+				assertEquals(mechaVitreaVariable, variables.get(0));
+				// Test potential table
+				assertEquals(1.0, potential.values[0]);
+				assertEquals(0.0, potential.values[1]);
+				assertEquals(0.95, potential.values[2]);
+				assertEquals(0.05, potential.values[3]);
+			}
+		}
+		assertTrue(miopiaMagnaPresent);
+	}
+
+	// Integration tests
+	/** Load a probNet with a non binary variable. 
+	 * @throws Exception */
+	@Test public void loadANodoThreeState() throws Exception {
+    	ProbNet unNodoTresEstados = ElviraParser.getUniqueInstance()
+    			.loadProbNet("UnNodoTresEstados.elv");
+    	ProbNode uniqueNode = unNodoTresEstados.getProbNode("Tres_estados");
+    	Variable uniqueVariable = uniqueNode.getVariable();
+    	assertEquals(3, uniqueVariable.getNumStates());
+    }
+	
+}

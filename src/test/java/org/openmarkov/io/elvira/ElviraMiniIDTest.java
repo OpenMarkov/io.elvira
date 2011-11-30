@@ -1,0 +1,85 @@
+package org.openmarkov.io.elvira;
+
+import static org.junit.Assert.*;
+
+import java.util.ArrayList;
+
+import org.junit.Before;
+import org.junit.Test;
+import org.openmarkov.core.model.network.ProbNet;
+import org.openmarkov.core.model.network.ProbNode;
+import org.openmarkov.core.model.network.Variable;
+import org.openmarkov.core.model.network.VariableType;
+import org.openmarkov.core.model.network.potential.Potential;
+import org.openmarkov.core.model.network.potential.TablePotential;
+
+/** @author marias
+ * @vesion 1.0 */
+public class ElviraMiniIDTest {
+
+	// Attributes
+	private static String testFile = "trivial3jensen.elv";
+	
+	private ProbNet probNet;
+	
+	private ProbNode probNodeA;
+
+	private ProbNode probNodeD1;
+
+	private ProbNode probNodeD2;
+
+//	private ProbNode probNodeU;
+	
+	private Variable variableA;
+	
+	private Variable variableD1;
+	
+	private Variable variableD2;
+	
+	private Variable variableU;
+	
+	private ArrayList<Potential> utilityPotentials;
+	
+	@Before
+	/** Create a ElviraScanner and opens a file for tests */
+	public void setUp() throws Exception {
+		String fullFileName = testFile;
+		probNet = ElviraParser.getUniqueInstance().loadProbNet(fullFileName);
+		probNodeA = probNet.getProbNode("A");
+		probNodeD1 = probNet.getProbNode("D1");
+		probNodeD2 = probNet.getProbNode("D2");
+		variableA = probNodeA.getVariable();
+		variableD1 = probNodeD1.getVariable();
+		variableD2 = probNodeD2.getVariable();
+		variableU = probNet.getVariable("U");
+		utilityPotentials = probNet.getUtilityPotentials(variableD2);
+	}
+	
+	@Test
+	public void testDecisionAndUtilityVariables() {
+		assertNotNull(variableD1);
+		assertNotNull(variableD2);
+		assertNotNull(variableU);
+		
+		assertEquals(3, variableD1.getNumStates());
+		assertEquals(2, variableD2.getNumStates());
+
+		assertEquals(VariableType.FINITE_STATES, variableD1.getVariableType());
+		assertEquals(VariableType.FINITE_STATES, variableD2.getVariableType());
+		assertEquals(VariableType.NUMERIC, variableU.getVariableType());
+	}
+	
+	@Test
+	public void testUtilityPotential() {
+		assertEquals(1, utilityPotentials.size());
+		TablePotential utilityPotential = 
+			(TablePotential)utilityPotentials.get(0);
+		ArrayList<Variable> utilityVariables = utilityPotential.getVariables();
+		assertEquals(2, utilityVariables.size());
+		assertEquals(variableA, utilityVariables.get(0));
+		assertEquals(variableD2, utilityVariables.get(1));
+		assertTrue(utilityPotential.isUtility());
+		assertEquals(variableU, utilityPotential.getUtilityVariable());
+	}
+	
+}
