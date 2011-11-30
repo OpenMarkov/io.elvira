@@ -19,7 +19,7 @@ import org.openmarkov.core.model.network.Variable;
 import org.openmarkov.core.model.network.potential.Potential;
 import org.openmarkov.core.model.network.potential.TablePotential;
 import org.openmarkov.core.model.network.potential.canonical.ICIFamily;
-import org.openmarkov.core.model.network.potential.canonical.ICIModel;
+import org.openmarkov.core.model.network.potential.canonical.ICIModelType;
 import org.openmarkov.core.model.network.potential.canonical.ICIPotential;
 import org.openmarkov.core.model.network.potential.canonical.MinMaxPotential;
 
@@ -72,9 +72,9 @@ public class ElviraCanonicos {
         assertEquals(1, potentials.size());
         ICIPotential potential = (ICIPotential)potentials.get(0);
         ICIFamily family = potential.getFamily();
-        ICIModel model = potential.getModel();
+        ICIModelType model = potential.getModelType();
         assertEquals(ICIFamily.OR, family);
-        assertEquals(ICIModel.OR, model);
+        assertEquals(ICIModelType.OR, model);
         // Test subPotentials
         ArrayList<TablePotential> subPotentials = potential.getSubPotentials();
         assertEquals(3, subPotentials.size());
