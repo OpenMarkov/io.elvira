@@ -3,6 +3,7 @@ package org.openmarkov.io.elvira;
 import static org.junit.Assert.*;
 
 import java.io.FileNotFoundException;
+import java.net.URL;
 
 import org.junit.Before;
 import org.junit.Test;
@@ -21,12 +22,12 @@ public class ElviraScannerTest {
 	@Before
 	/** Create a ElviraScanner and opens a file for tests */
 	public void setUp() throws Exception {
-		String fullFileName = testFile;
 		try {
 			elviraScanner = ElviraScanner.getUniqueInstance();
-			elviraScanner.initializeScanner(fullFileName);
+			URL url=this.getClass().getClassLoader().getResource(testFile);
+			elviraScanner.initializeScanner(url.getFile());
 		} catch (FileNotFoundException e) {
-			fail("ElviraScannerTest: File " + fullFileName + " not found");
+			fail("ElviraScannerTest: File " + testFile + " not found");
 		}
 	}
 

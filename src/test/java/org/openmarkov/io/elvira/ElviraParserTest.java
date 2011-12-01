@@ -2,6 +2,7 @@ package org.openmarkov.io.elvira;
 
 import static org.junit.Assert.*;
 
+import java.net.URL;
 import java.util.ArrayList;
 
 import org.junit.Before;
@@ -16,6 +17,8 @@ import org.openmarkov.core.model.network.constraint.PNConstraint;
 import org.openmarkov.core.model.network.potential.Potential;
 import org.openmarkov.core.model.network.potential.TablePotential;
 import org.openmarkov.core.model.network.potential.canonical.ICIPotential;
+import org.openmarkov.core.model.network.type.BayesianNetworkType;
+import org.openmarkov.core.model.network.type.NetworkType;
 
 /** @author marias
  * @vesion 1.0 */
@@ -29,16 +32,15 @@ public class ElviraParserTest {
 	@Before
 	/** Create a ElviraScanner and opens a file for tests */
 	public void setUp() throws Exception {
-		String fullFileName = testFile;
-		probNet = ElviraParser.getUniqueInstance().loadProbNet(fullFileName);
+		URL url=this.getClass().getClassLoader().getResource(testFile);
+		probNet = ElviraParser.getUniqueInstance().loadProbNet(url.getFile());
 	}
 	
 	// Unit tests
 	@Test
 	public void getConstraints() throws ConstraintViolationException {
-		ArrayList<PNConstraint> constraints = probNet.getConstraints();
-		assertNotNull(constraints);
-		assertEquals(1, constraints.size());
+		assertEquals(BayesianNetworkType.class, 
+				probNet.getNetworkType().getClass());
 	}
 	
 	@Test
@@ -124,8 +126,10 @@ public class ElviraParserTest {
 	/** Load a probNet with a non binary variable. 
 	 * @throws Exception */
 	@Test public void loadANodoThreeState() throws Exception {
+		String testFile = "UnNodoTresEstados.elv";
+		URL url = this.getClass().getClassLoader().getResource(testFile);
     	ProbNet unNodoTresEstados = ElviraParser.getUniqueInstance()
-    			.loadProbNet("UnNodoTresEstados.elv");
+    			.loadProbNet(url.getFile());
     	ProbNode uniqueNode = unNodoTresEstados.getProbNode("Tres_estados");
     	Variable uniqueVariable = uniqueNode.getVariable();
     	assertEquals(3, uniqueVariable.getNumStates());

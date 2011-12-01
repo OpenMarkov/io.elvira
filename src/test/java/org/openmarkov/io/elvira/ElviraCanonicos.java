@@ -5,6 +5,7 @@ import static org.junit.Assert.assertNotNull;
 
 import java.io.FileNotFoundException;
 import java.io.IOException;
+import java.net.URL;
 import java.util.ArrayList;
 
 import org.junit.Before;
@@ -50,10 +51,10 @@ public class ElviraCanonicos {
 	}
 
 	@Test public void testLoadElviraOr() throws Exception {
-        String name = "puerta-or.elv";
-        String fullNetName = name;
+        String testFile = "puerta-or.elv";
+		URL url = this.getClass().getClassLoader().getResource(testFile);
         ProbNet probNet = 
-        	ElviraParser.getUniqueInstance().loadProbNet(fullNetName);
+        	ElviraParser.getUniqueInstance().loadProbNet(url.getFile());
 
         // Test probNet
         assertNotNull(probNet);
@@ -116,10 +117,10 @@ public class ElviraCanonicos {
     @Test public void testNaN() throws ProbNodeNotFoundException, 
     		NotEnoughMemoryException, FileNotFoundException, IOException, 
     		ParserException, ConstraintViolationException {
-        String name = "cataratas-NaN.elv";
-        String fullNetName = name;
+        String testFile = "cataratas-NaN.elv";
+		URL url = this.getClass().getClassLoader().getResource(testFile);
         ProbNet probNet = 
-        	ElviraParser.getUniqueInstance().loadProbNet(fullNetName);
+        	ElviraParser.getUniqueInstance().loadProbNet(url.getFile());
 
         // Test a canonical potential
         assertNotNull(probNet); // Test NaN readed
@@ -136,10 +137,10 @@ public class ElviraCanonicos {
     /** Reads a big probabilistic network with canonical models. 
      * @throws Exception */
 	@Test public void testCataratas() throws Exception {
-        String name = "cataratas-escenarios-091123.elv";
-        String fullNetName = name;
+        String testFile = "cataratas-escenarios-091123.elv";
+		URL url = this.getClass().getClassLoader().getResource(testFile);
         ProbNet probNet = 
-        	ElviraParser.getUniqueInstance().loadProbNet(fullNetName);
+        	ElviraParser.getUniqueInstance().loadProbNet(url.getFile());
         // Test a normal probNode potential
         ProbNode probNodeDCF = probNet.getProbNode("av_sin_catar");
         assertEquals(1, probNodeDCF.getPotentials().size());

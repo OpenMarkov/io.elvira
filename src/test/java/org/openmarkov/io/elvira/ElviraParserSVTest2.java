@@ -3,6 +3,8 @@ package org.openmarkov.io.elvira;
 import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertNotNull;
 import static org.junit.Assert.assertTrue;
+
+import java.net.URL;
 import java.util.ArrayList;
 
 import org.junit.Before;
@@ -27,8 +29,8 @@ public class ElviraParserSVTest2 {
 	@Before
 	/** Create a ElviraScanner and opens a file for tests */
 	public void setUp() throws Exception {
-		String fullFileName = testFile;
-		probNet = ElviraParser.getUniqueInstance().loadProbNet(fullFileName);
+		URL url = this.getClass().getClassLoader().getResource(testFile);
+		probNet = ElviraParser.getUniqueInstance().loadProbNet(url.getFile());
 	}
 	
 	// Unit tests

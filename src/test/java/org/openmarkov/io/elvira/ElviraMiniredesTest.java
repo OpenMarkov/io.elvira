@@ -2,6 +2,7 @@ package org.openmarkov.io.elvira;
 
 import static org.junit.Assert.*;
 
+import java.net.URL;
 import java.util.ArrayList;
 
 import org.junit.Before;
@@ -47,8 +48,8 @@ public class ElviraMiniredesTest {
 	@Before
 	/** Create a ElviraScanner and opens a file for tests */
 	public void setUp() throws Exception {
-		String fullFileName = testFile;
-		probNet = ElviraParser.getUniqueInstance().loadProbNet(fullFileName);
+		URL url = this.getClass().getClassLoader().getResource(testFile);
+		probNet = ElviraParser.getUniqueInstance().loadProbNet(url.getFile());
 		probNodeA = probNet.getProbNode("A");
 		probNodeB = probNet.getProbNode("B");
 		probNodeC = probNet.getProbNode("C");
@@ -122,10 +123,10 @@ public class ElviraMiniredesTest {
 		assertEquals(0.85, probCBA.values[1]);
 		assertEquals(0.84, probCBA.values[2]);
 		assertEquals(0.16, probCBA.values[3]);
-		assertEquals(0.29, probCBA.values[0]);
-		assertEquals(0.71, probCBA.values[1]);
-		assertEquals(0.98, probCBA.values[2]);
-		assertEquals(0.02, probCBA.values[3]);
+		assertEquals(0.29, probCBA.values[4]);
+		assertEquals(0.71, probCBA.values[5]);
+		assertEquals(0.98, probCBA.values[6]);
+		assertEquals(0.02, probCBA.values[7]);
 	}
 
 }
