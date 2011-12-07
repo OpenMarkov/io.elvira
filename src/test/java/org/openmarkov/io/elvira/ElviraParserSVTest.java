@@ -22,6 +22,9 @@ import org.openmarkov.core.model.network.potential.TablePotential;
  * @vesion 1.0 */
 public class ElviraParserSVTest {
 	
+	// Constants
+	private double maxError = 1E-5;
+	
 	// Attributes
 	private static String testFile = "decision_test.elv";
 	
@@ -37,11 +40,13 @@ public class ElviraParserSVTest {
 	// Unit tests
 	@Test
 	public void getGeneralInfo() throws Exception {
-		String kindOfGraph = (String)probNet.additionalProperties.get("KindOfGraph");
+		String kindOfGraph = 
+				(String)probNet.additionalProperties.get("KindOfGraph");
 		assertNotNull(kindOfGraph);
 		assertTrue(kindOfGraph.contentEquals("directed"));
-		Double version = Double.parseDouble(probNet.additionalProperties.get("Version"));
-		assertEquals(1.0, version);
+		Double version = 
+				Double.parseDouble(probNet.additionalProperties.get("Version"));
+		assertEquals(1.0, version.doubleValue(), maxError);
 		State[] defaultNodeStates = probNet.getDefaultStates();
 		assertNotNull(defaultNodeStates);
 		assertEquals(2, defaultNodeStates.length);
@@ -61,7 +66,7 @@ public class ElviraParserSVTest {
 		assertEquals(0, variable.getStateIndex("negative"));
 		Integer posX = (int)probNode.getNode().getCoordinateX();
 		assertNotNull(posX);
-		assertEquals(288, posX);
+		assertEquals(288, posX.intValue());
 		// Test variables
 		ArrayList<Variable> variables = probNet.getVariables();
 		assertEquals(7, variables.size());
@@ -81,7 +86,8 @@ public class ElviraParserSVTest {
 		// Test of one supervalue node
 		String nameOfVariable = "Global_utility_U0"; 
 		ProbNode probNode = probNet.getProbNode(nameOfVariable);
-		assertEquals(UtilityCombinationFunction.SUM, probNode.getUtilityCombinationFunction());
+		assertEquals(UtilityCombinationFunction.SUM, 
+				probNode.getUtilityCombinationFunction());
 	}
 
 	@Test
@@ -107,10 +113,10 @@ public class ElviraParserSVTest {
 				// Test ordination of variables
 				assertEquals(U1Variable, variables.get(0));*/
 				// Test potential table
-				assertEquals(100.0, U1Potential.values[0]);
-				assertEquals(30.0, U1Potential.values[1]);
-				assertEquals(90.0, U1Potential.values[2]);
-				assertEquals(80.0, U1Potential.values[3]);
+				assertEquals(100.0, U1Potential.values[0], maxError);
+				assertEquals(30.0, U1Potential.values[1], maxError);
+				assertEquals(90.0, U1Potential.values[2], maxError);
+				assertEquals(80.0, U1Potential.values[3], maxError);
 //			}
 		}
 	

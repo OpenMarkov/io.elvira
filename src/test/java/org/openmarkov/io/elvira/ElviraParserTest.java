@@ -13,17 +13,18 @@ import org.openmarkov.core.model.network.ProbNet;
 import org.openmarkov.core.model.network.ProbNode;
 import org.openmarkov.core.model.network.State;
 import org.openmarkov.core.model.network.Variable;
-import org.openmarkov.core.model.network.constraint.PNConstraint;
 import org.openmarkov.core.model.network.potential.Potential;
 import org.openmarkov.core.model.network.potential.TablePotential;
 import org.openmarkov.core.model.network.potential.canonical.ICIPotential;
 import org.openmarkov.core.model.network.type.BayesianNetworkType;
-import org.openmarkov.core.model.network.type.NetworkType;
 
 /** @author marias
  * @vesion 1.0 */
 public class ElviraParserTest {
 
+	// Constants
+	double maxError = 1E-5;
+	
 	// Attributes
 	private static String testFile = "cataratas-escenarios-091123.elv";
 	
@@ -45,11 +46,13 @@ public class ElviraParserTest {
 	
 	@Test
 	public void getGeneralInfo() throws Exception {
-		String kindOfGraph = (String)probNet.additionalProperties.get("KindOfGraph");
+		String kindOfGraph = 
+				(String)probNet.additionalProperties.get("KindOfGraph");
 		assertNotNull(kindOfGraph);
 		assertTrue(kindOfGraph.contentEquals("mixed"));
-		Double version = Double.parseDouble(probNet.additionalProperties.get("Version"));
-		assertEquals(1.0, version);
+		Double version = Double.parseDouble(
+				probNet.additionalProperties.get("Version"));
+		assertEquals(1.0, version.doubleValue(), maxError);
 		State[] defaultNodeStates = probNet.getDefaultStates();
 		assertNotNull(defaultNodeStates);
 		assertEquals(2, defaultNodeStates.length);
@@ -69,7 +72,7 @@ public class ElviraParserTest {
 		assertEquals(3, variable.getStateIndex("igual"));
 		Integer posX = (int)probNode.getNode().getCoordinateX();
 		assertNotNull(posX);
-		assertEquals(429, posX);
+		assertEquals(429, posX.intValue());
 		// Test variables
 		ArrayList<Variable> variables = probNet.getVariables();
 		assertEquals(65, variables.size());
@@ -113,10 +116,10 @@ public class ElviraParserTest {
 				assertEquals(miopiaMagnaVariable, variables.get(1));
 				assertEquals(mechaVitreaVariable, variables.get(0));
 				// Test potential table
-				assertEquals(1.0, potential.values[0]);
-				assertEquals(0.0, potential.values[1]);
-				assertEquals(0.95, potential.values[2]);
-				assertEquals(0.05, potential.values[3]);
+				assertEquals(1.0, potential.values[0], maxError);
+				assertEquals(0.0, potential.values[1], maxError);
+				assertEquals(0.95, potential.values[2], maxError);
+				assertEquals(0.05, potential.values[3], maxError);
 			}
 		}
 		assertTrue(miopiaMagnaPresent);

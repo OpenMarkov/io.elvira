@@ -12,6 +12,9 @@ import org.junit.Test;
  * @vesion 1.0 */
 public class ElviraScannerTest {
 
+	// Constants
+	private double maxError = 1E-5;
+	
 	private ElviraScanner elviraScanner;
 	
 	// Attributes
@@ -49,12 +52,12 @@ public class ElviraScannerTest {
 		token = elviraScanner.getNextToken();
 		assertEquals(TokenType.RESERVED, token.getTokenType());
 		assertEquals(ReservedWord.VISUALPRECISION, token.getReservedWord());
-		assertEquals(0.0, token.getDoubleValue());
+		assertEquals(0.0, token.getDoubleValue(), maxError);
 		// version
 		token = elviraScanner.getNextToken();
 		assertEquals(TokenType.RESERVED, token.getTokenType());
 		assertEquals(ReservedWord.VERSION, token.getReservedWord());
-		assertEquals(1.0, token.getDoubleValue());
+		assertEquals(1.0, token.getDoubleValue(), maxError);
 		// default node states
 		token = elviraScanner.getNextToken();
 		assertEquals(TokenType.RESERVED, token.getTokenType());
@@ -110,7 +113,7 @@ public class ElviraScannerTest {
 		token = elviraScanner.getNextToken();
 		assertEquals(TokenType.RESERVED, token.getTokenType());
 		assertEquals(ReservedWord.RELEVANCE, token.getReservedWord());
-		assertEquals(9.0, token.getDoubleValue());
+		assertEquals(9.0, token.getDoubleValue(), maxError);
 		// purpose
 		token = elviraScanner.getNextToken();
 		assertEquals(TokenType.RESERVED, token.getTokenType());
@@ -177,8 +180,8 @@ public class ElviraScannerTest {
 		double[] table = token.getDoublesTableValue();
 		assertNotNull(table);
 		assertEquals(2, table.length);
-		assertEquals(0.02, table[0]);
-		assertEquals(0.98, table[1]);
+		assertEquals(0.02, table[0], maxError);
+		assertEquals(0.98, table[1], maxError);
 	}
 
 }

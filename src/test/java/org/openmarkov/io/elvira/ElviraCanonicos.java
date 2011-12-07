@@ -29,6 +29,9 @@ import org.openmarkov.core.model.network.potential.canonical.MinMaxPotential;
  * @vesion 1.0 */
 public class ElviraCanonicos {
 
+	// Constants
+	double maxError = 1E-5;
+	
 	// Attributes
 	/*private final String[] cataratasVariables = {"agudeza_vis_sin_catar", 
 			"camara_estrecha", "ojo_hundido", "miopia_magna", "pupila_estrecha",
@@ -87,8 +90,8 @@ public class ElviraCanonicos {
         assertEquals(C, variablesCA.get(0));
         assertEquals(A, variablesCA.get(1));
         assertEquals(4, tpCA.values.length);
-        assertEquals(1.0, tpCA.values[0]);
-        assertEquals(0.2, tpCA.values[2]);
+        assertEquals(1.0, tpCA.values[0], maxError);
+        assertEquals(0.2, tpCA.values[2], maxError);
         // SubPotential CB
         TablePotential tpCB = subPotentials.get(1);
         ArrayList<Variable> variablesCB = tpCB.getVariables();
@@ -96,16 +99,16 @@ public class ElviraCanonicos {
         assertEquals(C, variablesCB.get(0));
         assertEquals(B, variablesCB.get(1));
         assertEquals(4, tpCB.values.length);
-        assertEquals(1.0, tpCB.values[0]);
-        assertEquals(0.3, tpCB.values[2]);
+        assertEquals(1.0, tpCB.values[0], maxError);
+        assertEquals(0.3, tpCB.values[2], maxError);
         // SubPotential C
         TablePotential tpC = subPotentials.get(2);
         ArrayList<Variable> variablesC = tpC.getVariables();
         assertEquals(1, variablesC.size());
         assertEquals(C, variablesC.get(0));
         assertEquals(2, tpC.values.length);
-        assertEquals(0.999, tpC.values[0]);
-        assertEquals(0.001, tpC.values[1]);        
+        assertEquals(0.999, tpC.values[0], maxError);
+        assertEquals(0.001, tpC.values[1], maxError);
 	}
 
 	/** Reads a big probabilistic network with canonical models. 
