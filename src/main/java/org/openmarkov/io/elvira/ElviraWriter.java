@@ -466,7 +466,7 @@ public class ElviraWriter implements ProbNetWriter {
 			TablePotential elviraPotential = openMarkov2ElviraPotential((TablePotential) potential);
 
 			HashMap<String, Object> infoPotential = potential.properties;
-			if (infoPotential != null) {
+			if ((infoPotential != null) && (infoPotential.size() > 0)) {
 				String comment = (String) infoPotential.get("comment");
 				if ((comment != null) && (comment.length() > 0)) {
 					out.println("comment = " + '"' + comment + '"' + ";");
@@ -476,8 +476,7 @@ public class ElviraWriter implements ProbNetWriter {
 				if (kindOfRelation != null) {
 					out.println("kind-of-relation = " + kindOfRelation + ";");
 				}
-				String deterministic = infoPotential.get("deterministic")
-						.toString();
+				String deterministic = (String) infoPotential.get("deterministic");
 				if (deterministic != null) {
 					out.println("deterministic=" + deterministic + ";");
 				}

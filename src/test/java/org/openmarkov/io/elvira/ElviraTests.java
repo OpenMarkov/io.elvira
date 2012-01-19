@@ -20,7 +20,8 @@ import org.junit.runners.Suite;
 	ElviraCanonicos.class,
 	ElviraParserTest.class,
 	ElviraParserSVTest.class,
-	ElviraParserSVTest2.class
+	ElviraParserSVTest2.class,
+	ElviraWriterTest.class
 })
 
 /** @author marias
