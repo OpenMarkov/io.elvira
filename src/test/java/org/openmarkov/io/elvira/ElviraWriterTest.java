@@ -2,15 +2,22 @@ package org.openmarkov.io.elvira;
 
 import static org.junit.Assert.*;
 
+import java.io.File;
+import java.io.FileNotFoundException;
 import java.net.URL;
 import java.util.ArrayList;
+import java.util.HashMap;
 
 import org.junit.Before;
 import org.junit.Test;
 import org.openmarkov.core.exception.NodeNotFoundException;
+import org.openmarkov.core.exception.ParserException;
+import org.openmarkov.core.exception.ProbNodeNotFoundException;
 import org.openmarkov.core.exception.WriterException;
+import org.openmarkov.core.model.graph.Link;
 import org.openmarkov.core.model.network.NodeType;
 import org.openmarkov.core.model.network.ProbNet;
+import org.openmarkov.core.model.network.ProbNode;
 import org.openmarkov.core.model.network.State;
 import org.openmarkov.core.model.network.Variable;
 import org.openmarkov.core.model.network.potential.Potential;
@@ -127,16 +134,158 @@ public class ElviraWriterTest {
 
 		URL url = this.getClass().getClassLoader().getResource(testFile);
 		testFilesPath = url.getPath();
+		testFilesPath = testFilesPath.substring(
+				0, testFilesPath.lastIndexOf(File.separatorChar));
 	}
 	
 	@Test
 	public void testBNTwoNodes() {
-		String networkFileName = testFilesPath + "small.elv";
+		String networkFileName = testFilesPath + File.separatorChar + "small.elv";
 		try {
 			ElviraWriter.getUniqueInstance().writeProbNet(networkFileName, small);
 		} catch (WriterException e) {
 			fail("Exception writing network: " + networkFileName);
 		}
+		ProbNet readedNetwork = null;
+		try {
+			readedNetwork = ElviraParser.getUniqueInstance().loadProbNet(networkFileName);
+		} catch (FileNotFoundException e) {
+			fail("Not exists file: " + networkFileName);
+		} catch (ParserException e) {
+			fail("Parser error in file: " + networkFileName);
+		}
+		assertTrue(sameProbNets(small, readedNetwork));
+	}
+
+	private boolean sameProbNets(ProbNet probNet1, ProbNet probNet2) {
+		return (sameVariables(probNet1, probNet2) && 
+				sameLinks(probNet1, probNet2) && 
+				samePotentials(probNet1, probNet2));
+	}
+
+	private boolean sameVariables(ProbNet probNet1, ProbNet probNet2) {
+		ArrayList<Variable> probNet2Variables = probNet2.getVariables();
+		int numVariables2 = probNet2.getNumNodes();
+		boolean equals = numVariables2 == probNet1.getVariables().size();
+		int i = 0;
+		while (equals && i<numVariables2) {
+			Variable variable2 = probNet2Variables.get(i++);
+			String variable2Name = variable2.getName();
+			try {
+				Variable variable1 = probNet1.getVariable(variable2Name);
+				equals &= variable1.getNumStates() == variable2.getNumStates();
+				if (equals) {
+					State[] states1 = variable1.getStates();
+					State[] states2 = variable2.getStates();
+					equals &= states1.length == states2.length;
+					int j = 0;
+					while (equals && j < states1.length) {
+						equals &= states1[j].getName().contentEquals(states2[j++].getName());
+					}
+				}
+			} catch (ProbNodeNotFoundException e) {
+				equals = false;
+			}
+		}
+		return equals;
+	}
+
+	private boolean sameLinks(ProbNet probNet1, ProbNet probNet2) {
+		ArrayList<Link> links1 = probNet1.getGraph().getLinks();
+		ArrayList<Link> links2 = probNet1.getGraph().getLinks();
+		HashMap<Variable, ArrayList<Variable>> hashDirectedLinks = 
+				new HashMap<Variable, ArrayList<Variable>>();
+		HashMap<Variable, ArrayList<Variable>> hashUndirectedLinks = 
+				new HashMap<Variable, ArrayList<Variable>>();
+		for(Link link : links1) { // Create two hashMaps with a list of variables the links
+			Variable variable1 = ((ProbNode)link.getNode1().getObject()).getVariable();
+			Variable variable2 = ((ProbNode)link.getNode1().getObject()).getVariable();
+			if (link.isDirected()) {
+				ArrayList<Variable> arrayVariable1 = hashDirectedLinks.get(variable1); 
+				if (arrayVariable1 == null) {
+					arrayVariable1 = new ArrayList<Variable>();
+					hashDirectedLinks.put(variable1, arrayVariable1);
+				}
+				arrayVariable1.add(variable2);
+			} else { // Store two times the undirected links because variable1--variable2 is equal
+				// to variable2--variable1 and it is not possible to know a priori if the link will
+				// have the first or the second format
+				ArrayList<Variable> arrayVariable1 = hashUndirectedLinks.get(variable1); 
+				if (arrayVariable1 == null) {
+					arrayVariable1 = new ArrayList<Variable>();
+					hashUndirectedLinks.put(variable1, arrayVariable1);
+				}
+				arrayVariable1.add(variable2);
+				ArrayList<Variable> arrayVariable2 = hashUndirectedLinks.get(variable2); 
+				if (arrayVariable2 == null) {
+					arrayVariable2 = new ArrayList<Variable>();
+					hashUndirectedLinks.put(variable2, arrayVariable1);
+				}
+				arrayVariable1.add(variable1);
+			}
+		}
+		
+		// For each link, looks in the created structures and removes the information stored 
+		// for that link. If it does not exist the links are not equals 
+		boolean equals = true; // A priori both probNets contain the same set of links
+		for(Link link : links2) {
+			Variable variable1 = null;
+			Variable variable2 = null;
+			try {
+				variable1 = probNet1.getVariable(
+						((ProbNode)link.getNode1().getObject()).getVariable().getName());
+				variable2 = probNet1.getVariable(
+						((ProbNode)link.getNode2().getObject()).getVariable().getName());
+				if (link.isDirected()) {
+					ArrayList<Variable> arrayVariable1 = hashDirectedLinks.get(variable1);
+					equals &=  !((arrayVariable1 == null) || !arrayVariable1.contains(variable2));
+					if (equals) {
+						arrayVariable1.remove(variable2);
+						if (arrayVariable1.size() == 0) {
+							hashDirectedLinks.remove(variable1);
+						}
+					}
+				} else {
+					ArrayList<Variable> arrayVariable1 = hashUndirectedLinks.get(variable1);
+					equals &=  !((arrayVariable1 == null) || !arrayVariable1.contains(variable2));
+					if (equals) {
+						arrayVariable1.remove(variable2);
+						if (arrayVariable1.size() == 0) {
+							hashUndirectedLinks.remove(variable1);
+						}
+						ArrayList<Variable> arrayVariable2 = hashUndirectedLinks.get(variable2);
+						equals &=  !((arrayVariable2 == null) || !arrayVariable2.contains(variable1));
+						if (equals) {
+							arrayVariable2.remove(variable1);
+							if (arrayVariable2.size() == 0) {
+								hashUndirectedLinks.remove(variable2);
+							}
+						}
+					}
+				}
+			} catch (ProbNodeNotFoundException e) {
+				equals = false;
+			}
+		}
+		
+		// If no exceptions were thrown and both structures are empty, 
+		// they contained, when they were created, the same links
+		equals &= hashDirectedLinks.isEmpty() && hashUndirectedLinks.isEmpty();
+		return equals;
+	}
+
+	private boolean samePotentials(ProbNet probNet1, ProbNet probNet2) {
+		ArrayList<Potential> potentials1 = probNet1.getPotentials();
+		ArrayList<Potential> potentials2 = probNet2.getPotentials();
+		for (Potential potential1 : potentials1) {
+			boolean equals = false;
+			ArrayList<Variable> potential1Variables = potential1.getVariables();
+			for (Potential potential2 : potentials2) {
+				// TODO Terminar esto
+				
+			}
+		}
+		return false;
 	}
 
 }
