@@ -157,12 +157,20 @@ public class ElviraWriterTest {
 		assertTrue(sameProbNets(small, readedNetwork));
 	}
 
+	/** Compares <code>probNet1</code> and <code>probNet2</code>
+	 * @param probNet1. <code>ProbNet</code>
+	 * @param probNet2. <code>ProbNet</code>
+	 * @return boolean */
 	private boolean sameProbNets(ProbNet probNet1, ProbNet probNet2) {
 		return (sameVariables(probNet1, probNet2) && 
 				sameLinks(probNet1, probNet2) && 
 				samePotentials(probNet1, probNet2));
 	}
 
+	/** 
+	 * @param probNet1. <code>ProbNet</code>
+	 * @param probNet2. <code>ProbNet</code>
+	 * @return boolean */
 	private boolean sameVariables(ProbNet probNet1, ProbNet probNet2) {
 		ArrayList<Variable> probNet2Variables = probNet2.getVariables();
 		int numVariables2 = probNet2.getNumNodes();
@@ -190,6 +198,10 @@ public class ElviraWriterTest {
 		return equals;
 	}
 
+	/**
+	 * @param probNet1. <code>ProbNet</code>
+	 * @param probNet2. <code>ProbNet</code>
+	 * @return boolean */
 	private boolean sameLinks(ProbNet probNet1, ProbNet probNet2) {
 		ArrayList<Link> links1 = probNet1.getGraph().getLinks();
 		ArrayList<Link> links2 = probNet1.getGraph().getLinks();
@@ -199,7 +211,7 @@ public class ElviraWriterTest {
 				new HashMap<Variable, ArrayList<Variable>>();
 		for(Link link : links1) { // Create two hashMaps with a list of variables the links
 			Variable variable1 = ((ProbNode)link.getNode1().getObject()).getVariable();
-			Variable variable2 = ((ProbNode)link.getNode1().getObject()).getVariable();
+			Variable variable2 = ((ProbNode)link.getNode2().getObject()).getVariable();
 			if (link.isDirected()) {
 				ArrayList<Variable> arrayVariable1 = hashDirectedLinks.get(variable1); 
 				if (arrayVariable1 == null) {
@@ -274,18 +286,79 @@ public class ElviraWriterTest {
 		return equals;
 	}
 
+	/**
+	 * @param probNet1. <code>ProbNet</code>
+	 * @param probNet2. <code>ProbNet</code>
+	 * @return boolean */
 	private boolean samePotentials(ProbNet probNet1, ProbNet probNet2) {
 		ArrayList<Potential> potentials1 = probNet1.getPotentials();
 		ArrayList<Potential> potentials2 = probNet2.getPotentials();
-		for (Potential potential1 : potentials1) {
-			boolean equals = false;
+		int numPotentials1 = potentials1.size();
+		boolean equals = true;
+		for (int i = 0; (i < numPotentials1 && equals); i++) {
+			Potential potential1 = potentials1.get(i);
 			ArrayList<Variable> potential1Variables = potential1.getVariables();
-			for (Potential potential2 : potentials2) {
-				// TODO Terminar esto
-				
+			int numVariables1 = potential1Variables.size();
+			int numPotentials2 = potentials2.size();
+			boolean equalPotential = false;
+			for (int j = 0; (j < numPotentials2 && !equalPotential); j++) {
+				Potential potential2 = potentials1.get(j);
+				if ((potential1.getClass() == potential2.getClass()) && 
+						(potential1.getPotentialRole() == potential2.getPotentialRole()) &&
+						(potential1.getPotentialType() == potential2.getPotentialType()) &&
+						((potential1.isUtility() == potential2.isUtility() == false) ||
+						((potential1.isUtility() == potential2.isUtility() == true) && 
+						(potential1.getUtilityVariable() == potential2.getUtilityVariable())))) {
+					ArrayList<Variable> potential2Variables = potential2.getVariables();
+					try {
+						potential2Variables = 
+							getEquivalentArrayVariables(probNet2, potential2.getVariables());
+						int numVariables2 = potential2Variables.size();
+						if ((numVariables1 == numVariables2) && 
+								potential1Variables.containsAll(potential2Variables)) {
+							if (potential1.getClass() == TablePotential.class) {
+								double[] values1 = ((TablePotential)potential1).values;
+								double[] values2 = ((TablePotential)potential2).values;
+								if (values1.length == values2.length) {
+									int k;
+									for (k = 0; k < values1.length && values1[k] == values2[k]; 
+											k++);
+									equalPotential = (k == values1.length); 
+								}
+							}
+						}
+					} catch (ProbNodeNotFoundException e) {
+						equals = false; // There is at least one different variable
+					}
+				}
 			}
+			equals &= equalPotential;
 		}
-		return false;
+		return equals;
+	}
+	
+	/**
+	 * @param probNet. <code>ProbNet</code>
+	 * @param variable. <code>Variable</code>
+	 * @return The variable of <code>probNet</code> with the same name of <code>variable</code>
+	 * @throws ProbNodeNotFoundException when the variable with the same name does not exist in
+	 *  <code>probNet</code> */
+	private Variable getEquivalentVariable(ProbNet probNet, Variable variable) 
+			throws ProbNodeNotFoundException {
+		return probNet.getVariable(variable.getName());
+	}
+	
+	/** @param probNet. <code>ProbNet</code>
+	 * @param variables. <code>ArrayList</code> of <code>Variable</code>
+	 * @return <code>ArrayList</code> of <code>Variable</code>
+	 * @throws ProbNodeNotFoundException */
+	private ArrayList<Variable> getEquivalentArrayVariables(ProbNet probNet, 
+			ArrayList<Variable> variables) throws ProbNodeNotFoundException {
+		ArrayList<Variable> equivalent = new ArrayList<Variable>(variables.size());
+		for (Variable variable : variables) {
+			equivalent.add(getEquivalentVariable(probNet, variable));
+		}
+		return equivalent;
 	}
 
 }
