@@ -90,34 +90,17 @@ public class ElviraCanonicos {
         assertEquals(ICIFamily.OR, family);
         assertEquals(ICIModelType.OR, model);
         // Test subPotentials
-        ArrayList<TablePotential> subPotentials = potential.getSubPotentials();
-        assertEquals(3, subPotentials.size());
-        // SubPotential CA
-        TablePotential tpCA = subPotentials.get(0);
-        ArrayList<Variable> variablesCA = tpCA.getVariables();
-        assertEquals(2, variablesCA.size());
-        assertEquals(C, variablesCA.get(0));
-        assertEquals(A, variablesCA.get(1));
-        assertEquals(4, tpCA.values.length);
-        assertEquals(1.0, tpCA.values[0], maxError);
-        assertEquals(0.2, tpCA.values[2], maxError);
-        // SubPotential CB
-        TablePotential tpCB = subPotentials.get(1);
-        ArrayList<Variable> variablesCB = tpCB.getVariables();
-        assertEquals(2, variablesCB.size());
-        assertEquals(C, variablesCB.get(0));
-        assertEquals(B, variablesCB.get(1));
-        assertEquals(4, tpCB.values.length);
-        assertEquals(1.0, tpCB.values[0], maxError);
-        assertEquals(0.3, tpCB.values[2], maxError);
-        // SubPotential C
-        TablePotential tpC = subPotentials.get(2);
-        ArrayList<Variable> variablesC = tpC.getVariables();
-        assertEquals(1, variablesC.size());
-        assertEquals(C, variablesC.get(0));
-        assertEquals(2, tpC.values.length);
-        assertEquals(0.999, tpC.values[0], maxError);
-        assertEquals(0.001, tpC.values[1], maxError);
+        // Noisy parameters A
+        assertEquals(4, potential.getNoisyParameters (A).length);
+        assertEquals(1.0, potential.getNoisyParameters (A)[0], maxError);
+        assertEquals(0.2, potential.getNoisyParameters (A)[2], maxError);
+        // Noisy parameters B
+        assertEquals(1.0, potential.getNoisyParameters (B)[0], maxError);
+        assertEquals(0.3, potential.getNoisyParameters (B)[2], maxError);
+        // Leaky parameters C
+        assertEquals(2, potential.getLeakyParameters ().length);
+        assertEquals(0.999, potential.getLeakyParameters ()[0], maxError);
+        assertEquals(0.001, potential.getLeakyParameters ()[1], maxError);
 	}
 
 	/** Reads a big probabilistic network with canonical models. 
@@ -142,9 +125,6 @@ public class ElviraCanonicos {
         ArrayList<Potential> potentials = probNodeFPC.getPotentials();
         assertNotNull(potentials);
         assertEquals(1, potentials.size());
-        MinMaxPotential fpcPotential = (MinMaxPotential)potentials.get(0);
-        ArrayList<TablePotential> subPotentials=fpcPotential.getSubPotentials();
-        assertEquals(3, subPotentials.size());
 	}
 
     /** Reads a big probabilistic network with canonical models. 
@@ -157,9 +137,6 @@ public class ElviraCanonicos {
         // Test a normal probNode potential
         ProbNode probNodeDCF = probNet.getProbNode("av_sin_catar");
         assertEquals(1, probNodeDCF.getPotentials().size());
-        ICIPotential iciPotential = 
-        	(ICIPotential)probNodeDCF.getPotentials().get(0);
-        assertEquals(8, iciPotential.getSubPotentials().size());
 	}
 
 

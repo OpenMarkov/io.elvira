@@ -454,24 +454,19 @@ public class ElviraParser implements ProbNetReader {
 				ICIModelType model;
 				if (reservedWord == ReservedWord.OR) {
 					model = ICIModelType.OR;
-					potential = new MaxPotential(model, variables, 
-							PotentialRole.CONDITIONAL_PROBABILITY);
+					potential = new MaxPotential(model, variables);
 				} else if (reservedWord == ReservedWord.CAUSAL_MAX) {
 					model = ICIModelType.CAUSAL_MAX;
-					potential = new MaxPotential(model, variables, 
-							PotentialRole.CONDITIONAL_PROBABILITY);
+					potential = new MaxPotential(model, variables);
 				} else if (reservedWord == ReservedWord.GENERALIZED_MAX) {
 					model = ICIModelType.GENERAL_MAX;
-					potential = new MaxPotential(model, variables, 
-							PotentialRole.CONDITIONAL_PROBABILITY);
+					potential = new MaxPotential(model, variables);
 				} else if (reservedWord == ReservedWord.AND) {
 					model = ICIModelType.AND;
-					potential = new MinPotential(model, variables, 
-							PotentialRole.CONDITIONAL_PROBABILITY);
+					potential = new MinPotential(model, variables);
 				} else if (reservedWord == ReservedWord.CAUSAL_MIN) {
 					model = ICIModelType.CAUSAL_MIN;
-					potential = new MinPotential(model, variables, 
-							PotentialRole.CONDITIONAL_PROBABILITY);
+					potential = new MinPotential(model, variables);
 				} else if (reservedWord == ReservedWord.PRODUCT) {
 					ProbNode probNode = probNet.getProbNode(variables.get(0));
 					probNode.setUtilityCombinationFunction(
@@ -482,8 +477,7 @@ public class ElviraParser implements ProbNetReader {
 							UtilityCombinationFunction.SUM);
 				} else {
 					model = ICIModelType.GENERAL_MIN;
-					potential = new MinPotential(model, variables, 
-							PotentialRole.CONDITIONAL_PROBABILITY);
+					potential = new MinPotential(model, variables);
 				}
 				if (reservedWord != ReservedWord.PRODUCT && 
 						reservedWord != ReservedWord.SUM){
@@ -580,11 +574,9 @@ public class ElviraParser implements ProbNetReader {
 		ICIPotential openMarkovPotential = null;
 		if ((model == ICIModelType.OR) || (model == ICIModelType.CAUSAL_MAX) || 
 				(model == ICIModelType.GENERAL_MAX)) {
-			openMarkovPotential = new MaxPotential(model, auxVariables, 
-					PotentialRole.CONDITIONAL_PROBABILITY);
+			openMarkovPotential = new MaxPotential(model, auxVariables);
 		} else {
-			openMarkovPotential = new MinPotential(model, auxVariables, 
-					PotentialRole.CONDITIONAL_PROBABILITY);
+			openMarkovPotential = new MinPotential(model, auxVariables);
 		}
 	    openMarkovPotential.properties = elviraPotential.properties;
 		return openMarkovPotential;
@@ -615,8 +607,16 @@ public class ElviraParser implements ProbNetReader {
 					throw new ParserException("Sub-potential " + relation + 
 							" does not exist.");
 				} else {
-					potential.addSubPotential(subPotential);
-					subPotentials.remove(relation);
+				    if(subPotential.getVariables ().size () > 1)
+				    {
+				        potential.setNoisyParameters ( subPotential.getVariable (1), //parent
+				                                       subPotential.values);
+				    }else
+				    {
+                        potential.setLeakyParameters ( subPotential.values);
+				    }
+                    subPotentials.remove(relation);
+				    
 				}
 			}
 		}

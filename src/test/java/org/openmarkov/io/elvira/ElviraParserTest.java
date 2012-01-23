@@ -9,7 +9,9 @@
 
 package org.openmarkov.io.elvira;
 
-import static org.junit.Assert.*;
+import static org.junit.Assert.assertEquals;
+import static org.junit.Assert.assertNotNull;
+import static org.junit.Assert.assertTrue;
 
 import java.net.URL;
 import java.util.ArrayList;
@@ -23,7 +25,6 @@ import org.openmarkov.core.model.network.ProbNode;
 import org.openmarkov.core.model.network.State;
 import org.openmarkov.core.model.network.Variable;
 import org.openmarkov.core.model.network.potential.Potential;
-import org.openmarkov.core.model.network.potential.TablePotential;
 import org.openmarkov.core.model.network.potential.canonical.ICIPotential;
 import org.openmarkov.core.model.network.type.BayesianNetworkType;
 
@@ -111,27 +112,21 @@ public class ElviraParserTest {
 		ICIPotential mechaVitreaPotential = 
 			(ICIPotential) mechaVitreaPotentials.get(0);
 		// Test sub-potentials
-		ArrayList<TablePotential> mechaVitreaSubPotentials = 
-			mechaVitreaPotential.getSubPotentials();
 		Variable miopiaMagnaVariable = probNet.getVariable("miopia_magna");
 		assertNotNull(miopiaMagnaVariable);
-		boolean miopiaMagnaPresent = false;
-		for (TablePotential potential : mechaVitreaSubPotentials) {
-			ArrayList<Variable> variables = potential.getVariables();
-			if (variables.contains(miopiaMagnaVariable)) {
-				miopiaMagnaPresent = true;
-				// Test conversion to OpenMarkov potential
-				// Test ordination of variables
-				assertEquals(miopiaMagnaVariable, variables.get(1));
-				assertEquals(mechaVitreaVariable, variables.get(0));
-				// Test potential table
-				assertEquals(1.0, potential.values[0], maxError);
-				assertEquals(0.0, potential.values[1], maxError);
-				assertEquals(0.95, potential.values[2], maxError);
-				assertEquals(0.05, potential.values[3], maxError);
-			}
-		}
-		assertTrue(miopiaMagnaPresent);
+        // Test conversion to OpenMarkov potential
+        // Test ordination of variables
+        assertEquals (miopiaMagnaVariable, mechaVitreaPotential.getVariable (1));
+        assertEquals (mechaVitreaVariable, mechaVitreaPotential.getVariable (0));
+        // Test potential table
+        assertEquals (1.0, mechaVitreaPotential.getNoisyParameters (miopiaMagnaVariable)[0],
+                      maxError);
+        assertEquals (0.0, mechaVitreaPotential.getNoisyParameters (miopiaMagnaVariable)[1],
+                      maxError);
+        assertEquals (0.95, mechaVitreaPotential.getNoisyParameters (miopiaMagnaVariable)[2],
+                      maxError);
+        assertEquals (0.05, mechaVitreaPotential.getNoisyParameters (miopiaMagnaVariable)[3],
+                      maxError);
 	}
 
 	// Integration tests
