@@ -15,8 +15,10 @@ import java.io.PrintWriter;
 import java.util.ArrayList;
 import java.util.HashMap;
 
+import org.openmarkov.core.exception.NonProjectablePotentialException;
 import org.openmarkov.core.exception.NotEnoughMemoryException;
 import org.openmarkov.core.exception.WriterException;
+import org.openmarkov.core.exception.WrongCriterionException;
 import org.openmarkov.core.model.graph.Node;
 import org.openmarkov.core.io.ProbNetWriter;
 import org.openmarkov.core.io.format.annotation.FormatType;
@@ -28,6 +30,9 @@ import org.openmarkov.core.model.network.Variable;
 import org.openmarkov.core.model.network.VariableType;
 import org.openmarkov.core.model.network.potential.Potential;
 import org.openmarkov.core.model.network.potential.TablePotential;
+import org.openmarkov.core.model.network.potential.canonical.ICIFamily;
+import org.openmarkov.core.model.network.potential.canonical.ICIModelType;
+import org.openmarkov.core.model.network.potential.canonical.ICIPotential;
 import org.openmarkov.core.model.network.potential.operation.DiscretePotentialOperations;
 import org.openmarkov.core.model.network.type.BayesianNetworkType;
 import org.openmarkov.core.model.network.type.InfluenceDiagramType;
@@ -429,9 +434,10 @@ public class ElviraWriter implements ProbNetWriter {
 	 * @param infoNet
 	 *            <code>InfoNet</code>
 	 * @throws NotEnoughMemoryException
+	 * @throws WriterException 
 	 */
 	private void writeElviraRelations(PrintWriter out, ProbNet probNet)
-			throws NotEnoughMemoryException {
+			throws NotEnoughMemoryException, WriterException {
 		// relations comment
 		out.println("//		Network Relationships:");
 		out.println();
@@ -463,42 +469,81 @@ public class ElviraWriter implements ProbNetWriter {
 			}
 			out.println('{');
 
-			TablePotential elviraPotential = openMarkov2ElviraPotential((TablePotential) potential);
-
-			HashMap<String, Object> infoPotential = potential.properties;
-			if ((infoPotential != null) && (infoPotential.size() > 0)) {
-				String comment = (String) infoPotential.get("comment");
-				if ((comment != null) && (comment.length() > 0)) {
-					out.println("comment = " + '"' + comment + '"' + ";");
+			TablePotential elviraPotential;
+			if (potential.getClass() != TablePotential.class) {
+				if (potential instanceof ICIPotential) {
+					writeICIPotential(out, (ICIPotential)potential);
+				} else {
+					try {
+						elviraPotential = potential.tableProject(null, null).get(0);
+					} catch (NonProjectablePotentialException e) {
+						throw new WriterException("Can not project potential type " + 
+								potential.getClass().toString() + " to a TablePotential in " +
+										"ElviraWriter.");
+					} catch (WrongCriterionException e) {
+						throw new WriterException("Exception writing potential type " + 
+								potential.getClass().toString() + ": " + e.getMessage());
+					}
+					writeElviraTablePotential(out, openMarkov2ElviraPotential(elviraPotential));
 				}
-				String kindOfRelation = (String) infoPotential
-						.get("kindrelation");
-				if (kindOfRelation != null) {
-					out.println("kind-of-relation = " + kindOfRelation + ";");
-				}
-				String deterministic = (String) infoPotential.get("deterministic");
-				if (deterministic != null) {
-					out.println("deterministic=" + deterministic + ";");
-				}
+			} else {
+				writeElviraTablePotential(out, openMarkov2ElviraPotential((TablePotential)potential));
 			}
 
-			// write table
-			out.print("values = table(");
-			for (int i = 0; i < elviraPotential.values.length; i++) {
-				out.print(elviraPotential.values[i]);
-				if (i < elviraPotential.values.length - 1) {
-					out.print(" ");
-				}
-				if (((i + 1) % 20) == 0) {
-					out.println();
-				}
-			}
-			out.println(" );");
-			out.println('}');
-			out.println();
 		}
 		out.println('}');
 		out.println();
+	}
+
+	/** @param out. <code>PrintWriter</code>
+	 * @param elviraPotential. <code>TablePotential</code> */
+	private void writeElviraTablePotential(PrintWriter out, TablePotential elviraPotential) {
+		HashMap<String, Object> infoPotential = elviraPotential.properties;
+		if ((infoPotential != null) && (infoPotential.size() > 0)) {
+			String comment = (String) infoPotential.get("comment");
+			if ((comment != null) && (comment.length() > 0)) {
+				out.println("comment = " + '"' + comment + '"' + ";");
+			}
+			String kindOfRelation = (String) infoPotential
+					.get("kindrelation");
+			if (kindOfRelation != null) {
+				out.println("kind-of-relation = " + kindOfRelation + ";");
+			}
+			String deterministic = (String) infoPotential.get("deterministic");
+			if (deterministic != null) {
+				out.println("deterministic=" + deterministic + ";");
+			}
+		}
+
+		// write table
+		out.print("values = table(");
+		for (int i = 0; i < elviraPotential.values.length; i++) {
+			out.print(elviraPotential.values[i]);
+			if (i < elviraPotential.values.length - 1) {
+				out.print(" ");
+			}
+			if (((i + 1) % 20) == 0) {
+				out.println();
+			}
+		}
+		out.println(" );");
+		out.println('}');
+		out.println();
+	}
+
+	private void writeICIPotential(PrintWriter out, ICIPotential potential) 
+			throws NotEnoughMemoryException, WriterException {
+		ICIFamily family = potential.getFamily();
+		ICIModelType model = potential.getModelType();
+		try {
+			ArrayList<TablePotential> subPotentials = potential.tableProject(null, null);
+			
+		} catch (NonProjectablePotentialException e) {
+			throw new WriterException("Can not get sub-potentials of canonical potential:" + 
+					potential);
+		} catch (WrongCriterionException e) {
+			throw new WriterException("Can not project canonical potential:" + potential);
+		}
 	}
 
 	/** Generate a <code>HashMap</code> with the <code>probNet</code> 
