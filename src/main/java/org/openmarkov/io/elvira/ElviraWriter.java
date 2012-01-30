@@ -531,13 +531,55 @@ public class ElviraWriter implements ProbNetWriter {
 		out.println();
 	}
 
+	/** @param out. <code>PrintWriter</code>
+	 * @param potential. <code>ICIPotential</code>
+	 * @throws <code>NotEnoughMemoryException</code>
+	 * @throws <code>WriterException</code> */
 	private void writeICIPotential(PrintWriter out, ICIPotential potential) 
 			throws NotEnoughMemoryException, WriterException {
-		ICIFamily family = potential.getFamily();
-		ICIModelType model = potential.getModelType();
 		try {
-			ArrayList<TablePotential> subPotentials = potential.tableProject(null, null);
+			// Write main relation
+			// Preamble
+			out.print("relation ");
+			ArrayList<Variable> potentialVariables = potential.getVariables();
+			for (Variable variable : potentialVariables) {
+				out.print(variable.getName() + " ");
+			}
+			out.println("{");
+			out.println("comment = \"" + potential.getComment() + "\";");
+			out.println("deterministic=false;");
+			// Write function type
+			out.println("values = function");
+			out.print("          ");
+			ICIModelType modelType = potential.getModelType();
+			switch (modelType) {
+			case OR: out.print("Or"); break;
+			case CAUSAL_MAX: out.print("CausalMax"); break;
+			case GENERAL_MAX: out.print("GeneralizedMax"); break;
+			case AND: out.print("And"); break;
+			case CAUSAL_MIN: out.print("CausalMin"); break;
+			case GENERAL_MIN: out.print("GeneralizedMin"); break;
+			default: throw new WriterException("Trying to write an ICI model (" + 
+					modelType.toString() + ") not supported by Elvira format");
+			}
+			out.print("(");
+			Variable conditionedVariable = potentialVariables.get(0);
+			int numVariables = potentialVariables.size();
+			for (int i = 1; i < numVariables; i++) {
+				Variable conditioningVariable = potentialVariables.get(1);
+				out.print(conditionedVariable.toString() + conditioningVariable.toString() + ",");
+			}
+			out.println(conditionedVariable.toString() + "Residual);");
+			out.println();
+			out.println("henrionVSdiez = \"Diez\";");
+			out.println("}");
+			out.println();
 			
+			// Write sub-potentials
+			ArrayList<TablePotential> subPotentials = potential.tableProject(null, null);
+			for (TablePotential subPotential : subPotentials) {
+				writeElviraTablePotential(out, subPotential);
+			}
 		} catch (NonProjectablePotentialException e) {
 			throw new WriterException("Can not get sub-potentials of canonical potential:" + 
 					potential);
