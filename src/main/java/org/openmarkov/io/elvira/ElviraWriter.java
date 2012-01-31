@@ -455,12 +455,12 @@ public class ElviraWriter implements ProbNetWriter {
 	 * @throws WriterException */
 	private void writeElviraTablePotential(PrintWriter out, Potential potential) 
 			throws NotEnoughMemoryException, WriterException {
-		writeElviraPotentialPreamble(out, potential);
+		writeCommonElviraPotentialPreamble(out, potential);
 		TablePotential elviraPotential;
 		if (potential.getClass() != TablePotential.class) {
 			if (potential instanceof ICIPotential) {
-				writeElviraICIPotentialPreamble(out, (ICIPotential)potential);
-				writeICIPotentialBody(out, (ICIPotential)potential);
+				writeICIElviraPotentialPreamble(out, potential.getVariables());
+				writeICIElviraPotentialBody(out, (ICIPotential)potential);
 			} else {
 				try {
 					elviraPotential = potential.tableProject(null, null).get(0);
@@ -481,11 +481,11 @@ public class ElviraWriter implements ProbNetWriter {
 	
 	/** @param out. <code>PrintWriter</code>
 	 * @param potential. <code>Potential</code>	 */
-	private void writeElviraICIPotentialPreamble(PrintWriter out, Potential potential) {
+	private void writeICIElviraPotentialPreamble(PrintWriter out, ArrayList<Variable> variables) {
 		out.println("kind-of-relation = potential;");
 		out.println("active=false;");
 		out.print("name-of-relation = ");
-		for (Variable variable : potential.getVariables()) {
+		for (Variable variable : variables) {
 			out.print(variable.getName());
 		}
 		out.println(";");
@@ -494,34 +494,45 @@ public class ElviraWriter implements ProbNetWriter {
 	
 	/** @param out. <code>PrintWriter</code>
 	 * @param potential. <code>Potential</code>	 */
-	private void writeElviraPotentialPreamble(PrintWriter out, Potential potential) {
+	private void writeCommonElviraPotentialPreamble(PrintWriter out, Potential potential) {
 		out.print("relation ");
 		// The potentials in OpenMarkov are stored in the opposite in Elvira
 		// The same method do the two conversions:
 		// Elvira -> OpenMarkov and OpenMarkov -> Elvira
 		if (potential.isUtility()) {
-			Variable utilityVariable = potential.getUtilityVariable();
-			if (utilityVariable != null) {
-				if (utilityVariable.getName().contains(" ")) {
-					out.print("\"" + utilityVariable.getName() + "\" ");
-				} else
-					out.print(utilityVariable.getName() + " ");
-			}
+			writeUtilityVariable(out, potential.getUtilityVariable());
 		}
+		writeVariables(out, potential.getVariables());
 
-		ArrayList<Variable> openMarkovVariables = potential.getVariables();
-		int numVariables = openMarkovVariables.size();
-		for (int i = 0; i < numVariables; i++) {
-			if (openMarkovVariables.get(i).getName().contains(" ")) {
-				out.print("\"" + openMarkovVariables.get(i).getName() + "\" ");
-			} else
-				out.print(openMarkovVariables.get(i).getName() + " ");
-		}
 		String comment = potential.getComment();
 		if (!comment.isEmpty()) {
 			out.println("comment = \"" + potential.getComment() + "\";");
 		}
+		
 		out.println('{');
+	}
+	
+	/** @param out. <code>PrintWriter</code>
+	 * @param utilityVariable. <code>Variable</code> */
+	private void writeUtilityVariable(PrintWriter out, Variable utilityVariable) {
+		if (utilityVariable != null) {
+			if (utilityVariable.getName().contains(" ")) {
+				out.print("\"" + utilityVariable.getName() + "\" ");
+			} else
+				out.print(utilityVariable.getName() + " ");
+		}
+	}
+	
+	/** @param out. <code>PrintWriter</code>
+	 * @param utilityVariable. <code>ArrayList</code> of <code>Variable</code> */
+	private void writeVariables(PrintWriter out, ArrayList<Variable> variables) {
+		int numVariables = variables.size();
+		for (int i = 0; i < numVariables; i++) {
+			if (variables.get(i).getName().contains(" ")) {
+				out.print("\"" + variables.get(i).getName() + "\" ");
+			} else
+				out.print(variables.get(i).getName() + " ");
+		}		
 	}
 
 	/** @param out. <code>PrintWriter</code>
@@ -545,10 +556,17 @@ public class ElviraWriter implements ProbNetWriter {
 		}
 
 		// write table
+		writeElviraTable(out, elviraPotential.values);
+		out.println();
+	}
+
+	/** @param out. <code>PrintWriter</code>
+	 * @param values. <code>double[]</code> */
+	private void writeElviraTable(PrintWriter out, double[] values) {
 		out.print("values = table(");
-		for (int i = 0; i < elviraPotential.values.length; i++) {
-			out.print(elviraPotential.values[i]);
-			if (i < elviraPotential.values.length - 1) {
+		for (int i = 0; i < values.length; i++) {
+			out.print(values[i]);
+			if (i < values.length - 1) {
 				out.print(" ");
 			}
 			if (((i + 1) % 20) == 0) {
@@ -557,53 +575,51 @@ public class ElviraWriter implements ProbNetWriter {
 		}
 		out.println(" );");
 		out.println('}');
-		out.println();
 	}
 
 	/** @param out. <code>PrintWriter</code>
 	 * @param potential. <code>ICIPotential</code>
 	 * @throws <code>NotEnoughMemoryException</code>
 	 * @throws <code>WriterException</code> */
-	private void writeICIPotentialBody(PrintWriter out, ICIPotential potential) 
+	private void writeICIElviraPotentialBody(PrintWriter out, ICIPotential potential) 
 			throws NotEnoughMemoryException, WriterException {
-		try {
-			out.println("values = function");
-			out.print("          ");
-			ICIModelType modelType = potential.getModelType();
-			switch (modelType) {
-			case OR: out.print("Or"); break;
-			case CAUSAL_MAX: out.print("CausalMax"); break;
-			case GENERAL_MAX: out.print("GeneralizedMax"); break;
-			case AND: out.print("And"); break;
-			case CAUSAL_MIN: out.print("CausalMin"); break;
-			case GENERAL_MIN: out.print("GeneralizedMin"); break;
-			default: throw new WriterException("Trying to write an ICI model (" + 
-					modelType.toString() + ") not supported by Elvira format");
-			}
-			out.print("(");
-			ArrayList<Variable> potentialVariables = potential.getVariables();
-			Variable conditionedVariable = potentialVariables.get(0);
-			int numVariables = potentialVariables.size();
-			for (int i = 1; i < numVariables; i++) {
-				Variable conditioningVariable = potentialVariables.get(1);
-				out.print(conditionedVariable.toString() + conditioningVariable.toString() + ",");
-			}
-			out.println(conditionedVariable.toString() + "Residual);");
-			out.println();
-			out.println("henrionVSdiez = \"Diez\";");
-			out.println("}");
-			out.println();
-			
-			// Write sub-potentials
-			ArrayList<TablePotential> subPotentials = potential.tableProject(null, null);
-			for (TablePotential subPotential : subPotentials) {
-				writeElviraTablePotential(out, subPotential);
-			}
-		} catch (NonProjectablePotentialException e) {
-			throw new WriterException("Can not get sub-potentials of canonical potential:" + 
-					potential);
-		} catch (WrongCriterionException e) {
-			throw new WriterException("Can not project canonical potential:" + potential);
+		out.println("values = function");
+		out.print("          ");
+		ICIModelType modelType = potential.getModelType();
+		switch (modelType) {
+		case OR: out.print("Or"); break;
+		case CAUSAL_MAX: out.print("CausalMax"); break;
+		case GENERAL_MAX: out.print("GeneralizedMax"); break;
+		case AND: out.print("And"); break;
+		case CAUSAL_MIN: out.print("CausalMin"); break;
+		case GENERAL_MIN: out.print("GeneralizedMin"); break;
+		default: throw new WriterException("Trying to write an ICI model (" + 
+				modelType.toString() + ") not supported by Elvira format");
+		}
+		out.print("(");
+		ArrayList<Variable> potentialVariables = potential.getVariables();
+		Variable conditionedVariable = potentialVariables.get(0);
+		int numVariables = potentialVariables.size();
+		for (int i = 1; i < numVariables; i++) {
+			Variable conditioningVariable = potentialVariables.get(i);
+			out.print(conditionedVariable.toString() + conditioningVariable.toString() + ",");
+		}
+		out.println(conditionedVariable.toString() + "Residual);");
+		out.println();
+		out.println("henrionVSdiez = \"Diez\";");
+		out.println("}");
+		out.println();
+		
+		// Write sub-potentials
+		for (int i = 1; i < numVariables; i++) {
+			Variable conditioningVariable = potentialVariables.get(i);
+			ArrayList<Variable> subPotentialVariables = new ArrayList<Variable>(2);
+			subPotentialVariables.add(conditionedVariable);
+			subPotentialVariables.add(conditioningVariable);
+			writeVariables(out, subPotentialVariables);
+			writeICIElviraPotentialPreamble(out, subPotentialVariables);
+			double[] noisyParameters = potential.getNoisyParameters(conditioningVariable);
+			writeElviraTable(out, noisyParameters);
 		}
 	}
 
