@@ -413,16 +413,14 @@ public class ElviraWriter implements ProbNetWriter {
 			for (Node child : children) {
 				out.print("link ");
 				if (parentProbNode.getVariable().getName().contains(" ")) {
-					out.print("\"" + parentProbNode.getVariable().getName()
-							+ "\" ");
+					out.print("\"" + parentProbNode.getVariable().getName()	+ "\" ");
 				} else
 					out.print(parentProbNode.getVariable().getName() + " ");
 				ProbNode childProbNode = (ProbNode) child.getObject();
 				if (childProbNode.getVariable().getName().contains(" ")) {
-					out.print("\"" + childProbNode.getVariable().getName()
-							+ "\";");
+					out.println("\"" + childProbNode.getVariable().getName() + "\";");
 				} else
-					out.print(childProbNode.getVariable().getName() + ";");
+					out.println(childProbNode.getVariable().getName() + ";");
 				out.println();
 			}
 		}
@@ -445,59 +443,90 @@ public class ElviraWriter implements ProbNetWriter {
 		// relations
 		ArrayList<Potential> potentials = probNet.getPotentials();
 		for (Potential potential : potentials) {
-			out.print("relation ");
-			// The potentials in OpenMarkov are stored in the opposite in Elvira
-			// The same method do the two conversions:
-			// Elvira -> OpenMarkov and OpenMarkov -> Elvira
-			if (potential.isUtility()) {
-				Variable utilityVariable = potential.getUtilityVariable();
-				if (utilityVariable != null) {
-					if (utilityVariable.getName().contains(" ")) {
-						out.print("\"" + utilityVariable.getName() + "\" ");
-					} else
-						out.print(utilityVariable.getName() + " ");
-				}
-			}
-
-			ArrayList<Variable> openMarkovVariables = potential.getVariables();
-			int numVariables = openMarkovVariables.size();
-			for (int i = 0; i < numVariables; i++) {
-				if (openMarkovVariables.get(i).getName().contains(" ")) {
-					out.print("\"" + openMarkovVariables.get(i).getName() + "\" ");
-				} else
-					out.print(openMarkovVariables.get(i).getName() + " ");
-			}
-			out.println('{');
-
-			TablePotential elviraPotential;
-			if (potential.getClass() != TablePotential.class) {
-				if (potential instanceof ICIPotential) {
-					writeICIPotential(out, (ICIPotential)potential);
-				} else {
-					try {
-						elviraPotential = potential.tableProject(null, null).get(0);
-					} catch (NonProjectablePotentialException e) {
-						throw new WriterException("Can not project potential type " + 
-								potential.getClass().toString() + " to a TablePotential in " +
-										"ElviraWriter.");
-					} catch (WrongCriterionException e) {
-						throw new WriterException("Exception writing potential type " + 
-								potential.getClass().toString() + ": " + e.getMessage());
-					}
-					writeElviraTablePotential(out, openMarkov2ElviraPotential(elviraPotential));
-				}
-			} else {
-				writeElviraTablePotential(out, openMarkov2ElviraPotential((TablePotential)potential));
-			}
-
+			writeElviraTablePotential(out, potential);
 		}
 		out.println('}');
 		out.println();
 	}
+	
+	/** @param out. <code>PrintWriter</code>
+	 * @param potential. <code>Potential</code>
+	 * @throws NotEnoughMemoryException
+	 * @throws WriterException */
+	private void writeElviraTablePotential(PrintWriter out, Potential potential) 
+			throws NotEnoughMemoryException, WriterException {
+		writeElviraPotentialPreamble(out, potential);
+		TablePotential elviraPotential;
+		if (potential.getClass() != TablePotential.class) {
+			if (potential instanceof ICIPotential) {
+				writeElviraICIPotentialPreamble(out, (ICIPotential)potential);
+				writeICIPotentialBody(out, (ICIPotential)potential);
+			} else {
+				try {
+					elviraPotential = potential.tableProject(null, null).get(0);
+				} catch (NonProjectablePotentialException e) {
+					throw new WriterException("Can not project potential type " + 
+							potential.getClass().toString() + " to a TablePotential in " +
+									"ElviraWriter.");
+				} catch (WrongCriterionException e) {
+					throw new WriterException("Exception writing potential type " + 
+							potential.getClass().toString() + ": " + e.getMessage());
+				}
+				writeElviraTable(out, openMarkov2ElviraPotential(elviraPotential));
+			}
+		} else {
+			writeElviraTable(out, openMarkov2ElviraPotential((TablePotential)potential));
+		}		
+	}
+	
+	/** @param out. <code>PrintWriter</code>
+	 * @param potential. <code>Potential</code>	 */
+	private void writeElviraICIPotentialPreamble(PrintWriter out, Potential potential) {
+		out.println("kind-of-relation = potential;");
+		out.println("active=false;");
+		out.print("name-of-relation = ");
+		for (Variable variable : potential.getVariables()) {
+			out.print(variable.getName());
+		}
+		out.println(";");
+		out.println("deterministic=false;");
+	}
+	
+	/** @param out. <code>PrintWriter</code>
+	 * @param potential. <code>Potential</code>	 */
+	private void writeElviraPotentialPreamble(PrintWriter out, Potential potential) {
+		out.print("relation ");
+		// The potentials in OpenMarkov are stored in the opposite in Elvira
+		// The same method do the two conversions:
+		// Elvira -> OpenMarkov and OpenMarkov -> Elvira
+		if (potential.isUtility()) {
+			Variable utilityVariable = potential.getUtilityVariable();
+			if (utilityVariable != null) {
+				if (utilityVariable.getName().contains(" ")) {
+					out.print("\"" + utilityVariable.getName() + "\" ");
+				} else
+					out.print(utilityVariable.getName() + " ");
+			}
+		}
+
+		ArrayList<Variable> openMarkovVariables = potential.getVariables();
+		int numVariables = openMarkovVariables.size();
+		for (int i = 0; i < numVariables; i++) {
+			if (openMarkovVariables.get(i).getName().contains(" ")) {
+				out.print("\"" + openMarkovVariables.get(i).getName() + "\" ");
+			} else
+				out.print(openMarkovVariables.get(i).getName() + " ");
+		}
+		String comment = potential.getComment();
+		if (!comment.isEmpty()) {
+			out.println("comment = \"" + potential.getComment() + "\";");
+		}
+		out.println('{');
+	}
 
 	/** @param out. <code>PrintWriter</code>
 	 * @param elviraPotential. <code>TablePotential</code> */
-	private void writeElviraTablePotential(PrintWriter out, TablePotential elviraPotential) {
+	private void writeElviraTable(PrintWriter out, TablePotential elviraPotential) {
 		HashMap<String, Object> infoPotential = elviraPotential.properties;
 		if ((infoPotential != null) && (infoPotential.size() > 0)) {
 			String comment = (String) infoPotential.get("comment");
@@ -535,20 +564,9 @@ public class ElviraWriter implements ProbNetWriter {
 	 * @param potential. <code>ICIPotential</code>
 	 * @throws <code>NotEnoughMemoryException</code>
 	 * @throws <code>WriterException</code> */
-	private void writeICIPotential(PrintWriter out, ICIPotential potential) 
+	private void writeICIPotentialBody(PrintWriter out, ICIPotential potential) 
 			throws NotEnoughMemoryException, WriterException {
 		try {
-			// Write main relation
-			// Preamble
-			out.print("relation ");
-			ArrayList<Variable> potentialVariables = potential.getVariables();
-			for (Variable variable : potentialVariables) {
-				out.print(variable.getName() + " ");
-			}
-			out.println("{");
-			out.println("comment = \"" + potential.getComment() + "\";");
-			out.println("deterministic=false;");
-			// Write function type
 			out.println("values = function");
 			out.print("          ");
 			ICIModelType modelType = potential.getModelType();
@@ -563,6 +581,7 @@ public class ElviraWriter implements ProbNetWriter {
 					modelType.toString() + ") not supported by Elvira format");
 			}
 			out.print("(");
+			ArrayList<Variable> potentialVariables = potential.getVariables();
 			Variable conditionedVariable = potentialVariables.get(0);
 			int numVariables = potentialVariables.size();
 			for (int i = 1; i < numVariables; i++) {

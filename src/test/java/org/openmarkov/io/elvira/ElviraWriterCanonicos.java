@@ -3,12 +3,15 @@ package org.openmarkov.io.elvira;
 import static org.junit.Assert.*;
 
 import java.io.File;
+import java.io.FileNotFoundException;
 import java.net.URL;
 import java.util.ArrayList;
 
 import org.junit.Before;
 import org.junit.Test;
 import org.openmarkov.core.exception.NodeNotFoundException;
+import org.openmarkov.core.exception.ParserException;
+import org.openmarkov.core.exception.WriterException;
 import org.openmarkov.core.model.network.NodeType;
 import org.openmarkov.core.model.network.ProbNet;
 import org.openmarkov.core.model.network.State;
@@ -69,7 +72,22 @@ public class ElviraWriterCanonicos {
 		State [] statesX2 = {absent, present};
 		variableX2.setStates(statesX2); 
 		
-		// Create MaxPotential
+		// Create Potentials
+		// X1 Potential
+		ArrayList<Variable> X1Variables = new ArrayList<Variable>();
+		X1Variables.add(variableX1);
+		double [] tableX1 = {0.33333, 0.33333, 0.33333};
+		TablePotential X1Potential = 
+				new TablePotential(X1Variables, PotentialRole.CONDITIONAL_PROBABILITY, tableX1);
+		
+		// X2 Potential
+		ArrayList<Variable> X2Variables = new ArrayList<Variable>();
+		X2Variables.add(variableX2);
+		double [] tableX2 = {0.5, 0.5};
+		TablePotential X2Potential = 
+				new TablePotential(X2Variables, PotentialRole.CONDITIONAL_PROBABILITY, tableX2);
+		
+		// MaxPotential
 		// Variables
 		ArrayList<Variable> maxPotentialVariables = new ArrayList<Variable>();
 		maxPotentialVariables.add(variableY);
@@ -88,8 +106,6 @@ public class ElviraWriterCanonicos {
 		generalizedMax.setNoisyParameters(variableX2, tableYX2);
 		generalizedMax.setLeakyParameters(residual);
 		
-		// TODO Continuar
-		
 		miniICI = new ProbNet();
 		
 		NodeType nodeType = NodeType.CHANCE;
@@ -98,33 +114,45 @@ public class ElviraWriterCanonicos {
 		miniICI.addVariable(variableX1, nodeType);
 		miniICI.addVariable(variableX2, nodeType);
 		
-		//Links throws NodeNotFoundException
+		// Links throws NodeNotFoundException
 		try {
-			miniICI.addLink(variableY, variableX1, true);
+			miniICI.addLink(variableX1, variableY, true);
 		} catch (NodeNotFoundException e) {
-			fail("Can not create small network adding link A->B.");
+			fail("Can not create network adding link X1->Y.");
 		}
 		try {
-			miniICI.addLink(variableY, variableX2, true);
+			miniICI.addLink(variableX2, variableY, true);
 		} catch (NodeNotFoundException e) {
-			fail("Can not create small network adding link A->C.");
+			fail("Can not create network adding link X2->Y.");
 		}
-		try {
-			miniICI.addLink(variableX1, variableX2, true);
-		} catch (NodeNotFoundException e) {
-			fail("Can not create small network adding link B->C.");
-		}
-
+		
+		// Potentials
+		miniICI.addPotential(X1Potential);
+		miniICI.addPotential(X2Potential);
+		miniICI.addPotential(generalizedMax);
+		
 		URL url = this.getClass().getClassLoader().getResource(testFile);
 		testFilesPath = url.getPath();
 		testFilesPath = testFilesPath.substring(
 				0, testFilesPath.lastIndexOf(File.separatorChar));
+				
 	}
 	
 	
 	
 	@Test
 	public final void testWriteProbNet() {
+		String fullNetworkName = testFilesPath + File.separatorChar + "MiniICI.elv";
+		try {
+			ElviraWriter.getUniqueInstance().writeProbNet(fullNetworkName, miniICI);
+			ElviraParser.getUniqueInstance().loadProbNet(fullNetworkName);
+		} catch (WriterException e) {
+			fail("Can not write network: " + fullNetworkName);
+		} catch (FileNotFoundException e) {
+			fail("Can not read network: " + fullNetworkName);
+		} catch (ParserException e) {
+			fail("Problem reading network: " + fullNetworkName);
+		}
 		
 	}
 
