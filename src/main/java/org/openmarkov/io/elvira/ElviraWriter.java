@@ -29,6 +29,7 @@ import org.openmarkov.core.model.network.State;
 import org.openmarkov.core.model.network.Variable;
 import org.openmarkov.core.model.network.VariableType;
 import org.openmarkov.core.model.network.potential.Potential;
+import org.openmarkov.core.model.network.potential.PotentialRole;
 import org.openmarkov.core.model.network.potential.TablePotential;
 import org.openmarkov.core.model.network.potential.canonical.ICIFamily;
 import org.openmarkov.core.model.network.potential.canonical.ICIModelType;
@@ -480,6 +481,13 @@ public class ElviraWriter implements ProbNetWriter {
 	}
 	
 	/** @param out. <code>PrintWriter</code>
+	 * @param variables. <code>ArrayList</code> of <code>Variable</code> */
+	private void writeSubPotentialTrash(PrintWriter out, ArrayList<Variable> variables) {
+		out.println("comment = \"new\";");
+		writeICIElviraPotentialPreamble(out, variables);
+	}
+
+	/** @param out. <code>PrintWriter</code>
 	 * @param potential. <code>Potential</code>	 */
 	private void writeICIElviraPotentialPreamble(PrintWriter out, ArrayList<Variable> variables) {
 		out.println("kind-of-relation = potential;");
@@ -488,7 +496,10 @@ public class ElviraWriter implements ProbNetWriter {
 		for (Variable variable : variables) {
 			out.print(variable.getName());
 		}
-		out.println(";");
+		if (variables.size() == 1) {
+			out.print("Residual");
+		}
+		out.print(";");
 		out.println("deterministic=false;");
 	}
 	
@@ -504,11 +515,6 @@ public class ElviraWriter implements ProbNetWriter {
 		}
 		writeVariables(out, potential.getVariables());
 
-		String comment = potential.getComment();
-		if (!comment.isEmpty()) {
-			out.println("comment = \"" + potential.getComment() + "\";");
-		}
-		
 		out.println('{');
 	}
 	
@@ -536,8 +542,10 @@ public class ElviraWriter implements ProbNetWriter {
 	}
 
 	/** @param out. <code>PrintWriter</code>
-	 * @param elviraPotential. <code>TablePotential</code> */
-	private void writeElviraTable(PrintWriter out, TablePotential elviraPotential) {
+	 * @param elviraPotential. <code>TablePotential</code> 
+	 * @throws NotEnoughMemoryException */
+	private void writeElviraTable(PrintWriter out, TablePotential elviraPotential) 
+			throws NotEnoughMemoryException {
 		HashMap<String, Object> infoPotential = elviraPotential.properties;
 		if ((infoPotential != null) && (infoPotential.size() > 0)) {
 			String comment = (String) infoPotential.get("comment");
@@ -556,13 +564,22 @@ public class ElviraWriter implements ProbNetWriter {
 		}
 
 		// write table
-		writeElviraTable(out, elviraPotential.values);
+		writeElviraTable(out, null, elviraPotential.values);
 		out.println();
 	}
 
-	/** @param out. <code>PrintWriter</code>
-	 * @param values. <code>double[]</code> */
-	private void writeElviraTable(PrintWriter out, double[] values) {
+	/** @param variables TODO
+	 * @param out. <code>PrintWriter</code>
+	 * @param values. <code>double[]</code> 
+	 * @throws NotEnoughMemoryException */
+	private void writeElviraTable(PrintWriter out, ArrayList<Variable> variables, double[] values) 
+			throws NotEnoughMemoryException {
+		if (variables != null) {
+			TablePotential openMarkovPotential = 
+					new TablePotential(variables, PotentialRole.CONDITIONAL_PROBABILITY, values);
+			TablePotential elviraPotential = openMarkov2ElviraPotential(openMarkovPotential);
+			values = elviraPotential.values;
+		}
 		out.print("values = table(");
 		for (int i = 0; i < values.length; i++) {
 			out.print(values[i]);
@@ -614,15 +631,28 @@ public class ElviraWriter implements ProbNetWriter {
 		for (int i = 1; i < numVariables; i++) {
 			Variable conditioningVariable = potentialVariables.get(i);
 			ArrayList<Variable> subPotentialVariables = new ArrayList<Variable>(2);
+			out.print("relation ");
 			subPotentialVariables.add(conditionedVariable);
 			subPotentialVariables.add(conditioningVariable);
 			writeVariables(out, subPotentialVariables);
-			writeICIElviraPotentialPreamble(out, subPotentialVariables);
+			out.println(" {");
+			writeSubPotentialTrash(out, subPotentialVariables);
 			double[] noisyParameters = potential.getNoisyParameters(conditioningVariable);
-			writeElviraTable(out, noisyParameters);
+			writeElviraTable(out, subPotentialVariables, noisyParameters);
+			out.println();
 		}
+		// Write residual potential
+		ArrayList<Variable> residualVariable = new ArrayList<Variable>(1);
+		residualVariable.add(conditionedVariable);
+		out.print("relation ");
+		writeVariables(out, residualVariable);
+		out.println(" {");
+		writeSubPotentialTrash(out, residualVariable);
+		double[] leakyParameters = potential.getLeakyParameters();
+		writeElviraTable(out, residualVariable, leakyParameters);
+		out.println();
 	}
-
+	
 	/** Generate a <code>HashMap</code> with the <code>probNet</code> 
 	 * adittionalProperties to write in a elvira format file.
 	 * @param probNet. <code>ProbNet</code> */

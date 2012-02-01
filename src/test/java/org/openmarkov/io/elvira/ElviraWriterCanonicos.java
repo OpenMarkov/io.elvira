@@ -143,6 +143,7 @@ public class ElviraWriterCanonicos {
 	@Test
 	public final void testWriteProbNet() {
 		String fullNetworkName = testFilesPath + File.separatorChar + "MiniICI.elv";
+		System.out.println(fullNetworkName);
 		try {
 			ElviraWriter.getUniqueInstance().writeProbNet(fullNetworkName, miniICI);
 			ElviraParser.getUniqueInstance().loadProbNet(fullNetworkName);
