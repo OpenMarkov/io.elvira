@@ -223,8 +223,12 @@ public class ElviraScanner {
 				readTokenType(streamTokenizer, TT_ASSIGNMENT);
 				readTokenType(streamTokenizer, TT_LEFTP);
 				ArrayList<String> states = new ArrayList<String>();
+				// TODO Remove next line, only to debug
+				System.out.println();
 				do {
 					states.add(readString(streamTokenizer));
+					// TODO Remove next line, only to debug
+					System.out.print(states.get(states.size() - 1) + ", ");
 				} while (streamTokenizer.ttype != TT_RIGHTP);
 				String[] stateList = new String[states.size()];
 				for (int i = 0; i < stateList.length; i++) {
@@ -334,6 +338,9 @@ public class ElviraScanner {
 						streamTokenizer.nextToken();
 					}
 					readNextToken = false;
+					// TODO Remove next line, only to debug
+					System.out.println("Identificador: " + identifier);
+
 					return new ElviraToken(TokenType.IDENTIFIER, identifier);
 				} else {
 					readNextToken = true;
