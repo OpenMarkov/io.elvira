@@ -229,6 +229,8 @@ public class ElviraParser implements ProbNetReader {
 			throws IOException, ParserException, ConstraintViolationException {
 		ProbNode probNode = null;
 		String variableName = token.getStringValue1();
+		// TODO Remove next line
+		System.out.println("Variable name: " + variableName);
 		NodeType nodeType = NodeType.CHANCE;
 		Variable variable = null;
 		HashMap<String, String> infoNode = new HashMap<String, String>();
