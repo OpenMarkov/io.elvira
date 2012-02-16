@@ -17,6 +17,7 @@ import org.junit.runners.Suite;
 	ElviraScannerTest.class,
 	ElviraMiniredesTest.class,
 	ElviraMiniIDTest.class,
+	ElviraIDsTest.class,
 	ElviraReaderCanonicos.class,
 	ElviraParserTest.class,
 	ElviraParserSVTest.class,
