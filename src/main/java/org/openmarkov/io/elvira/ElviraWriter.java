@@ -557,7 +557,7 @@ public class ElviraWriter implements ProbNetWriter {
 			if (kindOfRelation != null) {
 				out.println("kind-of-relation = " + kindOfRelation + ";");
 			}
-			String deterministic = (String) infoPotential.get("deterministic");
+			String deterministic = infoPotential.get("deterministic").toString();
 			if (deterministic != null) {
 				out.println("deterministic=" + deterministic + ";");
 			}
