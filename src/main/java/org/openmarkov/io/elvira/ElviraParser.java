@@ -18,7 +18,6 @@ import org.openmarkov.core.exception.ConstraintViolationException;
 import org.openmarkov.core.exception.NotEnoughMemoryException;
 import org.openmarkov.core.exception.ParserException;
 import org.openmarkov.core.exception.ProbNodeNotFoundException;
-import org.openmarkov.core.io.ProbNetInfo;
 import org.openmarkov.core.io.ProbNetReader;
 import org.openmarkov.core.io.format.annotation.FormatType;
 import org.openmarkov.core.model.network.EvidenceCase;
@@ -90,7 +89,7 @@ public class ElviraParser implements ProbNetReader {
 		return parser;
 	}
 	
-	public ProbNetInfo loadProbNet(String fileName) throws ParserException {
+	public ProbNet loadProbNet(String fileName) throws ParserException {
 		this.fileName = fileName;
 		try {
 			scanner.initializeScanner(fileName);
@@ -124,7 +123,7 @@ public class ElviraParser implements ProbNetReader {
 		
 		addSubPotentials(); // Only for canonical models
 
-		return new ProbNetInfo(probNet, new ArrayList<EvidenceCase> ());
+		return probNet;
 	}
 	
 	/** Reads the probNet type, creates the right compound constraint and
