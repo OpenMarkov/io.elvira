@@ -143,9 +143,11 @@ public class ElviraWriterCanonicos {
 		System.out.println(fullNetworkName);
 		try {
 			ElviraWriter.getUniqueInstance().writeProbNet(fullNetworkName, miniICI);
-			ElviraParser.getUniqueInstance().loadProbNet(fullNetworkName);
 		} catch (WriterException e) {
 			fail("Can not write network: " + fullNetworkName);
+		}
+		try {
+			ElviraParser.getUniqueInstance().loadProbNet(fullNetworkName);
 		} catch (FileNotFoundException e) {
 			fail("Can not read network: " + fullNetworkName);
 		} catch (ParserException e) {

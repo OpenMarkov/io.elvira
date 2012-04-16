@@ -147,7 +147,8 @@ public class ElviraWriterTest {
 		}
 		ProbNet readedNetwork = null;
 		try {
-			readedNetwork = ElviraParser.getUniqueInstance().loadProbNet(smallTestFile);
+			readedNetwork = ElviraParser.getUniqueInstance().
+					loadProbNet(smallTestFile).getProbNet();
 		} catch (FileNotFoundException e) {
 			fail("Not exists file: " + smallTestFile);
 		} catch (ParserException e) {
