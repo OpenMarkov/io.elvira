@@ -224,12 +224,22 @@ public class ElviraScanner {
 				readTokenType(streamTokenizer, TT_LEFTP);
 				ArrayList<String> states = new ArrayList<String>();
 				// TODO Remove next line, only to debug
-				System.out.println();
+				System.out.print("States: ");
 				do {
-					states.add(readString(streamTokenizer));
+					String stateName = readString(streamTokenizer);
+					if (stateName.contentEquals("_")) {
+						String lastState = states.get(states.size() - 1);
+						lastState = lastState + stateName;
+						if (streamTokenizer.sval != null) {
+							lastState = lastState + streamTokenizer.sval;
+							streamTokenizer.nextToken();
+						}
+					}
+					states.add(stateName);
 					// TODO Remove next line, only to debug
 					System.out.print(states.get(states.size() - 1) + ", ");
 				} while (streamTokenizer.ttype != TT_RIGHTP);
+				System.out.println();
 				String[] stateList = new String[states.size()];
 				for (int i = 0; i < stateList.length; i++) {
 					stateList[i] = states.get(i);
@@ -509,7 +519,12 @@ public class ElviraScanner {
 		if (readNextToken) {
 			streamTokenizer.nextToken();
 		}
-		String string = new String(streamTokenizer.sval);
+		String string;
+		if (streamTokenizer.ttype == TT_UNDERLINE) {
+			string = "_";
+		} else {
+			string = new String(streamTokenizer.sval);
+		}
 		streamTokenizer.nextToken();
 		readNextToken = false;
 		return string;

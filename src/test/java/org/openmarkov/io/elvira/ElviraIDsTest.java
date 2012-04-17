@@ -19,6 +19,9 @@ public class ElviraIDsTest {
 	/** Create a ElviraScanner and opens a file for tests */
 	public void setUp() throws Exception {
 		URL url = this.getClass().getClassLoader().getResource(testFile);
+		System.out.println(testFile);
+		System.out.println("-------------------------------------");
+		System.out.println();
 		probNet = ElviraParser.getUniqueInstance().loadProbNet(url.getFile()).getProbNet();
 	}
 	
