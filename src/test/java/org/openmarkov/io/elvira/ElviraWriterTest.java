@@ -4,6 +4,7 @@ import static org.junit.Assert.*;
 
 import java.io.File;
 import java.io.FileNotFoundException;
+import java.io.IOException;
 import java.net.URL;
 import java.util.ArrayList;
 import java.util.HashMap;
@@ -39,7 +40,7 @@ public class ElviraWriterTest {
 	// Methods
 	@Before
 	/** Creates a small ProbNet */
-	public void setUp() {
+	public void setUp() throws IOException {
 		//probNet small					
 		//Variables
 		String a = new String("A");
@@ -134,8 +135,15 @@ public class ElviraWriterTest {
 		small.addPotential((Potential)potentialvaluesCAB);
 
 		tatmanTestFile = getClass().getClassLoader().getResource(tatmanTestFile).getFile();
-		rootPath = getClass().getClassLoader ().getResource (".").getPath ();
-		smallTestFile = rootPath +"/"+smallTestFile;	
+		
+		URL url = this.getClass().getClassLoader().getResource("trivial3jensen.elv");
+		rootPath = url.getPath();
+		File file = new File(rootPath);
+		String absolutePath = file.getAbsolutePath();
+		String name = file.getName();
+		rootPath = absolutePath.substring(0, absolutePath.length() - name.length());
+
+		smallTestFile = rootPath + smallTestFile;	
 	}
 	
 	@Test
@@ -143,6 +151,7 @@ public class ElviraWriterTest {
 		try {
 			ElviraWriter.getUniqueInstance().writeProbNet(smallTestFile, small);
 		} catch (WriterException e) {
+			System.err.println(e.getMessage());
 			fail("Exception writing network: " + smallTestFile);
 		}
 		ProbNet readedNetwork = null;
@@ -150,8 +159,10 @@ public class ElviraWriterTest {
 			readedNetwork = ElviraParser.getUniqueInstance().
 					loadProbNet(smallTestFile).getProbNet();
 		} catch (FileNotFoundException e) {
+			System.err.println(e.getMessage());
 			fail("Not exists file: " + smallTestFile);
 		} catch (ParserException e) {
+			System.err.println(e.getMessage());
 			fail("Parser error in file: " + smallTestFile);
 		}
 		assertTrue(sameProbNets(small, readedNetwork));

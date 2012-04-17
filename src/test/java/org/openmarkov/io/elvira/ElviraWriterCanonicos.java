@@ -132,25 +132,32 @@ public class ElviraWriterCanonicos {
 		miniICI.addPotential(generalizedMax);
 		
 		testFilesPath = getClass().getClassLoader().getResource(".").getFile();
-				
 	}
-	
-	
 	
 	@Test
 	public final void testWriteProbNet() {
-		String fullNetworkName = testFilesPath + File.separatorChar + "MiniICI.elv";
+		URL url = this.getClass().getClassLoader().getResource("trivial3jensen.elv");
+		String rootPath = url.getPath();
+		File file = new File(rootPath);
+		String absolutePath = file.getAbsolutePath();
+		String name = file.getName();
+		rootPath = absolutePath.substring(0, absolutePath.length() - name.length());
+
+		String fullNetworkName = rootPath + "MiniICI.elv";
 		System.out.println(fullNetworkName);
 		try {
 			ElviraWriter.getUniqueInstance().writeProbNet(fullNetworkName, miniICI);
 		} catch (WriterException e) {
+			System.err.println(e.getMessage());
 			fail("Can not write network: " + fullNetworkName);
 		}
 		try {
 			ElviraParser.getUniqueInstance().loadProbNet(fullNetworkName);
 		} catch (FileNotFoundException e) {
+			System.err.println(e.getMessage());
 			fail("Can not read network: " + fullNetworkName);
 		} catch (ParserException e) {
+			System.err.println(e.getMessage());
 			fail("Problem reading network: " + fullNetworkName);
 		}
 		
