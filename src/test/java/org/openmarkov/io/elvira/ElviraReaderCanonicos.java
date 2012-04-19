@@ -118,7 +118,7 @@ public class ElviraReaderCanonicos {
 
         // Test a canonical potential
         assertNotNull(probNet); // Test NaN readed
-        ProbNode probNodeFPC = probNet.getProbNode("fvnd_pre_catar");
+        ProbNode probNodeFPC = probNet.getProbNode("fv-pre-catar");
         assertNotNull(probNodeFPC);
         ArrayList<Potential> potentials = probNodeFPC.getPotentials();
         assertNotNull(potentials);

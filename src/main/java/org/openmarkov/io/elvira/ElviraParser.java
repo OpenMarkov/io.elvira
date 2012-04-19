@@ -21,7 +21,6 @@ import org.openmarkov.core.exception.ProbNodeNotFoundException;
 import org.openmarkov.core.io.ProbNetInfo;
 import org.openmarkov.core.io.ProbNetReader;
 import org.openmarkov.core.io.format.annotation.FormatType;
-import org.openmarkov.core.model.network.EvidenceCase;
 import org.openmarkov.core.model.network.NodeType;
 import org.openmarkov.core.model.network.ProbNet;
 import org.openmarkov.core.model.network.ProbNode;
@@ -108,6 +107,7 @@ public class ElviraParser implements ProbNetReader {
 				token = getLinks(token);
 			}
 			getPotentials(token);
+			ElviraUtil.swapNameAndTitle(probNet);
 			
 		} catch (IOException e) {
 			throw new ParserException("Error reading general information in :" +
@@ -237,7 +237,11 @@ public class ElviraParser implements ProbNetReader {
 		do {
 			token = scanner.getNextToken();
 			ReservedWord reservedWord = token.getReservedWord();
-			if (reservedWord == ReservedWord.KIND_OF_NODE) {
+			if (reservedWord == ReservedWord.TITLE) {
+				token = scanner.getNextToken();
+				infoNode.put("Title", token.getIdentifierString());
+
+			} else if (reservedWord == ReservedWord.KIND_OF_NODE) {
 				token = scanner.getNextToken();
 				reservedWord = token.getReservedWord();
 				if (reservedWord == ReservedWord.CHANCE) {
@@ -349,7 +353,9 @@ public class ElviraParser implements ProbNetReader {
 			probNode.additionalProperties.put("Max",infoNode.get("Max"));
 		if (infoNode.get("Precision") != null)
 			probNode.additionalProperties.put("Precision",infoNode.get("Precision"));
-		
+		if (infoNode.get("Title") != null) {
+			probNode.additionalProperties.put("Title", infoNode.get("Title"));
+		}
 		return token;
 	}
 

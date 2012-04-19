@@ -92,7 +92,9 @@ public class ElviraWriter implements ProbNetWriter {
 		}
 		out = new PrintWriter(writer);
 		try {
+			ElviraUtil.swapNameAndTitle(probNet);
 			writeElviraNetwork(out, probNet);
+			ElviraUtil.swapNameAndTitle(probNet); // Restore previous version
 		} catch (NotEnoughMemoryException e) {
 			throw new WriterException("Not enough memory writing file " + 
 					netName + ".");
