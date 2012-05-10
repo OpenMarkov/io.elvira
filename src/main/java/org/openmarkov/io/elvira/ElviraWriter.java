@@ -602,7 +602,7 @@ public class ElviraWriter implements ProbNetWriter {
 	 * @throws <code>WriterException</code> */
 	private void writeICIElviraPotentialBody(PrintWriter out, ICIPotential potential) 
 			throws NotEnoughMemoryException, WriterException {
-		out.println("values = function");
+		out.println("values = function ");
 		out.print("          ");
 		ICIModelType modelType = potential.getModelType();
 		switch (modelType) {
