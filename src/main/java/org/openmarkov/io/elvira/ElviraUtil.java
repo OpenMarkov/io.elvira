@@ -6,6 +6,7 @@ import org.openmarkov.core.model.network.ProbNet;
 import org.openmarkov.core.model.network.ProbNode;
 import org.openmarkov.core.model.network.Variable;
 
+/** @author marias */
 public class ElviraUtil {
 
 	/**  */

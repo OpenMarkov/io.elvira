@@ -15,8 +15,8 @@ default node states = ("present" , "absent");
 node Disease_X(finite-states) {
 kind-of-node = chance;
 type-of-variable = finite-states;
-pos_x =109;
-pos_y =40;
+pos_x =107;
+pos_y =47;
 relevance = 7.0;
 purpose = "";
 num-states = 2;
@@ -116,28 +116,28 @@ relation Disease_X {
 comment = "";
 kind-of-relation = potential;
 deterministic=false;
-values= table (0.07 0.93 );
+values= generalizedTable (0.07 0.93 );
 }
 
 relation Result_Y Disease_X Test_T { 
 comment = "";
 kind-of-relation = potential;
 deterministic=false;
-values= table (0.0 1.0 0.0 1.0 0.91 0.0 0.03 0.0 0.09 0.0 0.97 0.0 );
+values= generalizedTable (0.0 1.0 0.0 1.0 0.91 0.0 0.03 0.0 0.09 0.0 0.97 0.0 );
 }
 
 relation Quality_of_life_U1 Disease_X Treatment_D { 
 comment = "";
 kind-of-relation = utility;
 deterministic=false;
-values= table (80.0 30.0 90.0 100.0 );
+values= generalizedTable (80.0|range(70.0,90.0) 30.0 90.0 100.0 );
 }
 
 relation Cost_of_test_U2 Test_T { 
 comment = "";
 kind-of-relation = utility;
 deterministic=false;
-values= table (-2.0 0.0 );
+values= generalizedTable (-2.0 0.0 );
 }
 
 relation Global_utility_U0 Cost_of_test_U2 Quality_of_life_U1 { 
@@ -148,4 +148,3 @@ values= function
           Sum();}
 
 }
-

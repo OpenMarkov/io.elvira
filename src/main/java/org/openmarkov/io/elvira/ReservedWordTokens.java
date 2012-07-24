@@ -11,6 +11,7 @@ package org.openmarkov.io.elvira;
 
 import java.util.Hashtable;
 
+/** @author marias */
 public class ReservedWordTokens {
 	
 	/** @return The enum that corresponds to the reserved word if it exists.

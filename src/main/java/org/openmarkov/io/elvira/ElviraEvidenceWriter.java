@@ -17,6 +17,7 @@ import org.openmarkov.core.model.network.EvidenceCase;
 import org.openmarkov.core.model.network.Finding;
 import org.openmarkov.core.model.network.Variable;
 
+/** @author marias */
 public class ElviraEvidenceWriter {
 
 	// Methods

@@ -40,7 +40,8 @@ import org.openmarkov.core.model.network.type.BayesianNetworkType;
 import org.openmarkov.core.model.network.type.InfluenceDiagramType;
 
 /** Reads a probabilistic network in Elvira format and builds a 
- *  <code>ProbNet</code> */
+ *  <code>ProbNet</code>
+ *  @author marias */
 @FormatType( name="ElviraParser", extension = "elv", description="Elvira", role="Reader")
 public class ElviraParser implements ProbNetReader {
 

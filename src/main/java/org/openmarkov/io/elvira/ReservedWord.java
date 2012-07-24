@@ -11,6 +11,7 @@ package org.openmarkov.io.elvira;
 
 import java.io.Serializable;
 
+/** @author marias */
 public enum ReservedWord implements Serializable {
 
 	ASSIGNMENT,

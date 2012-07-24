@@ -19,7 +19,7 @@ import org.openmarkov.core.exception.ParserException;
 
 
 /** Reads a Elvira file and generates tokens.
- * @author M.Arias */
+ * @author marias */
 public class ElviraScanner {
 
 	// Attributes

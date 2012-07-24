@@ -9,7 +9,8 @@
 
 package org.openmarkov.io.elvira;
 
-/** A token represents an identifier or a reserved word or a number. */
+/** A token represents an identifier or a reserved word or a number.
+ *  @author marias */
 public class ElviraToken {
 
 	// Attributes

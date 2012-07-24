@@ -39,7 +39,8 @@ import org.openmarkov.core.model.network.type.BayesianNetworkType;
 import org.openmarkov.core.model.network.type.InfluenceDiagramType;
 import org.openmarkov.core.model.network.type.NetworkType;
 
-/** This class writes a <code>ProbNet</code> in elvira format. */
+/** This class writes a <code>ProbNet</code> in elvira format. 
+ * @author marias */
 @FormatType( name="ElviraWriter", extension = "elv", description="Elvira", role="Writer")
 public class ElviraWriter implements ProbNetWriter {
 

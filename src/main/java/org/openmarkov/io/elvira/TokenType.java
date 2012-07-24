@@ -18,7 +18,7 @@ import java.io.Serializable;
  * <li>INTEGER
  * <li>DOUBLE
  * </ol>
- *  @author manuel */
+ *  @author marias */
 public enum TokenType implements Serializable {
 	IDENTIFIER(0),
 	RESERVED(1),
