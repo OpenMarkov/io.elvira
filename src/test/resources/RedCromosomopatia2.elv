@@ -56,7 +56,7 @@ num-states = 2;
 states = ("positivo" "negativo");
 }
 
-node ECO_2tr(finite-states) {
+node ECO_2_tr(finite-states) {
 kind-of-node = chance;
 type-of-variable = finite-states;
 pos_x =769;
@@ -71,7 +71,7 @@ states = ("positivo" "negativo");
 
 link Diagnostico Amniocentesis;
 
-link Diagnostico ECO_2tr;
+link Diagnostico ECO_2_tr;
 
 link Diagnostico Scr_2_tr;
 
@@ -107,7 +107,7 @@ deterministic=false;
 values= table (0.994 0.994 1.0E-4 0.0060 0.0060 0.9999 );
 }
 
-relation ECO_2tr Diagnostico { 
+relation ECO_2_tr Diagnostico { 
 comment = "";
 kind-of-relation = potential;
 deterministic=false;
