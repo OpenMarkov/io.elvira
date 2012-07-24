@@ -149,14 +149,14 @@ public class ElviraWriterTest {
 	@Test
 	public void testBNTwoNodes() {
 		try {
-			ElviraWriter.getUniqueInstance().writeProbNet(smallTestFile, small);
+			new ElviraWriter().writeProbNet(smallTestFile, small);
 		} catch (WriterException e) {
 			System.err.println(e.getMessage());
 			fail("Exception writing network: " + smallTestFile);
 		}
-		ProbNet readedNetwork = null;
+		ProbNet readNetwork = null;
 		try {
-			readedNetwork = ElviraParser.getUniqueInstance().
+			readNetwork = new ElviraParser ().
 					loadProbNet(smallTestFile).getProbNet();
 		} catch (FileNotFoundException e) {
 			System.err.println(e.getMessage());
@@ -165,7 +165,7 @@ public class ElviraWriterTest {
 			System.err.println(e.getMessage());
 			fail("Parser error in file: " + smallTestFile);
 		}
-		assertTrue(sameProbNets(small, readedNetwork));
+		assertTrue(sameProbNets(small, readNetwork));
 	}
 
 	/** Compares <code>probNet1</code> and <code>probNet2</code>

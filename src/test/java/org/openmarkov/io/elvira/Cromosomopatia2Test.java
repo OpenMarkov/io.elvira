@@ -25,7 +25,7 @@ public class Cromosomopatia2Test {
 	public void setUp() {
 		try {
 			URL url = this.getClass().getClassLoader().getResource("RedCromosomopatia2.elv");
-			probNet = ElviraParser.getUniqueInstance().loadProbNet(url.getFile()).getProbNet();
+			probNet = new ElviraParser().loadProbNet(url.getFile()).getProbNet();
 		} catch (FileNotFoundException e) {
 			System.err.println(e.getMessage());
 			e.printStackTrace();

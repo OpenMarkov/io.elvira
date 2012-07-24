@@ -38,7 +38,7 @@ public class ElviraReaderCanonicos {
 
 	// Constants
 	double maxError = 1E-5;
-	
+	private ElviraParser elviraParser;
 	// Attributes
 	/*private final String[] cataratasVariables = {"agudeza_vis_sin_catar", 
 			"camara_estrecha", "ojo_hundido", "miopia_magna", "pupila_estrecha",
@@ -64,8 +64,8 @@ public class ElviraReaderCanonicos {
 	@Test public void testLoadElviraOr() throws Exception {
         String testFile = "puerta-or.elv";
 		URL url = this.getClass().getClassLoader().getResource(testFile);
-        ProbNet probNet = 
-        	ElviraParser.getUniqueInstance().loadProbNet(url.getFile()).getProbNet();
+		elviraParser = new ElviraParser();
+        ProbNet probNet = elviraParser.loadProbNet(url.getFile()).getProbNet();
 
         // Test probNet
         assertNotNull(probNet);
@@ -113,8 +113,7 @@ public class ElviraReaderCanonicos {
     		ParserException, ConstraintViolationException {
         String testFile = "cataratas-NaN.elv";
 		URL url = this.getClass().getClassLoader().getResource(testFile);
-        ProbNet probNet = 
-        	ElviraParser.getUniqueInstance().loadProbNet(url.getFile()).getProbNet();
+        ProbNet probNet = elviraParser.loadProbNet(url.getFile()).getProbNet();
 
         // Test a canonical potential
         assertNotNull(probNet); // Test NaN readed
@@ -130,8 +129,7 @@ public class ElviraReaderCanonicos {
 	@Test public void testCataratas() throws Exception {
         String testFile = "cataratas-escenarios-091123.elv";
 		URL url = this.getClass().getClassLoader().getResource(testFile);
-        ProbNet probNet = 
-        	ElviraParser.getUniqueInstance().loadProbNet(url.getFile()).getProbNet();
+        ProbNet probNet = elviraParser.loadProbNet(url.getFile()).getProbNet();
         // Test a normal probNode potential
         ProbNode probNodeDCF = probNet.getProbNode("av_sin_catar");
         assertEquals(1, probNodeDCF.getPotentials().size());

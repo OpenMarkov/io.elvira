@@ -70,24 +70,17 @@ public class ElviraParser implements ProbNetReader {
 	
 	// Constructor
 	/** @param scanner. <code>ElviraScanner</code>  */
-	private ElviraParser(ElviraScanner scanner) {
+	public ElviraParser(ElviraScanner scanner) {
 		this.scanner = scanner;
 		// Only for canonical models
 		iciPotentials = new ArrayList<ICIPotential>();
 		subPotentials = new HashMap<String, TablePotential>();
 		fileName = null;
 	}
-
-	// Methods
-	/** @precondition fullFileName is correct 
-	 * @param fullFileName. <code>String</code>
-	 * @return Unique instance of <code>ElviraParser</code> */
-	public static ElviraParser getUniqueInstance() 
-			throws FileNotFoundException {
-		// Without worrying about whether there is a parser, it creates a new 
-		// one (slight modification of singleton pattern).
-		parser = new ElviraParser(ElviraScanner.getUniqueInstance());
-		return parser;
+	
+	public ElviraParser() throws FileNotFoundException
+	{
+	    this(ElviraScanner.getUniqueInstance());
 	}
 	
 	public ProbNetInfo loadProbNet(String fileName) throws ParserException {

@@ -146,13 +146,13 @@ public class ElviraWriterCanonicos {
 		String fullNetworkName = rootPath + "MiniICI.elv";
 		System.out.println(fullNetworkName);
 		try {
-			ElviraWriter.getUniqueInstance().writeProbNet(fullNetworkName, miniICI);
+			new ElviraWriter().writeProbNet(fullNetworkName, miniICI);
 		} catch (WriterException e) {
 			System.err.println(e.getMessage());
 			fail("Can not write network: " + fullNetworkName);
 		}
 		try {
-			ElviraParser.getUniqueInstance().loadProbNet(fullNetworkName);
+			new ElviraParser().loadProbNet(fullNetworkName);
 		} catch (FileNotFoundException e) {
 			System.err.println(e.getMessage());
 			fail("Can not read network: " + fullNetworkName);

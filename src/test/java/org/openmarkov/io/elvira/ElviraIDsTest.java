@@ -22,7 +22,7 @@ public class ElviraIDsTest {
 		System.out.println(testFile);
 		System.out.println("-------------------------------------");
 		System.out.println();
-		probNet = ElviraParser.getUniqueInstance().loadProbNet(url.getFile()).getProbNet();
+		probNet = new ElviraParser ().loadProbNet(url.getFile()).getProbNet();
 	}
 	
 	@Test

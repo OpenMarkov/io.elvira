@@ -61,7 +61,7 @@ public class ElviraMiniredesTest {
 	/** Create a ElviraScanner and opens a file for tests */
 	public void setUp() throws Exception {
 		URL url = this.getClass().getClassLoader().getResource(testFile);
-		probNet = ElviraParser.getUniqueInstance().loadProbNet(url.getFile()).getProbNet();
+		probNet = new ElviraParser().loadProbNet(url.getFile()).getProbNet();
 		probNodeA = probNet.getProbNode("A");
 		probNodeB = probNet.getProbNode("B");
 		probNodeC = probNet.getProbNode("C");

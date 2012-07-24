@@ -45,29 +45,6 @@ import org.openmarkov.core.model.network.type.NetworkType;
 public class ElviraWriter implements ProbNetWriter {
 
 	// Attributes
-	/**
-	 * Attribute that points to the unique instance of this object (singleton
-	 * pattern)
-	 */
-	protected static ProbNetWriter writer = null;
-
-	// Constructor
-	/** Private constructor (singleton pattern) */
-	private ElviraWriter() {
-	}
-
-	// Methods
-	/**
-	 * Singleton pattern.
-	 * 
-	 * @return <code>Reader</code>
-	 */
-	public static ProbNetWriter getUniqueInstance() {
-		if (writer == null) {
-			writer = new ElviraWriter();
-		}
-		return writer;
-	}
 
 	// @Override
 	/**

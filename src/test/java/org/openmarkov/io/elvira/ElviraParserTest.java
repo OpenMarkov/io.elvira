@@ -39,12 +39,14 @@ public class ElviraParserTest {
 	private static String testFile = "cataratas-escenarios-091123.elv";
 	
 	private ProbNet probNet;
+	private ElviraParser elviraParser;
 	
 	@Before
 	/** Create a ElviraScanner and opens a file for tests */
 	public void setUp() throws Exception {
 		URL url=this.getClass().getClassLoader().getResource(testFile);
-		probNet = ElviraParser.getUniqueInstance().loadProbNet(url.getFile()).getProbNet();
+		elviraParser = new ElviraParser();
+		probNet = elviraParser.loadProbNet(url.getFile()).getProbNet();
 	}
 	
 	// Unit tests
@@ -135,8 +137,7 @@ public class ElviraParserTest {
 	@Test public void loadANodoThreeState() throws Exception {
 		String testFile = "UnNodoTresEstados.elv";
 		URL url = this.getClass().getClassLoader().getResource(testFile);
-    	ProbNet unNodoTresEstados = ElviraParser.getUniqueInstance().
-    			loadProbNet(url.getFile()).getProbNet();
+    	ProbNet unNodoTresEstados = elviraParser.loadProbNet(url.getFile()).getProbNet();
     	ProbNode uniqueNode = unNodoTresEstados.getProbNode("Tres_estados");
     	Variable uniqueVariable = uniqueNode.getVariable();
     	assertEquals(3, uniqueVariable.getNumStates());
