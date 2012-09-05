@@ -25,8 +25,7 @@ import org.junit.runners.Suite;
 	ElviraWriterTest.class,
 	ElviraWriterCanonicos.class,
 	ElviraNameAndTitle.class,
-	Cromosomopatia2Test.class,
-	SuperValueTest.class
+	Cromosomopatia2Test.class
 })
 
 /** @author marias

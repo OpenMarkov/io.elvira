@@ -7,18 +7,25 @@ import static org.junit.Assert.*;
 
 import java.io.FileNotFoundException;
 import java.net.URL;
+import java.util.ArrayList;
 
 import org.junit.Before;
 import org.junit.Test;
 import org.openmarkov.core.exception.ParserException;
 import org.openmarkov.core.exception.ProbNodeNotFoundException;
 import org.openmarkov.core.model.network.ProbNet;
+import org.openmarkov.core.model.network.ProbNode;
+import org.openmarkov.core.model.network.State;
 import org.openmarkov.core.model.network.Variable;
+import org.openmarkov.core.model.network.potential.Potential;
+import org.openmarkov.core.model.network.potential.TablePotential;
 
 /** @author marias */
 public class Cromosomopatia2Test {
 
 	private ProbNet probNet;
+	
+	private final double epsilon = 1E-9;
 	
 	@Before
 	/** Create a ElviraScanner and opens a file for tests */
@@ -36,9 +43,53 @@ public class Cromosomopatia2Test {
 	}
 	
 	@Test
-	public void test() throws ProbNodeNotFoundException {
+	public void testCromosopatia() throws ProbNodeNotFoundException {
+		// Variables exist
 		Variable diagnostico = probNet.getVariable("Diagnostico");
 		assertNotNull(diagnostico);
+		Variable testFetal = probNet.getVariable("Test_fetal");
+		assertNotNull(testFetal);
+		Variable scr2tr = probNet.getVariable("Scr_2_tr");
+		assertNotNull(scr2tr);
+		Variable amniocentesis = probNet.getVariable("Amniocentesis");
+		assertNotNull(amniocentesis);
+		Variable ECO2tr = probNet.getVariable("ECO_2_tr");
+		assertNotNull(ECO2tr);
+		// States
+		String[] diagnosticoStatesNames = {"Edwards", "Down", "Normal"};
+		testStates(3, diagnostico, diagnosticoStatesNames);
+		String[] testFetalStatesNames = {"positivo", "negativo"};
+		testStates(2, testFetal, testFetalStatesNames);
+		String[] scr2trStatesNames = {"positivo", "negativo"};
+		testStates(2, testFetal, scr2trStatesNames);
+		String[] testAmnioCentesis = {"positivo", "negativo"};
+		testStates(2, amniocentesis, testAmnioCentesis);
+		String[] ECO2trStatesNames = {"positivo", "negativo"};
+		testStates(2, ECO2tr, ECO2trStatesNames);
+		// Test number of links
+		ArrayList<ProbNode> diagnosticoProbNodes = ProbNet.getProbNodesOfNodes(
+				probNet.getProbNode(diagnostico).getNode().getChildren());
+		assertEquals(4, diagnosticoProbNodes.size());
+		// Test potentials
+		ArrayList<Potential> diagnosticoPotentials = probNet.getProbNode(diagnostico).getPotentials();
+		assertEquals(1, diagnosticoPotentials.size());
+		TablePotential diagnosticoPotential = (TablePotential) diagnosticoPotentials.get(0);
+		assertEquals(3, diagnosticoPotential.values.length);
+		assertEquals(0.9975, diagnosticoPotential.values[0], epsilon);
+	}
+	
+	/** Checks the number of states of a variable and its names 
+	 * @param numStates
+	 * @param variable
+	 * @param statesNames */
+	private void testStates(int numStates, Variable variable, String[] statesNames) {
+		int numStatesVariable = variable.getNumStates();
+		assertEquals(numStates, numStatesVariable);
+		State[] variableStates = variable.getStates();
+		for (int i = 0; i < numStatesVariable; i++) {
+			// OpenMarkov reversed the names of states on Elvira
+			assertTrue(statesNames[numStatesVariable - 1 - i].contentEquals(variableStates[i].getName()));
+		}
 	}
 
 }
