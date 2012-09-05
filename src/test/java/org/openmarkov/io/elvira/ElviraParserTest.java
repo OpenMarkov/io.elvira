@@ -137,6 +137,7 @@ public class ElviraParserTest {
 	@Test public void loadANodoThreeState() throws Exception {
 		String testFile = "UnNodoTresEstados.elv";
 		URL url = this.getClass().getClassLoader().getResource(testFile);
+		elviraParser = new ElviraParser();
     	ProbNet unNodoTresEstados = elviraParser.loadProbNet(url.getFile()).getProbNet();
     	ProbNode uniqueNode = unNodoTresEstados.getProbNode("Tres_estados");
     	Variable uniqueVariable = uniqueNode.getVariable();
