@@ -59,12 +59,12 @@ public class ElviraReaderCanonicos {
 	
 	@Before
 	public void setUp() throws Exception {
+		elviraParser = new ElviraParser();
 	}
 
 	@Test public void testLoadElviraOr() throws Exception {
         String testFile = "puerta-or.elv";
 		URL url = this.getClass().getClassLoader().getResource(testFile);
-		elviraParser = new ElviraParser();
         ProbNet probNet = elviraParser.loadProbNet(url.getFile()).getProbNet();
 
         // Test probNet
@@ -111,17 +111,17 @@ public class ElviraReaderCanonicos {
     @Test public void testNaN() throws ProbNodeNotFoundException, 
     		NotEnoughMemoryException, FileNotFoundException, IOException, 
     		ParserException, ConstraintViolationException {
-        String testFile = "cataratas-NaN.elv";
-		URL url = this.getClass().getClassLoader().getResource(testFile);
-        ProbNet probNet = elviraParser.loadProbNet(url.getFile()).getProbNet();
-
-        // Test a canonical potential
-        assertNotNull(probNet); // Test NaN readed
-        ProbNode probNodeFPC = probNet.getProbNode("fv-pre-catar");
-        assertNotNull(probNodeFPC);
-        ArrayList<Potential> potentials = probNodeFPC.getPotentials();
-        assertNotNull(potentials);
-        assertEquals(1, potentials.size());
+    	String testFile = "cataratas-NaN.elv";
+    	URL url = this.getClass().getClassLoader().getResource(testFile);
+    	String file = url.getFile();
+    	ProbNet probNet = elviraParser.loadProbNet(file).getProbNet();
+    	// Test a canonical potential
+    	assertNotNull(probNet); // Test NaN readed
+    	ProbNode probNodeFPC = probNet.getProbNode("fv-pre-catar");
+    	assertNotNull(probNodeFPC);
+    	ArrayList<Potential> potentials = probNodeFPC.getPotentials();
+    	assertNotNull(potentials);
+    	assertEquals(1, potentials.size());
 	}
 
     /** Reads a big probabilistic network with canonical models. 

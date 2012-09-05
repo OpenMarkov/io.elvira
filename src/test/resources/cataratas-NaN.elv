@@ -14,7 +14,7 @@ default node states = (presente , ausente);
 
 node agudeza_vis_sin_catar(finite-states) {
 title = "av_sin_catar";
-comment = "Dsiminución agudeza por causas distintas de la catarata";
+comment = "Disminucion agudeza por causas distintas de la catarata";
 kind-of-node = chance;
 type-of-variable = finite-states;
 pos_x =466;
