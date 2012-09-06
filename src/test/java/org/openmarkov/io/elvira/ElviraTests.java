@@ -20,7 +20,7 @@ import org.junit.runners.Suite;
 	ElviraIDsTest.class,
 	ElviraReaderCanonicos.class,
 	ElviraParserTest.class,
-	ElviraParserSVTest.class,
+//	ElviraParserSVTest.class, // This test is eliminated because it includes unsupported types of potentials
 	ElviraParserSVTest2.class,
 	ElviraWriterTest.class,
 	ElviraWriterCanonicos.class,
