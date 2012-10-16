@@ -14,6 +14,7 @@ import java.io.IOException;
 import java.io.PrintWriter;
 import java.util.ArrayList;
 import java.util.HashMap;
+import java.util.Map;
 
 import org.openmarkov.core.exception.NonProjectablePotentialException;
 import org.openmarkov.core.exception.NotEnoughMemoryException;
@@ -655,7 +656,7 @@ public class ElviraWriter implements ProbNetWriter {
 		ArrayList<ProbNode> probNodes = probNet.getProbNodes();
 		for (ProbNode probNode : probNodes) {
 			// sets the known probNode adittionalProperties
-			HashMap<String, String> infoNode = probNode.additionalProperties;
+			Map<String, String> infoNode = probNode.additionalProperties;
 			//Variable fsVariable = (Variable) probNode.getVariable();
 			//String[] states = fsVariable.getStates();
 			ArrayList<String> statesNames = new ArrayList<String>();
