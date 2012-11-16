@@ -41,7 +41,7 @@ public class ElviraEvidenceWriter {
 		out.println("//	   Evidence case");
 		out.println("//	   Elvira format\n");
 		out.println("evidence NoName {\n");
-		out.println("//	   Evidence adittionalProperties\n");
+		out.println("//	   Evidence additionalProperties\n");
 		out.println("title = " + '"' + "Untitled" + '"' + ";");
 		out.println("version = 1.0;\n");
 	}

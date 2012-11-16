@@ -130,7 +130,7 @@ public class ElviraWriter implements ProbNetWriter {
 		}
 		out.println();
 
-		// adittionalProperties bnet comment
+		// additionalProperties bnet comment
 		out.println("//		 Network Properties");
 		out.println();
 
@@ -635,7 +635,7 @@ public class ElviraWriter implements ProbNetWriter {
 	}
 	
 	/** Generate a <code>HashMap</code> with the <code>probNet</code> 
-	 * adittionalProperties to write in a elvira format file.
+	 * additionalProperties to write in a elvira format file.
 	 * @param probNet. <code>ProbNet</code> */
 	private void generateElviraProperties(ProbNet probNet) {
 		HashMap<Object, Object> elviraNetworkProperties = new HashMap<Object, Object>();
@@ -652,10 +652,10 @@ public class ElviraWriter implements ProbNetWriter {
 		}
 		
 
-		// Nodes adittionalProperties
+		// Nodes additionalProperties
 		ArrayList<ProbNode> probNodes = probNet.getProbNodes();
 		for (ProbNode probNode : probNodes) {
-			// sets the known probNode adittionalProperties
+			// sets the known probNode additionalProperties
 			Map<String, String> infoNode = probNode.additionalProperties;
 			//Variable fsVariable = (Variable) probNode.getVariable();
 			//String[] states = fsVariable.getStates();
