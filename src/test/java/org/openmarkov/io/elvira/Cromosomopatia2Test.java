@@ -3,11 +3,13 @@
  */
 package org.openmarkov.io.elvira;
 
-import static org.junit.Assert.*;
+import static org.junit.Assert.assertEquals;
+import static org.junit.Assert.assertNotNull;
+import static org.junit.Assert.assertTrue;
 
 import java.io.FileNotFoundException;
 import java.net.URL;
-import java.util.ArrayList;
+import java.util.List;
 
 import org.junit.Before;
 import org.junit.Test;
@@ -67,11 +69,11 @@ public class Cromosomopatia2Test {
 		String[] ECO2trStatesNames = {"positivo", "negativo"};
 		testStates(2, ECO2tr, ECO2trStatesNames);
 		// Test number of links
-		ArrayList<ProbNode> diagnosticoProbNodes = ProbNet.getProbNodesOfNodes(
+		List<ProbNode> diagnosticoProbNodes = ProbNet.getProbNodesOfNodes(
 				probNet.getProbNode(diagnostico).getNode().getChildren());
 		assertEquals(4, diagnosticoProbNodes.size());
 		// Test potentials
-		ArrayList<Potential> diagnosticoPotentials = probNet.getProbNode(diagnostico).getPotentials();
+		List<Potential> diagnosticoPotentials = probNet.getProbNode(diagnostico).getPotentials();
 		assertEquals(1, diagnosticoPotentials.size());
 		TablePotential diagnosticoPotential = (TablePotential) diagnosticoPotentials.get(0);
 		assertEquals(3, diagnosticoPotential.values.length);

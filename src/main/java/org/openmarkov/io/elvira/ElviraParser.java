@@ -13,6 +13,7 @@ import java.io.FileNotFoundException;
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.HashMap;
+import java.util.List;
 
 import org.openmarkov.core.exception.ConstraintViolationException;
 import org.openmarkov.core.exception.NotEnoughMemoryException;
@@ -46,8 +47,6 @@ import org.openmarkov.core.model.network.type.InfluenceDiagramType;
 public class ElviraParser implements ProbNetReader {
 
 	// Attributes
-	private static ElviraParser parser = null;
-	
 	private ProbNet probNet;
 	
 	private ElviraScanner scanner;
@@ -405,7 +404,7 @@ public class ElviraParser implements ProbNetReader {
 		do {
 			// Gets relation variables
 			String[] variablesListNames = token.getStringListValue();
-			ArrayList<Variable> variables = new ArrayList<Variable>();
+			List<Variable> variables = new ArrayList<Variable>();
 			for (String variableName : variablesListNames) {
 				variables.add(probNet.getVariable(variableName));
 			}
@@ -423,7 +422,7 @@ public class ElviraParser implements ProbNetReader {
 	 * @throws ParserException 
 	 * @throws IOException 
 	 * @throws NotEnoughMemoryException */
-	private Potential getPotential(ArrayList<Variable> variables) 
+	private Potential getPotential(List<Variable> variables) 
 			throws IOException, ParserException, NotEnoughMemoryException {
 		boolean isUtilityPotential = false;
 		Variable utilityVariable = null;
@@ -533,9 +532,8 @@ public class ElviraParser implements ProbNetReader {
 	 * @throws <code>NotEnoughtMemoryException</code> */
 	static TablePotential elvira2OpenMarkovPotential(
 			TablePotential elviraPotential) throws NotEnoughMemoryException {
-		ArrayList<Variable> elviraVariables = elviraPotential.getVariables();
-		ArrayList<Variable> auxVariables = 
-			elvira2OpenMarkovVariables(elviraVariables);
+		List<Variable> elviraVariables = elviraPotential.getVariables();
+		List<Variable> auxVariables = elvira2OpenMarkovVariables(elviraVariables);
 		
 		// Invert potential values
 		double[] table = elviraPotential.values;
@@ -561,8 +559,8 @@ public class ElviraParser implements ProbNetReader {
 	 * @throws <code>NotEnoughtMemoryException</code> */
 	static ICIPotential elvira2ICIOpenMarkovPotential(
 			ICIPotential elviraPotential) throws NotEnoughMemoryException {
-		ArrayList<Variable> elviraVariables = elviraPotential.getVariables();
-		ArrayList<Variable> auxVariables = new ArrayList<Variable>();
+		List<Variable> elviraVariables = elviraPotential.getVariables();
+		List<Variable> auxVariables = new ArrayList<Variable>();
 		int numVariables = elviraVariables.size();
 		
 		// Change variables order. Conditioned variable is the last one.
@@ -584,10 +582,9 @@ public class ElviraParser implements ProbNetReader {
 		return openMarkovPotential;
 	}
 	
-	static ArrayList<Variable> elvira2OpenMarkovVariables(
-			ArrayList<Variable> elviraVariables) {
+	static List<Variable> elvira2OpenMarkovVariables(List<Variable> elviraVariables) {
 		int numVariables = elviraVariables.size();	
-		ArrayList<Variable> auxVariables = new ArrayList<Variable>();
+		List<Variable> auxVariables = new ArrayList<Variable>();
 		// Change variables order. Conditioned variable is the last one.
 		for (int i = numVariables - 1; i >= 0; i--) {
 			auxVariables.add(elviraVariables.get(i));

@@ -14,7 +14,7 @@ import static org.junit.Assert.assertNotNull;
 import static org.junit.Assert.assertTrue;
 
 import java.net.URL;
-import java.util.ArrayList;
+import java.util.List;
 
 import org.junit.Before;
 import org.junit.Test;
@@ -86,7 +86,7 @@ public class ElviraParserTest {
 		assertNotNull(posX);
 		assertEquals(429, posX.intValue());
 		// Test variables
-		ArrayList<Variable> variables = probNet.getVariables();
+		List<Variable> variables = probNet.getVariables();
 		assertEquals(65, variables.size());
 	}
 	
@@ -95,20 +95,20 @@ public class ElviraParserTest {
 		// Test children of one random node
 		String nameOfVariable = "retinopatia_diabetic"; 
 		ProbNode probNode = probNet.getProbNode(nameOfVariable);
-		ArrayList<Node> children = probNode.getNode().getChildren();
+		List<Node> children = probNode.getNode().getChildren();
 		assertEquals(6, children.size());
 	}
 
 	@Test
 	public void getPotentials() throws Exception {
-		ArrayList<Potential> potentials = probNet.getPotentials();
+	    List<Potential> potentials = probNet.getPotentials();
 		assertEquals(65, potentials.size());
 		// Test a canonical potential
 		// Gets variable mechaVitrea
 		Variable mechaVitreaVariable = probNet.getVariable("mecha_vitrea");
 		assertNotNull(mechaVitreaVariable);
 		// Gets potentials corresponding to variable mechaVitrea
-		ArrayList<Potential> mechaVitreaPotentials = 
+		List<Potential> mechaVitreaPotentials = 
 			probNet.getPotentials(mechaVitreaVariable);
 		assertEquals(5, mechaVitreaPotentials.size());
 		ICIPotential mechaVitreaPotential = 
@@ -131,17 +131,22 @@ public class ElviraParserTest {
                       maxError);
 	}
 
-	// Integration tests
-	/** Load a probNet with a non binary variable. 
-	 * @throws Exception */
-	@Test public void loadANodoThreeState() throws Exception {
-		String testFile = "UnNodoTresEstados.elv";
-		URL url = this.getClass().getClassLoader().getResource(testFile);
-		elviraParser = new ElviraParser();
-    	ProbNet unNodoTresEstados = elviraParser.loadProbNet(url.getFile()).getProbNet();
-    	ProbNode uniqueNode = unNodoTresEstados.getProbNode("Tres_estados");
-    	Variable uniqueVariable = uniqueNode.getVariable();
-    	assertEquals(3, uniqueVariable.getNumStates());
+    // Integration tests
+    /**
+     * Load a probNet with a non binary variable.
+     * @throws Exception
+     */
+    @Test
+    public void loadANodeThreeState ()
+        throws Exception
+    {
+        String testFile = "UnNodoTresEstados.elv";
+        URL url = this.getClass ().getClassLoader ().getResource (testFile);
+        elviraParser = new ElviraParser ();
+        ProbNet unNodoTresEstados = elviraParser.loadProbNet (url.getFile ()).getProbNet ();
+        ProbNode uniqueNode = unNodoTresEstados.getProbNode ("Tres_estados");
+        Variable uniqueVariable = uniqueNode.getVariable ();
+        assertEquals (3, uniqueVariable.getNumStates ());
     }
 	
 }

@@ -1,6 +1,7 @@
 package org.openmarkov.io.elvira;
 
-import static org.junit.Assert.*;
+import static org.junit.Assert.assertTrue;
+import static org.junit.Assert.fail;
 
 import java.io.File;
 import java.io.FileNotFoundException;
@@ -8,6 +9,7 @@ import java.io.IOException;
 import java.net.URL;
 import java.util.ArrayList;
 import java.util.HashMap;
+import java.util.List;
 
 import org.junit.Before;
 import org.junit.Test;
@@ -183,7 +185,7 @@ public class ElviraWriterTest {
 	 * @param probNet2. <code>ProbNet</code>
 	 * @return boolean */
 	private boolean sameVariables(ProbNet probNet1, ProbNet probNet2) {
-		ArrayList<Variable> probNet2Variables = probNet2.getVariables();
+	    List<Variable> probNet2Variables = probNet2.getVariables();
 		int numVariables2 = probNet2.getNumNodes();
 		boolean equals = numVariables2 == probNet1.getVariables().size();
 		int i = 0;
@@ -302,13 +304,13 @@ public class ElviraWriterTest {
 	 * @param probNet2. <code>ProbNet</code>
 	 * @return boolean */
 	private boolean samePotentials(ProbNet probNet1, ProbNet probNet2) {
-		ArrayList<Potential> potentials1 = probNet1.getPotentials();
-		ArrayList<Potential> potentials2 = probNet2.getPotentials();
+	    List<Potential> potentials1 = probNet1.getPotentials();
+	    List<Potential> potentials2 = probNet2.getPotentials();
 		int numPotentials1 = potentials1.size();
 		boolean equals = true;
 		for (int i = 0; (i < numPotentials1 && equals); i++) {
 			Potential potential1 = potentials1.get(i);
-			ArrayList<Variable> potential1Variables = potential1.getVariables();
+			List<Variable> potential1Variables = potential1.getVariables();
 			int numVariables1 = potential1Variables.size();
 			int numPotentials2 = potentials2.size();
 			boolean equalPotential = false;
@@ -320,10 +322,10 @@ public class ElviraWriterTest {
 						((potential1.isUtility() == potential2.isUtility() == false) ||
 						((potential1.isUtility() == potential2.isUtility() == true) && 
 						(potential1.getUtilityVariable() == potential2.getUtilityVariable())))) {
-					ArrayList<Variable> potential2Variables = potential2.getVariables();
+				    List<Variable> potential2Variables = potential2.getVariables();
 					try {
 						potential2Variables = 
-							getEquivalentArrayVariables(probNet2, potential2.getVariables());
+							getEquivalentVariableList(probNet2, potential2.getVariables());
 						int numVariables2 = potential2Variables.size();
 						if ((numVariables1 == numVariables2) && 
 								potential1Variables.containsAll(potential2Variables)) {
@@ -359,17 +361,21 @@ public class ElviraWriterTest {
 		return probNet.getVariable(variable.getName());
 	}
 	
-	/** @param probNet. <code>ProbNet</code>
-	 * @param variables. <code>ArrayList</code> of <code>Variable</code>
-	 * @return <code>ArrayList</code> of <code>Variable</code>
-	 * @throws ProbNodeNotFoundException */
-	private ArrayList<Variable> getEquivalentArrayVariables(ProbNet probNet, 
-			ArrayList<Variable> variables) throws ProbNodeNotFoundException {
-		ArrayList<Variable> equivalent = new ArrayList<Variable>(variables.size());
-		for (Variable variable : variables) {
-			equivalent.add(getEquivalentVariable(probNet, variable));
-		}
-		return equivalent;
-	}
+    /**
+     * @param probNet. <code>ProbNet</code>
+     * @param variables. <code>ArrayList</code> of <code>Variable</code>
+     * @return <code>ArrayList</code> of <code>Variable</code>
+     * @throws ProbNodeNotFoundException
+     */
+    private List<Variable> getEquivalentVariableList (ProbNet probNet, List<Variable> variables)
+        throws ProbNodeNotFoundException
+    {
+        List<Variable> equivalent = new ArrayList<Variable> (variables.size ());
+        for (Variable variable : variables)
+        {
+            equivalent.add (getEquivalentVariable (probNet, variable));
+        }
+        return equivalent;
+    }
 
 }

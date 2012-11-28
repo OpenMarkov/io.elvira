@@ -9,10 +9,13 @@
 
 package org.openmarkov.io.elvira;
 
-import static org.junit.Assert.*;
+import static org.junit.Assert.assertEquals;
+import static org.junit.Assert.assertNotNull;
+import static org.junit.Assert.assertTrue;
 
 import java.net.URL;
 import java.util.ArrayList;
+import java.util.List;
 
 import org.junit.Before;
 import org.junit.Test;
@@ -47,11 +50,11 @@ public class ElviraMiniredesTest {
 
 	private Variable variableC;
 	
-	private ArrayList<Potential> potentialsWithA;
+	private List<Potential> potentialsWithA;
 
-	private ArrayList<Potential> potentialsWithB;
+	private List<Potential> potentialsWithB;
 
-	private ArrayList<Potential> potentialsWithC;
+	private List<Potential> potentialsWithC;
 	
 	private Node nodeB;
 
@@ -103,7 +106,7 @@ public class ElviraMiniredesTest {
 		// Test potentials
 		// Potential P(A)
 		TablePotential probA = (TablePotential)potentialsWithA.get(0);
-		ArrayList<Variable> variablesA = probA.getVariables();
+		List<Variable> variablesA = probA.getVariables();
 		assertEquals(1, variablesA.size());
 		assertEquals(variableA, variablesA.get(0));
 		// A probabilities
@@ -112,7 +115,7 @@ public class ElviraMiniredesTest {
 		assertEquals(0.8, probA.values[1], maxError);
 		// Potential P(B|A)
 		TablePotential probBA = (TablePotential)potentialsWithB.get(0);
-		ArrayList<Variable> variablesBA = probBA.getVariables();
+		List<Variable> variablesBA = probBA.getVariables();
 		assertEquals(2, variablesBA.size());
 		assertEquals(variableB, variablesBA.get(0));
 		assertEquals(variableA, variablesBA.get(1));
@@ -124,7 +127,7 @@ public class ElviraMiniredesTest {
 		assertEquals(0.1, probBA.values[3], maxError);
 		// Potential P(C|B,A)
 		TablePotential probCBA = (TablePotential)potentialsWithC.get(0);
-		ArrayList<Variable> variablesCBA = probCBA.getVariables();
+		List<Variable> variablesCBA = probCBA.getVariables();
 		assertEquals(3, variablesCBA.size());
 		assertEquals(variableC, variablesCBA.get(0));
 		assertEquals(variableA, variablesCBA.get(1));

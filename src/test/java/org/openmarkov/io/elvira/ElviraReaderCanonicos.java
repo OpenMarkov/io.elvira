@@ -16,7 +16,7 @@ import static org.junit.Assert.assertNotNull;
 import java.io.FileNotFoundException;
 import java.io.IOException;
 import java.net.URL;
-import java.util.ArrayList;
+import java.util.List;
 
 import org.junit.Before;
 import org.junit.Test;
@@ -69,7 +69,7 @@ public class ElviraReaderCanonicos {
 
         // Test probNet
         assertNotNull(probNet);
-        ArrayList<Variable> variables = probNet.getVariables();
+        List<Variable> variables = probNet.getVariables();
         assertEquals(3, variables.size());
         Variable A = probNet.getVariable("A");
         Variable B = probNet.getVariable("B");
@@ -80,7 +80,7 @@ public class ElviraReaderCanonicos {
         
         // Test canonical potential
         ProbNode probNodeC = probNet.getProbNode(C);
-        ArrayList<Potential> potentials = probNodeC.getPotentials();
+        List<Potential> potentials = probNodeC.getPotentials();
         assertEquals(1, potentials.size());
         ICIPotential potential = (ICIPotential)potentials.get(0);
         ICIFamily family = potential.getFamily();
@@ -119,7 +119,7 @@ public class ElviraReaderCanonicos {
     	assertNotNull(probNet); // Test NaN readed
     	ProbNode probNodeFPC = probNet.getProbNode("fv-pre-catar");
     	assertNotNull(probNodeFPC);
-    	ArrayList<Potential> potentials = probNodeFPC.getPotentials();
+    	List<Potential> potentials = probNodeFPC.getPotentials();
     	assertNotNull(potentials);
     	assertEquals(1, potentials.size());
 	}

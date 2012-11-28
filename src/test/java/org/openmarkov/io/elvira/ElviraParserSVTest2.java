@@ -15,6 +15,7 @@ import static org.junit.Assert.assertTrue;
 
 import java.net.URL;
 import java.util.ArrayList;
+import java.util.List;
 
 import org.junit.Before;
 import org.junit.Test;
@@ -77,7 +78,7 @@ public class ElviraParserSVTest2 {
 		assertNotNull(posX);
 		assertEquals(229, posX.intValue());
 		// Test variables
-		ArrayList<Variable> variables = probNet.getVariables();
+		List<Variable> variables = probNet.getVariables();
 		assertEquals(8, variables.size());
 	}
 	
@@ -86,7 +87,7 @@ public class ElviraParserSVTest2 {
 		// Test children of one random node
 		String nameOfVariable = "A"; 
 		ProbNode probNode = probNet.getProbNode(nameOfVariable);
-		ArrayList<Node> children = probNode.getNode().getChildren();
+		List<Node> children = probNode.getNode().getChildren();
 		assertEquals(3, children.size());
 	}
 	
@@ -106,14 +107,14 @@ public class ElviraParserSVTest2 {
 
 	@Test
 	public void getPotentials() throws Exception {
-		ArrayList<Potential> potentials = probNet.getPotentials();
+	    List<Potential> potentials = probNet.getPotentials();
 		assertEquals(5, potentials.size());
 		// Test a canonical potential
 		// Gets variable Quality_of_life_U1
 		Variable U1Variable = probNet.getVariable("U3");
 		assertNotNull(U1Variable);
 		// Gets potentials corresponding to variable Quality_of_life_U1
-		ArrayList<Potential> U1Potentials = 
+		List<Potential> U1Potentials = 
 			probNet.getPotentials(U1Variable);
 		assertEquals(1, U1Potentials.size());
 		TablePotential U1Potential = 

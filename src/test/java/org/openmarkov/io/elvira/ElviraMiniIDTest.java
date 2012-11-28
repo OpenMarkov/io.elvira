@@ -9,10 +9,12 @@
 
 package org.openmarkov.io.elvira;
 
-import static org.junit.Assert.*;
+import static org.junit.Assert.assertEquals;
+import static org.junit.Assert.assertNotNull;
+import static org.junit.Assert.assertTrue;
 
 import java.net.URL;
-import java.util.ArrayList;
+import java.util.List;
 
 import org.junit.Before;
 import org.junit.Test;
@@ -48,7 +50,7 @@ public class ElviraMiniIDTest {
 	
 	private Variable variableU;
 	
-	private ArrayList<Potential> utilityPotentials;
+	private List<Potential> utilityPotentials;
 	
 	@Before
 	/** Create a ElviraScanner and opens a file for tests */
@@ -84,7 +86,7 @@ public class ElviraMiniIDTest {
 		assertEquals(1, utilityPotentials.size());
 		TablePotential utilityPotential = 
 			(TablePotential)utilityPotentials.get(0);
-		ArrayList<Variable> utilityVariables = utilityPotential.getVariables();
+		List<Variable> utilityVariables = utilityPotential.getVariables();
 		assertEquals(2, utilityVariables.size());
 		assertEquals(variableA, utilityVariables.get(0));
 		assertEquals(variableD2, utilityVariables.get(1));
