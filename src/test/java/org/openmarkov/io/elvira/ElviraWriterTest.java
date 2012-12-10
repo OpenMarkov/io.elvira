@@ -216,17 +216,17 @@ public class ElviraWriterTest {
 	 * @param probNet2. <code>ProbNet</code>
 	 * @return boolean */
 	private boolean sameLinks(ProbNet probNet1, ProbNet probNet2) {
-		ArrayList<Link> links1 = probNet1.getGraph().getLinks();
-		ArrayList<Link> links2 = probNet1.getGraph().getLinks();
-		HashMap<Variable, ArrayList<Variable>> hashDirectedLinks = 
-				new HashMap<Variable, ArrayList<Variable>>();
-		HashMap<Variable, ArrayList<Variable>> hashUndirectedLinks = 
-				new HashMap<Variable, ArrayList<Variable>>();
+		List<Link> links1 = probNet1.getGraph().getLinks();
+		List<Link> links2 = probNet1.getGraph().getLinks();
+		HashMap<Variable, List<Variable>> hashDirectedLinks = 
+				new HashMap<Variable, List<Variable>>();
+		HashMap<Variable, List<Variable>> hashUndirectedLinks = 
+				new HashMap<Variable, List<Variable>>();
 		for(Link link : links1) { // Create two hashMaps with a list of variables the links
 			Variable variable1 = ((ProbNode)link.getNode1().getObject()).getVariable();
 			Variable variable2 = ((ProbNode)link.getNode2().getObject()).getVariable();
 			if (link.isDirected()) {
-				ArrayList<Variable> arrayVariable1 = hashDirectedLinks.get(variable1); 
+				List<Variable> arrayVariable1 = hashDirectedLinks.get(variable1); 
 				if (arrayVariable1 == null) {
 					arrayVariable1 = new ArrayList<Variable>();
 					hashDirectedLinks.put(variable1, arrayVariable1);
@@ -235,13 +235,13 @@ public class ElviraWriterTest {
 			} else { // Store two times the undirected links because variable1--variable2 is equal
 				// to variable2--variable1 and it is not possible to know a priori if the link will
 				// have the first or the second format
-				ArrayList<Variable> arrayVariable1 = hashUndirectedLinks.get(variable1); 
+				List<Variable> arrayVariable1 = hashUndirectedLinks.get(variable1); 
 				if (arrayVariable1 == null) {
 					arrayVariable1 = new ArrayList<Variable>();
 					hashUndirectedLinks.put(variable1, arrayVariable1);
 				}
 				arrayVariable1.add(variable2);
-				ArrayList<Variable> arrayVariable2 = hashUndirectedLinks.get(variable2); 
+				List<Variable> arrayVariable2 = hashUndirectedLinks.get(variable2); 
 				if (arrayVariable2 == null) {
 					arrayVariable2 = new ArrayList<Variable>();
 					hashUndirectedLinks.put(variable2, arrayVariable1);
@@ -262,7 +262,7 @@ public class ElviraWriterTest {
 				variable2 = probNet1.getVariable(
 						((ProbNode)link.getNode2().getObject()).getVariable().getName());
 				if (link.isDirected()) {
-					ArrayList<Variable> arrayVariable1 = hashDirectedLinks.get(variable1);
+					List<Variable> arrayVariable1 = hashDirectedLinks.get(variable1);
 					equals &=  !((arrayVariable1 == null) || !arrayVariable1.contains(variable2));
 					if (equals) {
 						arrayVariable1.remove(variable2);
@@ -271,14 +271,14 @@ public class ElviraWriterTest {
 						}
 					}
 				} else {
-					ArrayList<Variable> arrayVariable1 = hashUndirectedLinks.get(variable1);
+					List<Variable> arrayVariable1 = hashUndirectedLinks.get(variable1);
 					equals &=  !((arrayVariable1 == null) || !arrayVariable1.contains(variable2));
 					if (equals) {
 						arrayVariable1.remove(variable2);
 						if (arrayVariable1.size() == 0) {
 							hashUndirectedLinks.remove(variable1);
 						}
-						ArrayList<Variable> arrayVariable2 = hashUndirectedLinks.get(variable2);
+						List<Variable> arrayVariable2 = hashUndirectedLinks.get(variable2);
 						equals &=  !((arrayVariable2 == null) || !arrayVariable2.contains(variable1));
 						if (equals) {
 							arrayVariable2.remove(variable1);

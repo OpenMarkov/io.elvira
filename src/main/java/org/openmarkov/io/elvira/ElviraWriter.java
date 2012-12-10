@@ -18,7 +18,6 @@ import java.util.List;
 import java.util.Map;
 
 import org.openmarkov.core.exception.NonProjectablePotentialException;
-import org.openmarkov.core.exception.NotEnoughMemoryException;
 import org.openmarkov.core.exception.WriterException;
 import org.openmarkov.core.exception.WrongCriterionException;
 import org.openmarkov.core.io.ProbNetWriter;
@@ -71,14 +70,9 @@ public class ElviraWriter implements ProbNetWriter {
 			throw new WriterException("Can not create file " + netName + ".");
 		}
 		out = new PrintWriter(writer);
-		try {
-			ElviraUtil.swapNameAndTitle(probNet);
-			writeElviraNetwork(out, probNet);
-			ElviraUtil.swapNameAndTitle(probNet); // Restore previous version
-		} catch (NotEnoughMemoryException e) {
-			throw new WriterException("Not enough memory writing file " + 
-					netName + ".");
-		}
+		ElviraUtil.swapNameAndTitle(probNet);
+		writeElviraNetwork(out, probNet);
+		ElviraUtil.swapNameAndTitle(probNet); // Restore previous version
 		out.close();
 	}
 
@@ -93,7 +87,7 @@ public class ElviraWriter implements ProbNetWriter {
 	 * @throws NotEnoughMemoryException
 	 */
 	private void writeElviraNetwork(PrintWriter out, ProbNet probNet)
-			throws WriterException, NotEnoughMemoryException {
+			throws WriterException {
 		writeElviraPreamble(out, probNet);
 		writeElviraNodes(out, probNet);
 		writeElviraLinks(out, probNet);
@@ -392,7 +386,7 @@ public class ElviraWriter implements ProbNetWriter {
 		// links
 		List<ProbNode> probNodes = probNet.getProbNodes();
 		for (ProbNode parentProbNode : probNodes) {
-			ArrayList<Node> children = parentProbNode.getNode().getChildren();
+			List<Node> children = parentProbNode.getNode().getChildren();
 			for (Node child : children) {
 				out.print("link ");
 				if (parentProbNode.getVariable().getName().contains(" ")) {
@@ -418,7 +412,7 @@ public class ElviraWriter implements ProbNetWriter {
 	 * @throws WriterException 
 	 */
 	private void writeElviraRelations(PrintWriter out, ProbNet probNet)
-			throws NotEnoughMemoryException, WriterException {
+			throws WriterException {
 		// relations comment
 		out.println("//		Network Relationships:");
 		out.println();
@@ -437,7 +431,7 @@ public class ElviraWriter implements ProbNetWriter {
 	 * @throws NotEnoughMemoryException
 	 * @throws WriterException */
 	private void writeElviraTablePotential(PrintWriter out, Potential potential) 
-			throws NotEnoughMemoryException, WriterException {
+			throws WriterException {
 		writeCommonElviraPotentialPreamble(out, potential);
 		TablePotential elviraPotential;
 		if (potential.getClass() != TablePotential.class) {
@@ -526,8 +520,7 @@ public class ElviraWriter implements ProbNetWriter {
 	/** @param out. <code>PrintWriter</code>
 	 * @param elviraPotential. <code>TablePotential</code> 
 	 * @throws NotEnoughMemoryException */
-	private void writeElviraTable(PrintWriter out, TablePotential elviraPotential) 
-			throws NotEnoughMemoryException {
+	private void writeElviraTable(PrintWriter out, TablePotential elviraPotential) {
 		HashMap<String, Object> infoPotential = elviraPotential.properties;
 		if ((infoPotential != null) && (infoPotential.size() > 0)) {
 			String comment = (String) infoPotential.get("comment");
@@ -555,7 +548,7 @@ public class ElviraWriter implements ProbNetWriter {
 	 * @param values. <code>double[]</code> 
 	 * @throws NotEnoughMemoryException */
 	private void writeElviraTable(PrintWriter out, List<Variable> variables, double[] values) 
-			throws NotEnoughMemoryException {
+	{
 		if (variables != null) {
 			TablePotential openMarkovPotential = 
 					new TablePotential(variables, PotentialRole.CONDITIONAL_PROBABILITY, values);
@@ -581,7 +574,7 @@ public class ElviraWriter implements ProbNetWriter {
 	 * @throws <code>NotEnoughMemoryException</code>
 	 * @throws <code>WriterException</code> */
 	private void writeICIElviraPotentialBody(PrintWriter out, ICIPotential potential) 
-			throws NotEnoughMemoryException, WriterException {
+			throws WriterException {
 		out.println("values = function ");
 		out.print("          ");
 		ICIModelType modelType = potential.getModelType();
@@ -712,8 +705,8 @@ public class ElviraWriter implements ProbNetWriter {
 	 *            A <code>TablePotential</code>
 	 * @throws <code>NotEnoughtMemoryException</code>
 	 */
-	private static TablePotential openMarkov2ElviraPotential(
-			TablePotential openMarkovPotential) throws NotEnoughMemoryException {
+	private static TablePotential openMarkov2ElviraPotential(TablePotential openMarkovPotential)
+	{
 	    List<Variable> potentialVariables = openMarkovPotential.getVariables();
 		int numVariables = potentialVariables.size();
 		List<Variable> elviraVariables = new ArrayList<Variable>(numVariables);

@@ -16,7 +16,6 @@ import java.util.HashMap;
 import java.util.List;
 
 import org.openmarkov.core.exception.ConstraintViolationException;
-import org.openmarkov.core.exception.NotEnoughMemoryException;
 import org.openmarkov.core.exception.ParserException;
 import org.openmarkov.core.exception.ProbNodeNotFoundException;
 import org.openmarkov.core.io.ProbNetInfo;
@@ -108,8 +107,6 @@ public class ElviraParser implements ProbNetReader {
 		} catch (ProbNodeNotFoundException e) {
 			throw new ParserException("Error reading:" + fileName + 
 					", node not found.");
-		} catch (NotEnoughMemoryException e) {
-			throw new ParserException("Not enough memory.");
 		} catch (ConstraintViolationException e) {
 			throw new ParserException("Constraint violation exception. " + 
 					e.getLocalizedMessage());
@@ -399,7 +396,7 @@ public class ElviraParser implements ProbNetReader {
 	 * @throws NotEnoughMemoryException 
 	 * @throws ProbNodeNotFoundException */
 	private void getPotentials(ElviraToken token) 
-			throws NotEnoughMemoryException, IOException, ParserException, 
+			throws IOException, ParserException, 
 					ProbNodeNotFoundException {
 		do {
 			// Gets relation variables
@@ -423,7 +420,7 @@ public class ElviraParser implements ProbNetReader {
 	 * @throws IOException 
 	 * @throws NotEnoughMemoryException */
 	private Potential getPotential(List<Variable> variables) 
-			throws IOException, ParserException, NotEnoughMemoryException {
+			throws IOException, ParserException {
 		boolean isUtilityPotential = false;
 		Variable utilityVariable = null;
 		if (variables.get(0).getVariableType() == VariableType.NUMERIC) {
@@ -530,8 +527,7 @@ public class ElviraParser implements ProbNetReader {
 	 * variable: Conf. 0 = (no, no...no) -> Conf. 1 = (yes, no...no), etc. 
 	 * @param elviraPotential A <code>TablePotential</code>
 	 * @throws <code>NotEnoughtMemoryException</code> */
-	static TablePotential elvira2OpenMarkovPotential(
-			TablePotential elviraPotential) throws NotEnoughMemoryException {
+	static TablePotential elvira2OpenMarkovPotential(TablePotential elviraPotential) {
 		List<Variable> elviraVariables = elviraPotential.getVariables();
 		List<Variable> auxVariables = elvira2OpenMarkovVariables(elviraVariables);
 		
@@ -557,8 +553,8 @@ public class ElviraParser implements ProbNetReader {
 	 *  in OpenMarkov order: First the conditioned variable 
 	 * @param elviraPotential A <code>ICIPotential</code>
 	 * @throws <code>NotEnoughtMemoryException</code> */
-	static ICIPotential elvira2ICIOpenMarkovPotential(
-			ICIPotential elviraPotential) throws NotEnoughMemoryException {
+	static ICIPotential elvira2ICIOpenMarkovPotential(ICIPotential elviraPotential)
+	{
 		List<Variable> elviraVariables = elviraPotential.getVariables();
 		List<Variable> auxVariables = new ArrayList<Variable>();
 		int numVariables = elviraVariables.size();

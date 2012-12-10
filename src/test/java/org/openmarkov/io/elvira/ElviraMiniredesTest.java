@@ -87,11 +87,11 @@ public class ElviraMiniredesTest {
 	
 	@Test
 	public void testLinks() {
-		ArrayList<Node> childrenA = probNodeA.getNode().getChildren();
+		List<Node> childrenA = probNodeA.getNode().getChildren();
 		assertEquals(2, childrenA.size());
 		assertTrue(childrenA.contains(nodeB));
 		assertTrue(childrenA.contains(nodeC));
-		ArrayList<Node> childrenB = probNodeB.getNode().getChildren();
+		List<Node> childrenB = probNodeB.getNode().getChildren();
 		assertEquals(1, childrenB.size());
 		assertTrue(childrenB.contains(nodeC));
 	}

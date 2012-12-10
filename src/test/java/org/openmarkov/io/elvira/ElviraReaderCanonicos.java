@@ -21,7 +21,6 @@ import java.util.List;
 import org.junit.Before;
 import org.junit.Test;
 import org.openmarkov.core.exception.ConstraintViolationException;
-import org.openmarkov.core.exception.NotEnoughMemoryException;
 import org.openmarkov.core.exception.ParserException;
 import org.openmarkov.core.exception.ProbNodeNotFoundException;
 import org.openmarkov.core.model.network.ProbNet;
@@ -109,7 +108,7 @@ public class ElviraReaderCanonicos {
 	 * @throws ConstraintViolationException 
 	 * @throws Exception */
     @Test public void testNaN() throws ProbNodeNotFoundException, 
-    		NotEnoughMemoryException, FileNotFoundException, IOException, 
+    		FileNotFoundException, IOException, 
     		ParserException, ConstraintViolationException {
     	String testFile = "cataratas-NaN.elv";
     	URL url = this.getClass().getClassLoader().getResource(testFile);
