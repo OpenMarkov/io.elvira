@@ -36,7 +36,7 @@ num-states = 2;
 states = ("presente" "ausente");
 }
 
-node Alergia_a_Antibióticos(finite-states) {
+node Alergia_a_AntibiÃ³ticos(finite-states) {
 title = "Alergia ATB";
 kind-of-node = chance;
 type-of-variable = finite-states;
@@ -60,7 +60,7 @@ num-states = 2;
 states = ("presente" "ausente");
 }
 
-node Analítica_VSG(finite-states) {
+node AnalÃ­tica_VSG(finite-states) {
 title = "VSG";
 kind-of-node = chance;
 type-of-variable = finite-states;
@@ -72,7 +72,7 @@ num-states = 2;
 states = ("valor > 30 mm/h tras 6 meses" "valor =< 30 mm/h tras 6 meses");
 }
 
-node Analítica_PCR(finite-states) {
+node AnalÃ­tica_PCR(finite-states) {
 title = "PCR";
 kind-of-node = chance;
 type-of-variable = finite-states;
@@ -84,7 +84,7 @@ num-states = 2;
 states = ("valor > 10 mg/l tras 3 semanas" "valor =< 10 mg/l tras 3 semanas");
 }
 
-node Gammagrafía_Galio_67_y_Tecnecio_99(finite-states) {
+node GammagrafÃ­a_Galio_67_y_Tecnecio_99(finite-states) {
 title = "Ga67 Tc99";
 kind-of-node = chance;
 type-of-variable = finite-states;
@@ -96,7 +96,7 @@ num-states = 3;
 states = ("Positivo" "Negativo" "Prueba no realizada");
 }
 
-node Exploración_Movilidad(finite-states) {
+node ExploraciÃ³n_Movilidad(finite-states) {
 title = "Movilidad";
 kind-of-node = chance;
 type-of-variable = finite-states;
@@ -182,8 +182,8 @@ num-states = 2;
 states = ("si" "no");
 }
 
-node Molestias_Gammagrafía(continuous) {
-title = "Molestias Gammagrafía";
+node Molestias_GammagrafÃ­a(continuous) {
+title = "Molestias GammagrafÃ­a";
 kind-of-node = utility;
 type-of-variable = continuous;
 pos_x =342;
@@ -380,13 +380,13 @@ precision = 2;
 
 // Links of the associated graph:
 
-link Alergia_a_Antibióticos Infeccion_Protesis_Total_de_Rodilla;
+link Alergia_a_AntibiÃ³ticos Infeccion_Protesis_Total_de_Rodilla;
 
-link Alergia_a_Antibióticos Realizar_Implante;
+link Alergia_a_AntibiÃ³ticos Realizar_Implante;
 
-link Analítica_PCR Realizar_Gammagrafias;
+link AnalÃ­tica_PCR Realizar_Gammagrafias;
 
-link Analítica_VSG Realizar_Gammagrafias;
+link AnalÃ­tica_VSG Realizar_Gammagrafias;
 
 link Biopsia_Sinovial_Cortes_Congelados Tratar_Infeccion_PTR;
 
@@ -416,9 +416,9 @@ link EVAC_Implante EVAC_Total;
 
 link EVAC_Total Beneficio_neto;
 
-link Exploración_Movilidad Realizar_Gammagrafias;
+link ExploraciÃ³n_Movilidad Realizar_Gammagrafias;
 
-link Gammagrafía_Galio_67_y_Tecnecio_99 Realizar_Biopsia_Sinovial;
+link GammagrafÃ­a_Galio_67_y_Tecnecio_99 Realizar_Biopsia_Sinovial;
 
 link IMC Diabetes;
 
@@ -426,15 +426,15 @@ link IMC Infeccion_Protesis_Total_de_Rodilla;
 
 link IMC Realizar_Implante;
 
-link Infeccion_Protesis_Total_de_Rodilla Analítica_PCR;
+link Infeccion_Protesis_Total_de_Rodilla AnalÃ­tica_PCR;
 
-link Infeccion_Protesis_Total_de_Rodilla Analítica_VSG;
+link Infeccion_Protesis_Total_de_Rodilla AnalÃ­tica_VSG;
 
 link Infeccion_Protesis_Total_de_Rodilla Biopsia_Sinovial_Cortes_Congelados;
 
-link Infeccion_Protesis_Total_de_Rodilla Exploración_Movilidad;
+link Infeccion_Protesis_Total_de_Rodilla ExploraciÃ³n_Movilidad;
 
-link Infeccion_Protesis_Total_de_Rodilla Gammagrafía_Galio_67_y_Tecnecio_99;
+link Infeccion_Protesis_Total_de_Rodilla GammagrafÃ­a_Galio_67_y_Tecnecio_99;
 
 link Infeccion_Protesis_Total_de_Rodilla Mejora_Tratamiento;
 
@@ -446,7 +446,7 @@ link Mejora_Tratamiento EVAC_Total;
 
 link Molestias_Biopsia_Sinovial EVAC_Total;
 
-link Molestias_Gammagrafía EVAC_Total;
+link Molestias_GammagrafÃ­a EVAC_Total;
 
 link N_Insignificante Constante_ajuste;
 
@@ -460,9 +460,9 @@ link Realizar_Biopsia_Sinovial Tratar_Infeccion_PTR;
 
 link Realizar_Gammagrafias C_Gammagrafia;
 
-link Realizar_Gammagrafias Gammagrafía_Galio_67_y_Tecnecio_99;
+link Realizar_Gammagrafias GammagrafÃ­a_Galio_67_y_Tecnecio_99;
 
-link Realizar_Gammagrafias Molestias_Gammagrafía;
+link Realizar_Gammagrafias Molestias_GammagrafÃ­a;
 
 link Realizar_Gammagrafias Realizar_Biopsia_Sinovial;
 
@@ -491,28 +491,28 @@ deterministic=false;
 values= table (0.5 0.5 );
 }
 
-relation Alergia_a_Antibióticos { 
+relation Alergia_a_AntibiÃ³ticos { 
 comment = "";
 kind-of-relation = potential;
 deterministic=false;
 values= table (0.5 0.5 );
 }
 
-relation Analítica_PCR Infeccion_Protesis_Total_de_Rodilla { 
+relation AnalÃ­tica_PCR Infeccion_Protesis_Total_de_Rodilla { 
 comment = "";
 kind-of-relation = potential;
 deterministic=false;
 values= table (0.89 0.26 0.11 0.74 );
 }
 
-relation Analítica_VSG Infeccion_Protesis_Total_de_Rodilla { 
+relation AnalÃ­tica_VSG Infeccion_Protesis_Total_de_Rodilla { 
 comment = "";
 kind-of-relation = potential;
 deterministic=false;
 values= table (0.82 0.15 0.18 0.85 );
 }
 
-relation Exploración_Movilidad Infeccion_Protesis_Total_de_Rodilla { 
+relation ExploraciÃ³n_Movilidad Infeccion_Protesis_Total_de_Rodilla { 
 comment = "";
 kind-of-relation = potential;
 deterministic=false;
@@ -526,7 +526,7 @@ deterministic=false;
 values= table (0.5 0.5 0.5 0.5 );
 }
 
-relation Gammagrafía_Galio_67_y_Tecnecio_99 Infeccion_Protesis_Total_de_Rodilla Realizar_Gammagrafias { 
+relation GammagrafÃ­a_Galio_67_y_Tecnecio_99 Infeccion_Protesis_Total_de_Rodilla Realizar_Gammagrafias { 
 comment = "";
 kind-of-relation = potential;
 deterministic=false;
@@ -540,7 +540,7 @@ deterministic=false;
 values= table (0.84 0.0 0.05 0.0 0.16 0.0 0.95 0.0 0.0 1.0 0.0 1.0 );
 }
 
-relation Molestias_Gammagrafía Realizar_Gammagrafias { 
+relation Molestias_GammagrafÃ­a Realizar_Gammagrafias { 
 comment = "";
 kind-of-relation = utility;
 deterministic=false;
@@ -610,7 +610,7 @@ deterministic=false;
 values= table (-3.33E-5 -3.33E-5 );
 }
 
-relation Infeccion_Protesis_Total_de_Rodilla Alergia_a_Antibióticos CC_Drenaje Diabetes Isquemia IMC Realizar_Implante { 
+relation Infeccion_Protesis_Total_de_Rodilla Alergia_a_AntibiÃ³ticos CC_Drenaje Diabetes Isquemia IMC Realizar_Implante { 
 comment = "";
 kind-of-relation = potential;
 deterministic=false;
@@ -631,7 +631,7 @@ deterministic=false;
 values= function  
           Sum();}
 
-relation EVAC_Total EVAC_Implante Molestias_Gammagrafía Molestias_Biopsia_Sinovial Mejora_Tratamiento { 
+relation EVAC_Total EVAC_Implante Molestias_GammagrafÃ­a Molestias_Biopsia_Sinovial Mejora_Tratamiento { 
 comment = "";
 kind-of-relation = utility-combination;
 deterministic=false;
