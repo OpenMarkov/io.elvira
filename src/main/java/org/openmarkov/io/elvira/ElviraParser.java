@@ -25,11 +25,12 @@ import org.openmarkov.core.model.network.NodeType;
 import org.openmarkov.core.model.network.ProbNet;
 import org.openmarkov.core.model.network.ProbNode;
 import org.openmarkov.core.model.network.State;
-import org.openmarkov.core.model.network.UtilityCombinationFunction;
 import org.openmarkov.core.model.network.Variable;
 import org.openmarkov.core.model.network.VariableType;
 import org.openmarkov.core.model.network.potential.Potential;
 import org.openmarkov.core.model.network.potential.PotentialRole;
+import org.openmarkov.core.model.network.potential.ProductPotential;
+import org.openmarkov.core.model.network.potential.SumPotential;
 import org.openmarkov.core.model.network.potential.TablePotential;
 import org.openmarkov.core.model.network.potential.canonical.ICIModelType;
 import org.openmarkov.core.model.network.potential.canonical.ICIPotential;
@@ -105,8 +106,7 @@ public class ElviraParser implements ProbNetReader {
 			throw new ParserException("Error reading general information in :" +
 					fileName + ".");
 		} catch (ProbNodeNotFoundException e) {
-			throw new ParserException("Error reading:" + fileName + 
-					", node not found.");
+			throw new ParserException("Error reading:" + fileName + ":" + e.getMessage ());
 		} catch (ConstraintViolationException e) {
 			throw new ParserException("Constraint violation exception. " + 
 					e.getLocalizedMessage());
@@ -466,13 +466,11 @@ public class ElviraParser implements ProbNetReader {
 					model = ICIModelType.CAUSAL_MIN;
 					potential = new MinPotential(model, variables);
 				} else if (reservedWord == ReservedWord.PRODUCT) {
-					ProbNode probNode = probNet.getProbNode(variables.get(0));
-					probNode.setUtilityCombinationFunction(
-							UtilityCombinationFunction.PRODUCT);
+				    potential = new ProductPotential(variables.subList (1, variables.size ()), PotentialRole.UTILITY);
+				    potential.setUtilityVariable (variables.get (0));
 				} else if (reservedWord == ReservedWord.SUM) {
-					ProbNode probNode = probNet.getProbNode(variables.get(0));
-					probNode.setUtilityCombinationFunction(
-							UtilityCombinationFunction.SUM);
+                    potential = new SumPotential(variables.subList (1, variables.size ()), PotentialRole.UTILITY);
+                    potential.setUtilityVariable (variables.get (0));
 				} else {
 					model = ICIModelType.GENERAL_MIN;
 					potential = new MinPotential(model, variables);

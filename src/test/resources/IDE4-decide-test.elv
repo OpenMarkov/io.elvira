@@ -125,7 +125,7 @@ relation X {
 comment = "";
 kind-of-relation = potential;
 deterministic=false;
-values= generalizedTable (0.14|range(0.0,1.0)|"prevalence de X" # );
+values= table (0.14 0.86);
 }
 
 relation Y T X { 
@@ -139,14 +139,14 @@ relation U X D {
 comment = "";
 kind-of-relation = utility;
 deterministic=false;
-values= generalizedTable (8.0|range(7.5,8.5) 3.0|range(2.3,3.5) 9.0|range(8.5,9.5) 10.0 );
+values= generalizedTable (8.0 3.0 9.0 10.0 );
 }
 
 relation C T { 
 comment = "";
 kind-of-relation = utility;
 deterministic=false;
-values= generalizedTable (-0.2|range(-0.25,-0.17)|"cost of test" 0.0 );
+values= generalizedTable (-0.2 0.0 );
 }
 
 relation Ug C U { 
@@ -157,3 +157,4 @@ values= function
           Sum();}
 
 }
+

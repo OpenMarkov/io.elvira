@@ -1,6 +1,8 @@
 package org.openmarkov.io.elvira;
 
-import static org.junit.Assert.*;
+import static org.junit.Assert.assertEquals;
+import static org.junit.Assert.assertNotNull;
+import static org.junit.Assert.assertTrue;
 
 import java.io.FileNotFoundException;
 import java.net.URL;
@@ -13,6 +15,7 @@ import org.openmarkov.core.model.network.NodeType;
 import org.openmarkov.core.model.network.ProbNet;
 import org.openmarkov.core.model.network.ProbNode;
 import org.openmarkov.core.model.network.potential.Potential;
+import org.openmarkov.core.model.network.potential.SumPotential;
 
 /** @author marias */
 public class SuperValueTest {
@@ -22,7 +25,7 @@ public class SuperValueTest {
 	@Test
 	public void test1() throws ProbNodeNotFoundException {
 		try {
-			URL url = this.getClass().getClassLoader().getResource("decision_test.elv");
+			URL url = this.getClass().getClassLoader().getResource("IDE4-decide-test.elv");
 			probNet = new ElviraParser().loadProbNet(url.getFile()).getProbNet();
 		} catch (FileNotFoundException e) {
 			System.err.println(e.getMessage());
@@ -31,10 +34,11 @@ public class SuperValueTest {
 			System.err.println(e.getMessage());
 			e.printStackTrace();
 		}
-		ProbNode probNode = probNet.getProbNode("Global_utility_U0", NodeType.SV_SUM);
+		ProbNode probNode = probNet.getProbNode("Global utility", NodeType.UTILITY);
 		assertNotNull(probNode);
 		List<Potential> potentials = probNode.getPotentials();
 		assertEquals(1, potentials.size());
+	    assertTrue(potentials.get (0) instanceof SumPotential);
 //		Potential potential = potentials.get(0);
 		
 	}

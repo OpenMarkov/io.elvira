@@ -95,6 +95,7 @@ public class ReservedWordTokens {
 		hashtable.put("utility", ReservedWord.UTILITY);
 		hashtable.put("version", ReservedWord.VERSION);
 		hashtable.put("visualprecision", ReservedWord.VISUALPRECISION);
+        hashtable.put("unit", ReservedWord.UNIT);
 		hashtable.put("utility-combination", ReservedWord.UTILITYCOMBINATION);
 		hashtable.put("values", ReservedWord.VALUES);
 		hashtable.put("variable", ReservedWord.VARIABLE);

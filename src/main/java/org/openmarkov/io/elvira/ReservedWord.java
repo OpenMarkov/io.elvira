@@ -71,6 +71,7 @@ public enum ReservedWord implements Serializable {
 	TITLE,
 	TRUE,
 	TYPE_OF_VARIABLE,
+	UNIT,
 	UTILITY,
 	UTILITYCOMBINATION,
 	VALUES,

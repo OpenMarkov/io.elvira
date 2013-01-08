@@ -115,7 +115,11 @@ public class ElviraScanner {
 				int precision = readInt(streamTokenizer, true);
 				return new ElviraToken(
 						TokenType.RESERVED, reservedWord, precision);				
-			} else if (reservedWord == ReservedWord.MIN) {
+			} else if (reservedWord == ReservedWord.UNIT) {
+                readTokenType(streamTokenizer, TT_ASSIGNMENT);
+                String unit = readIdentifier(streamTokenizer, true);
+                return new ElviraToken(TokenType.RESERVED, reservedWord, unit);               
+            } else if (reservedWord == ReservedWord.MIN) {
 				readToken(streamTokenizer);
 				if (streamTokenizer.ttype == TT_ASSIGNMENT) {
 					double min = readInt(streamTokenizer, true);
