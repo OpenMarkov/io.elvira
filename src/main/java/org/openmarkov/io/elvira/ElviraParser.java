@@ -328,8 +328,10 @@ public class ElviraParser implements ProbNetReader {
 				probNode =	probNet.addVariable(variable, nodeType);
 			}
 		}
-		probNode.getNode().setCoordinateX(Integer.parseInt(infoNode.get("CoordinateX")));
-		probNode.getNode().setCoordinateY(Integer.parseInt(infoNode.get("CoordinateY")));
+		int coordX = (infoNode.containsKey ("CoordinateX"))? Integer.parseInt(infoNode.get("CoordinateX")) : 150;
+        int coordY = (infoNode.containsKey ("CoordinateY"))? Integer.parseInt(infoNode.get("CoordinateY")) : 50;
+		probNode.getNode().setCoordinateX(coordX);
+		probNode.getNode().setCoordinateY(coordY);
 		
 		if (infoNode.get("Comment") != null)
 			probNode.setComment((String)infoNode.get("Comment"));
