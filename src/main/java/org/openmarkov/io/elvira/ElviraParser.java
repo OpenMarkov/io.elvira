@@ -176,12 +176,13 @@ public class ElviraParser implements ProbNetReader {
 				probNet.additionalProperties.put(
 						"Version", Double.toString(token.getDoubleValue()));
 			} else if (reservedWord == ReservedWord.DEFAULT) {
-				State states []= new State[token.getStringListValue().length];
-				int i = 0;
-				for (String value:token.getStringListValue()){
-					states[i] = new State(value);
-					i++;
-				}
+                String[] reverseOrderStatesNames = token.getStringListValue();
+                int numStates = reverseOrderStatesNames.length;
+                State[] states = new State[numStates];
+                for (int i = 0; i < numStates; i++) {
+                    states[i] = new State(
+                            reverseOrderStatesNames[numStates - i - 1]);
+                }				
 				probNet.setDefaultStates(states);
 			} else if (reservedWord == ReservedWord.KIND_OF_GRAPH) {
 				probNet.additionalProperties.put("KindOfGraph", token.getStringValue1());
