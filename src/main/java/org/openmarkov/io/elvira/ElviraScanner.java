@@ -37,8 +37,6 @@ public class ElviraScanner {
 	
 	private static final int TT_COMMA = 44;
 	
-	private static final int TT_TWO_POINTS = 58;
-	
 	private static final int TT_SEMICOLON = 59;
 	
 	private static final int TT_ASSIGNMENT = 61;
@@ -469,7 +467,7 @@ public class ElviraScanner {
 			streamTokenizer.nextToken();
 		}
 		if (streamTokenizer != null) {
-			identifier = (streamTokenizer.ttype == StreamTokenizer.TT_WORD)? streamTokenizer.sval : ""+ new Double(streamTokenizer.nval).intValue ();
+			identifier = (streamTokenizer.sval != null)? streamTokenizer.sval : ""+ new Double(streamTokenizer.nval).intValue ();
 			streamTokenizer.nextToken();
 			readNextToken = false;
 			if (skipNextToken) {
