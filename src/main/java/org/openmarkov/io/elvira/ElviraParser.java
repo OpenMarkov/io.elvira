@@ -301,25 +301,7 @@ public class ElviraParser implements ProbNetReader {
 							+ "definition of continuos variable " + variableName
 							+ " in line " +	scanner.lineno());
 				}
-				variable = 
-					new	Variable(variableName, true, min, max, true, precision);
-				
-				String lowerVariableName = variableName.toLowerCase();
-				if (lowerVariableName.contains("cost")) {
-					nodeType = NodeType.COST;
-					// TODO Revisar para Coste-Efectividad. CEConstraint no existe
-//					if (probNet.getNumNodes(NodeType.EFFECTIVENESS) > 0) {
-//						probNet.setNetworkTypeConstraint(
-//								CEConstraint.getUniqueInstance());
-//					}
-				} else if (lowerVariableName.contains("effectiveness")) {
-					nodeType = NodeType.EFFECTIVENESS;
-//					if (probNet.getNumNodes(NodeType.COST) > 0) {
-//						probNet.setNetworkTypeConstraint(
-//								CEConstraint.getUniqueInstance());
-//					}
-				}
-				
+				variable = new	Variable(variableName, true, min, max, true, precision);
 				probNode =	probNet.addVariable(variable, nodeType);
 				
 			} else { // default states
