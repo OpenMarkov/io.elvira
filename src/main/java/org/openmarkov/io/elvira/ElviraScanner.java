@@ -39,10 +39,14 @@ public class ElviraScanner {
 	private static final int TT_SEMICOLON = 59;
 	
 	private static final int TT_ASSIGNMENT = 61;
-	
+
+    private static final int TT_LEFTB = 91;
+    
+    private static final int TT_RIGHTB = 93;
+
 	private static final int TT_UNDERLINE = 95;
 
-	private static final int TT_RIGHTB = 123;
+	private static final int TT_LEFTCB = 123;
 
 	private boolean readNextToken = true;
 	
@@ -72,7 +76,7 @@ public class ElviraScanner {
 	{
 		this.fileName = fileName;
 	    streamTokenizer = new StreamTokenizer(new FileReader(fileName));
-	    streamTokenizer.slashSlashComments(true); // Considere // as coments
+	    streamTokenizer.slashSlashComments(true); // Consider // as comments
 	    streamTokenizer.ordinaryChar('_');
 	    streamTokenizer.ordinaryChar(':');
 	    streamTokenizer.quoteChar('"');  // For strings
@@ -258,7 +262,7 @@ public class ElviraScanner {
 				ArrayList<String> variablesNames = new ArrayList<String>();
 				streamTokenizer.nextToken();
 				readNextToken = false;
-				while (streamTokenizer.ttype != TT_RIGHTB) {
+				while (streamTokenizer.ttype != TT_LEFTCB) {
 					variablesNames.add(readIdentifier(streamTokenizer, false));
 				}
 				readNextToken = true;  // Skips LEFTB: {
@@ -307,10 +311,16 @@ public class ElviraScanner {
 							arrayTable.get(i - 1).toString() + tokenString;
 						arrayTable.set(
 								i - 1, Double.parseDouble(newDoubleValue));
-					} else {
-						i++;
-						arrayTable.add(streamTokenizer.nval);
-					}
+					} else if(streamTokenizer.ttype == TT_LEFTB){
+						while(streamTokenizer.ttype != TT_RIGHTB)
+						{
+						    streamTokenizer.nextToken();
+						}
+						streamTokenizer.nextToken();
+					}else {
+                        i++;
+                        arrayTable.add(streamTokenizer.nval);
+                    }
 					streamTokenizer.nextToken();
 					if (streamTokenizer.ttype == TT_COMMA) { // Comma separated
 						streamTokenizer.nextToken();
