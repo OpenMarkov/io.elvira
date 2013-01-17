@@ -469,7 +469,7 @@ public class ElviraScanner {
 			streamTokenizer.nextToken();
 		}
 		if (streamTokenizer != null) {
-			identifier = identifier + streamTokenizer.sval;
+			identifier = (streamTokenizer.ttype == StreamTokenizer.TT_WORD)? streamTokenizer.sval : ""+ new Double(streamTokenizer.nval).intValue ();
 			streamTokenizer.nextToken();
 			readNextToken = false;
 			if (skipNextToken) {
