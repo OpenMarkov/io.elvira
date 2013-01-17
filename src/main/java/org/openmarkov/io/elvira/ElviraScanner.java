@@ -9,10 +9,12 @@
 
 package org.openmarkov.io.elvira;
 
+import java.io.FileInputStream;
 import java.io.FileNotFoundException;
-import java.io.FileReader;
 import java.io.IOException;
+import java.io.InputStreamReader;
 import java.io.StreamTokenizer;
+import java.nio.charset.Charset;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -74,7 +76,7 @@ public class ElviraScanner {
 	public void initializeScanner(String fileName) throws FileNotFoundException
 	{
 		this.fileName = fileName;
-	    streamTokenizer = new StreamTokenizer(new FileReader(fileName));
+	    streamTokenizer = new StreamTokenizer(new InputStreamReader(new FileInputStream(fileName), Charset.forName("windows-1252")));
 	    streamTokenizer.slashSlashComments(true); // Consider // as comments
 	    streamTokenizer.wordChars ('_', '_');
 	    streamTokenizer.wordChars (':', ':');
@@ -351,12 +353,6 @@ public class ElviraScanner {
 				String identifier = readIdentifier(streamTokenizer, false);
 				if (identifier != null) {
 					streamTokenizer.nextToken();
-					while ((streamTokenizer.sval != null) && 
-							(streamTokenizer.sval.contentEquals("_"))) {
-						identifier = identifier + "_" + 
-							readIdentifier(streamTokenizer, false);
-						streamTokenizer.nextToken();
-					}
 					readNextToken = false;
 					return new ElviraToken(TokenType.IDENTIFIER, identifier);
 				} else {
