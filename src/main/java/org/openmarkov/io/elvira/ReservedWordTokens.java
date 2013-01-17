@@ -39,6 +39,7 @@ public class ReservedWordTokens {
 		hashtable.put("and", ReservedWord.AND);
 		hashtable.put("=", ReservedWord.ASSIGNMENT);
 		hashtable.put("author", ReservedWord.AUTHOR);
+        hashtable.put("autor", ReservedWord.AUTHOR);
 		hashtable.put("bnet", ReservedWord.BNET);
 		hashtable.put("causalmax", ReservedWord.CAUSAL_MAX);
 		hashtable.put("causalmin", ReservedWord.CAUSAL_MIN);

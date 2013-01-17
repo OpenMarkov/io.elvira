@@ -14,6 +14,7 @@ import java.io.FileReader;
 import java.io.IOException;
 import java.io.StreamTokenizer;
 import java.util.ArrayList;
+import java.util.List;
 
 import org.openmarkov.core.exception.ParserException;
 
@@ -150,10 +151,15 @@ public class ElviraScanner {
 				checkToken(streamTokenizer, ReservedWord.STATES);
 				readTokenType(streamTokenizer, TT_ASSIGNMENT);
 				readTokenType(streamTokenizer, TT_LEFTP);
-				ArrayList<String> defaultStates = new ArrayList<String>();
+				List<String> defaultStates = new ArrayList<String>();
 				do {
-					defaultStates.add(readIdentifier(streamTokenizer, true));
-				} while (streamTokenizer.ttype == TT_COMMA);
+					defaultStates.add(readIdentifier(streamTokenizer, false));
+					if(streamTokenizer.ttype == TT_COMMA)
+					{
+					    streamTokenizer.nextToken ();
+					}
+				} while (streamTokenizer.ttype != TT_RIGHTP);
+				readNextToken = true;
 				readTokenType(streamTokenizer, TT_SEMICOLON);
 				String[] states = new String[defaultStates.size()];
 				int i = 0;
@@ -230,7 +236,7 @@ public class ElviraScanner {
 			} else if (reservedWord == ReservedWord.STATES) {
 				readTokenType(streamTokenizer, TT_ASSIGNMENT);
 				readTokenType(streamTokenizer, TT_LEFTP);
-				ArrayList<String> states = new ArrayList<String>();
+				List<String> states = new ArrayList<String>();
 				do {
 					String stateName = readString(streamTokenizer);
 					if (stateName.contentEquals("_")) {
@@ -242,8 +248,11 @@ public class ElviraScanner {
 						}
 					}
 					states.add(stateName);
+                    if(streamTokenizer.ttype == TT_COMMA)
+                    {
+                        streamTokenizer.nextToken ();
+                    }
 				} while (streamTokenizer.ttype != TT_RIGHTP);
-				System.out.println();
 				String[] stateList = new String[states.size()];
 				for (int i = 0; i < stateList.length; i++) {
 					stateList[i] = states.get(i);
