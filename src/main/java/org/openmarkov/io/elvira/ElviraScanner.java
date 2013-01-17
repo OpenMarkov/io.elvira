@@ -77,7 +77,8 @@ public class ElviraScanner {
 	    streamTokenizer = new StreamTokenizer(new FileReader(fileName));
 	    streamTokenizer.slashSlashComments(true); // Consider // as comments
 	    streamTokenizer.wordChars ('_', '_');
-	    streamTokenizer.ordinaryChar(':');
+	    streamTokenizer.wordChars (':', ':');
+        streamTokenizer.wordChars ('\'', '\'');
 	    streamTokenizer.quoteChar('"');  // For strings
 	}
 	
@@ -474,19 +475,6 @@ public class ElviraScanner {
 		if (streamTokenizer != null) {
 			identifier = identifier + streamTokenizer.sval;
 			streamTokenizer.nextToken();
-			if (streamTokenizer.sval != null) {
-				if (streamTokenizer.sval.contentEquals("'")) {
-					identifier = identifier + streamTokenizer.sval;
-					streamTokenizer.nextToken();
-				}
-			} else if (streamTokenizer.ttype == TT_TWO_POINTS) {
-				identifier = identifier + ":";
-				readNextToken = true;
-				ReservedWord reservedWord = readNextToken(streamTokenizer);
-				if (reservedWord == null) { // It is part of identifier
-					identifier = identifier + streamTokenizer.sval;
-				}
-			}
 			readNextToken = false;
 			if (skipNextToken) {
 				readNextToken = true;
