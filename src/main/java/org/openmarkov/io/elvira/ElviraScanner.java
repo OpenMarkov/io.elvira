@@ -45,8 +45,6 @@ public class ElviraScanner {
     
     private static final int TT_RIGHTB = 93;
 
-	private static final int TT_UNDERLINE = 95;
-
 	private static final int TT_LEFTCB = 123;
 
 	private boolean readNextToken = true;
@@ -78,7 +76,7 @@ public class ElviraScanner {
 		this.fileName = fileName;
 	    streamTokenizer = new StreamTokenizer(new FileReader(fileName));
 	    streamTokenizer.slashSlashComments(true); // Consider // as comments
-	    streamTokenizer.ordinaryChar('_');
+	    streamTokenizer.wordChars ('_', '_');
 	    streamTokenizer.ordinaryChar(':');
 	    streamTokenizer.quoteChar('"');  // For strings
 	}
@@ -238,15 +236,7 @@ public class ElviraScanner {
 				readTokenType(streamTokenizer, TT_LEFTP);
 				List<String> states = new ArrayList<String>();
 				do {
-					String stateName = readString(streamTokenizer);
-					if (stateName.contentEquals("_")) {
-						String lastState = states.get(states.size() - 1);
-						lastState = lastState + stateName;
-						if (streamTokenizer.sval != null) {
-							lastState = lastState + streamTokenizer.sval;
-							streamTokenizer.nextToken();
-						}
-					}
+					String stateName = readIdentifier(streamTokenizer, false);
 					states.add(stateName);
                     if(streamTokenizer.ttype == TT_COMMA)
                     {
@@ -416,12 +406,6 @@ public class ElviraScanner {
 			if (reservedWord == null) {
 				String identifier = new String(streamTokenizer.sval);
 				streamTokenizer.nextToken();
-				while (streamTokenizer.ttype == TT_UNDERLINE) {
-					identifier = identifier + "_";
-					streamTokenizer.nextToken();
-					identifier = identifier + streamTokenizer.sval;
-					streamTokenizer.nextToken();
-				}
 				readNextToken = false;
 				reservedWord = ReservedWordTokens.getReservedWord(identifier);
 			}
@@ -490,20 +474,6 @@ public class ElviraScanner {
 		if (streamTokenizer != null) {
 			identifier = identifier + streamTokenizer.sval;
 			streamTokenizer.nextToken();
-			while (streamTokenizer.ttype == TT_UNDERLINE) {
-				identifier = identifier + "_";
-				streamTokenizer.nextToken();
-				if (streamTokenizer.sval != null) {
-					identifier = identifier + streamTokenizer.sval;
-				} else {
-					String sval = new Double(streamTokenizer.nval).toString();
-					int pointPosition = sval.indexOf('.');
-					sval = sval.substring(0, pointPosition);
-					Integer value = Integer.parseInt(sval);
-					identifier = identifier + value;
-				}
-				streamTokenizer.nextToken();
-			}
 			if (streamTokenizer.sval != null) {
 				if (streamTokenizer.sval.contentEquals("'")) {
 					identifier = identifier + streamTokenizer.sval;
@@ -524,26 +494,6 @@ public class ElviraScanner {
 			return identifier;
 		}
 		return null;
-	}
-
-	/** Reads a string.
-	 * @param streamTokenizer. <code>StreamTokenizer</code>
-	 * @return Readed String 
-	 * @throws IOException */
-	private String readString(StreamTokenizer streamTokenizer) 
-			throws IOException {
-		if (readNextToken) {
-			streamTokenizer.nextToken();
-		}
-		String string;
-		if (streamTokenizer.ttype == TT_UNDERLINE) {
-			string = "_";
-		} else {
-			string = new String(streamTokenizer.sval);
-		}
-		streamTokenizer.nextToken();
-		readNextToken = false;
-		return string;
 	}
 
 	/** Reads a double with quotations or not.
