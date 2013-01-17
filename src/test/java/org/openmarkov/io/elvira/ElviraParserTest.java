@@ -68,8 +68,8 @@ public class ElviraParserTest {
 		State[] defaultNodeStates = probNet.getDefaultStates();
 		assertNotNull(defaultNodeStates);
 		assertEquals(2, defaultNodeStates.length);
-		assertTrue(defaultNodeStates[0].getName().contentEquals("presente"));
-		assertTrue(defaultNodeStates[1].getName().contentEquals("ausente"));
+		assertTrue(defaultNodeStates[0].getName().contentEquals("ausente"));
+		assertTrue(defaultNodeStates[1].getName().contentEquals("presente"));
 	}
 	
 	@Test
