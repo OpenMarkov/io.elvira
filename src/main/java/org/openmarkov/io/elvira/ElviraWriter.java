@@ -9,9 +9,13 @@
 
 package org.openmarkov.io.elvira;
 
-import java.io.FileWriter;
+import java.io.BufferedWriter;
+import java.io.FileOutputStream;
 import java.io.IOException;
+import java.io.OutputStream;
+import java.io.OutputStreamWriter;
 import java.io.PrintWriter;
+import java.nio.charset.Charset;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
@@ -62,14 +66,14 @@ public class ElviraWriter implements ProbNetWriter {
 		if (probNet.additionalProperties.get("hasElviraProperties") == null) {
 			generateElviraProperties(probNet);
 		}
-		FileWriter writer;
+		OutputStream writer;
 		PrintWriter out;
 		try {
-			writer = new FileWriter(netName);
+			writer = new FileOutputStream(netName);
 		} catch (IOException e) {
 			throw new WriterException("Can not create file " + netName + ".");
 		}
-		out = new PrintWriter(writer);
+		out = new PrintWriter(new BufferedWriter (new OutputStreamWriter(writer, Charset.forName("windows-1252"))));
 		ElviraUtil.swapNameAndTitle(probNet);
 		writeElviraNetwork(out, probNet);
 		ElviraUtil.swapNameAndTitle(probNet); // Restore previous version

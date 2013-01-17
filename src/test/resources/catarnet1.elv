@@ -13,7 +13,7 @@ default node states = (presente , ausente);
 // Variables 
 
 node av_sin_catar(finite-states) {
-comment = "DisminuciÃ³n agudeza por causas distintas de la catarata";
+comment = "Disminución agudeza por causas distintas de la catarata";
 kind-of-node = chance;
 type-of-variable = finite-states;
 pos_x =723;
@@ -240,7 +240,7 @@ states = ("si" "no");
 }
 
 node edema_mac_cist(finite-states) {
-comment = "clÃ­nico, a largo plazo";
+comment = "clínico, a largo plazo";
 kind-of-node = chance;
 type-of-variable = finite-states;
 pos_x =335;
@@ -287,7 +287,7 @@ states = ("(0.7, 1]" "(0.4, 0.7]" "(0.15, 0.4]" "[0, 0.15]");
 }
 
 node av_post(finite-states) {
-comment = "Agudeza visual  post-intervenciÃ³n,  corregida";
+comment = "Agudeza visual  post-intervención,  corregida";
 kind-of-node = chance;
 type-of-variable = finite-states;
 pos_x =212;
@@ -310,7 +310,7 @@ states = ("lim-diaria" "lim-ocio" "sin-probl");
 }
 
 node otros_trast_fv(finite-states) {
-comment = "Otros trastornos (distintos pÃ©rdida agudeza y deslu) no debidos a cataratas: brillo, contraste, campo, color, 3D...";
+comment = "Otros trastornos (distintos pérdida agudeza y deslu) no debidos a cataratas: brillo, contraste, campo, color, 3D...";
 kind-of-node = chance;
 type-of-variable = finite-states;
 pos_x =935;
@@ -368,7 +368,7 @@ states = ("(0.7, 1]" "(0.4, 0.7]" "(0.15, 0.4]" "[0, 0.15]");
 }
 
 node fvnd_contral(finite-states) {
-comment = "Otros trastornos (distintos pÃ©rdida agudeza) no debidos a cataratas: brillo, contraste, campo, color, 3D...";
+comment = "Otros trastornos (distintos pérdida agudeza) no debidos a cataratas: brillo, contraste, campo, color, 3D...";
 kind-of-node = chance;
 type-of-variable = finite-states;
 pos_x =1070;
@@ -438,7 +438,7 @@ states = ("si" "no");
 }
 
 node sublux_cristalino(finite-states) {
-comment = "subluxaciÃ³n del cristalino";
+comment = "subluxación del cristalino";
 kind-of-node = chance;
 type-of-variable = finite-states;
 pos_x =129;
@@ -704,7 +704,7 @@ states = ("g3" "g2" "g1" "g0" "g-1" "g-2" "g-3");
 }
 
 node ganancia_deslu(finite-states) {
-comment = "Indica si la intervencion ha eliminado o aÃ±adido deslu.";
+comment = "Indica si la intervencion ha eliminado o añadido deslu.";
 kind-of-node = chance;
 type-of-variable = finite-states;
 pos_x =561;
@@ -712,7 +712,7 @@ pos_y =779;
 relevance = 10.0;
 purpose = "";
 num-states = 3;
-states = ("eliminado" "igual" "aÃ±adido");
+states = ("eliminado" "igual" "añadido");
 }
 
 node fv_deslu_pre(finite-states) {
@@ -745,7 +745,7 @@ pos_y =802;
 relevance = 7.0;
 purpose = "";
 num-states = 7;
-states = ("lim-diaria-eliminado" "lim-ocio-eliminado" "sin-lim-eliminado" "igual" "lim-diaria-aÃ±adido" "lim-ocio-aÃ±adido" "sin-lim-aÃ±adido");
+states = ("lim-diaria-eliminado" "lim-ocio-eliminado" "sin-lim-eliminado" "igual" "lim-diaria-añadido" "lim-ocio-añadido" "sin-lim-añadido");
 }
 
 // Links of the associated graph:

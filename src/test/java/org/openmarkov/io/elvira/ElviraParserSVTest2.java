@@ -60,8 +60,8 @@ public class ElviraParserSVTest2 {
 			(State[])probNet.getDefaultStates();
 		assertNotNull(defaultNodeStates);
 		assertEquals(2, defaultNodeStates.length);
-		assertTrue(defaultNodeStates[0].getName().contentEquals("present"));
-		assertTrue(defaultNodeStates[1].getName().contentEquals("absent"));
+		assertTrue(defaultNodeStates[0].getName().contentEquals("absent"));
+		assertTrue(defaultNodeStates[1].getName().contentEquals("present"));
 	}
 	
 	@Test
@@ -90,35 +90,19 @@ public class ElviraParserSVTest2 {
 		List<Node> children = probNode.getNode().getChildren();
 		assertEquals(3, children.size());
 	}
-	
-	@Test
-	public void getUtilityFunction() throws Exception {
-		// Test of one supervalue node
-		String nameOfVariable = "U2"; 
-		ProbNode probNode = probNet.getProbNode(nameOfVariable);
-		assertEquals(UtilityCombinationFunction.SUM, 
-				probNode.getUtilityCombinationFunction());
-		nameOfVariable = "U4";
-		probNode = probNet.getProbNode(nameOfVariable);
-		assertEquals(UtilityCombinationFunction.SUM, 
-				probNode.getUtilityCombinationFunction());
-	
-	}
 
 	@Test
 	public void getPotentials() throws Exception {
 	    List<Potential> potentials = probNet.getPotentials();
-		assertEquals(5, potentials.size());
+		assertEquals(7, potentials.size());
 		// Test a canonical potential
 		// Gets variable Quality_of_life_U1
 		Variable U1Variable = probNet.getVariable("U3");
 		assertNotNull(U1Variable);
 		// Gets potentials corresponding to variable Quality_of_life_U1
-		List<Potential> U1Potentials = 
-			probNet.getPotentials(U1Variable);
-		assertEquals(1, U1Potentials.size());
-		TablePotential U1Potential = 
-			(TablePotential) U1Potentials.get(0);
+		List<Potential> U1Potentials = probNet.getPotentials(U1Variable);
+		assertEquals(2, U1Potentials.size());
+		TablePotential U1Potential = (TablePotential) U1Potentials.get(0);
 		// Test sub-potentials
 		/*ArrayList<TablePotential> U1SubPotentials = 
 			U1Potential.getSubPotentials();*/
