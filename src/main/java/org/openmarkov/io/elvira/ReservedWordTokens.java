@@ -63,8 +63,8 @@ public class ReservedWordTokens {
 		hashtable.put("kind-of-node", ReservedWord.KIND_OF_NODE);
 		hashtable.put("kind-of-relation", ReservedWord.KIND_OF_RELATION);
 		hashtable.put("kindofgraph", ReservedWord.KIND_OF_GRAPH);
-		hashtable.put("{", ReservedWord.LEFTB);
-		hashtable.put("[", ReservedWord.LEFTC);
+		hashtable.put("{", ReservedWord.LEFTCB);
+		hashtable.put("[", ReservedWord.LEFTSB);
 		hashtable.put("(", ReservedWord.LEFTP);
 		hashtable.put("link", ReservedWord.LINK);
 		hashtable.put("max", ReservedWord.MAX);
@@ -83,8 +83,8 @@ public class ReservedWordTokens {
 		hashtable.put("relation", ReservedWord.RELATION);
 		hashtable.put("relevance", ReservedWord.RELEVANCE);
 		hashtable.put("//", ReservedWord.REMARK);
-		hashtable.put("}", ReservedWord.RIGHTB);
-		hashtable.put("]", ReservedWord.RIGHTC);
+		hashtable.put("}", ReservedWord.RIGHTCB);
+		hashtable.put("]", ReservedWord.RIGHTSB);
 		hashtable.put(")", ReservedWord.RIGHTP);
 		hashtable.put("states", ReservedWord.STATES);
 		hashtable.put("sum", ReservedWord.SUM);

@@ -225,6 +225,7 @@ public class ElviraParser implements ProbNetReader {
 		NodeType nodeType = NodeType.CHANCE;
 		Variable variable = null;
 		HashMap<String, String> infoNode = new HashMap<String, String>();
+		int numStates = -1;
 		do {
 			token = scanner.getNextToken();
 			ReservedWord reservedWord = token.getReservedWord();
@@ -271,15 +272,23 @@ public class ElviraParser implements ProbNetReader {
 						Double.toString(token.getDoubleValue()));
 			} else if (reservedWord == ReservedWord.PURPOSE) {
 				infoNode.put("Purpose", token.getStringValue1());
-			} else if (reservedWord == ReservedWord.STATES) {
+	        } else if (reservedWord == ReservedWord.NUM_STATES) {
+	            numStates =  token.getIntegerValue ();
+	        } else if (reservedWord == ReservedWord.STATES) {
 				String[] reverseOrderStatesNames = token.getStringListValue();
-				int numStates = reverseOrderStatesNames.length;
+				if(numStates < 0)
+				{
+				    numStates = reverseOrderStatesNames.length;
+				}else if(numStates != reverseOrderStatesNames.length){
+                    throw new ParserException ("Wrong number of states in node " + variableName
+                                               + ": expected " + numStates + ", found "
+                                               + reverseOrderStatesNames.length);
+				}
 				State[] statesNames = new State[numStates];
 				for (int i = 0; i < numStates; i++) {
 					statesNames[i] = new State(
 							reverseOrderStatesNames[numStates - i - 1]);
-				}
-								
+			}
 				variable = new Variable(variableName, statesNames);
 				probNode =	probNet.addVariable(variable, nodeType);
 				//probNode.properties = infoNode;
@@ -395,7 +404,7 @@ public class ElviraParser implements ProbNetReader {
 				probNet.addPotential(potential);
 			}
 			token = scanner.getNextToken();
-		} while (token.getReservedWord() != ReservedWord.RIGHTB);
+		} while (token.getReservedWord() != ReservedWord.RIGHTCB);
 	}
 
 	/** Reads and create one potential 
@@ -499,7 +508,7 @@ public class ElviraParser implements ProbNetReader {
 			}
 			token = scanner.getNextToken();
 			reservedWord = token.getReservedWord();
-		} while (token.getReservedWord() != ReservedWord.RIGHTB);
+		} while (token.getReservedWord() != ReservedWord.RIGHTCB);
 		return potential;
 	}
 	

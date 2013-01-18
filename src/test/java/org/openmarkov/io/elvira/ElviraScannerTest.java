@@ -146,7 +146,7 @@ public class ElviraScannerTest {
 		// rightb (})
 		token = elviraScanner.getNextToken();
 		assertEquals(TokenType.RESERVED, token.getTokenType());
-		assertEquals(ReservedWord.RIGHTB, token.getReservedWord());
+		assertEquals(ReservedWord.RIGHTCB, token.getReservedWord());
 		
 		// LINKS
 		do {
