@@ -662,7 +662,7 @@ public class ElviraWriter implements ProbNetWriter {
 			for (int i = 0; i < states.length; i++) {
 				statesNames.add(states[i].getName());
 			}
-			ProbNet.putArrayProperty(infoNode, "NodeStates", statesNames);
+			ElviraUtil.putPropertyArray(infoNode, "NodeStates", statesNames);
 			NodeType nodeType = probNode.getNodeType();
 			infoNode.put("NodeType", nodeType.toString());
 			if (nodeType == NodeType.UTILITY) {
