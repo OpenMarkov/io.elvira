@@ -90,8 +90,8 @@ public class ElviraScannerTest {
 		token = elviraScanner.getNextToken();
 		assertEquals(TokenType.RESERVED, token.getTokenType());
 		assertEquals(ReservedWord.COMMENT, token.getReservedWord());
-		assertTrue(token.getStringValue1().contentEquals(
-				"DisminuciÃ³n agudeza por causas distintas de la catarata"));
+		assertEquals(token.getStringValue1(),
+				"Disminución agudeza por causas distintas de la catarata");
 		// kind-of-node = ...
 		token = elviraScanner.getNextToken();
 		assertEquals(TokenType.RESERVED, token.getTokenType());
