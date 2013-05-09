@@ -1,6 +1,6 @@
 package org.openmarkov.io.elvira;
 
-import static org.junit.Assert.*;
+import static org.junit.Assert.fail;
 
 import java.io.File;
 import java.io.FileNotFoundException;
@@ -16,7 +16,6 @@ import org.openmarkov.core.model.network.NodeType;
 import org.openmarkov.core.model.network.ProbNet;
 import org.openmarkov.core.model.network.State;
 import org.openmarkov.core.model.network.Variable;
-import org.openmarkov.core.model.network.potential.Potential;
 import org.openmarkov.core.model.network.potential.PotentialRole;
 import org.openmarkov.core.model.network.potential.TablePotential;
 import org.openmarkov.core.model.network.potential.canonical.MaxPotential;
@@ -25,10 +24,6 @@ public class ElviraWriterCanonicos {
 
 	// Attributes
 	private ProbNet miniICI;
-	
-	private static String testFile = "ejemplo_Tatman_y_Shachter.elv";
-	
-	private String testFilesPath;
 	
 	// Methods
 	@Before
@@ -131,7 +126,6 @@ public class ElviraWriterCanonicos {
 		miniICI.addPotential(X2Potential);
 		miniICI.addPotential(generalizedMax);
 		
-		testFilesPath = getClass().getClassLoader().getResource(".").getFile();
 	}
 	
 	@Test
