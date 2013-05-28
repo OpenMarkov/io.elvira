@@ -387,7 +387,6 @@ public class ElviraParser implements ProbNetReader {
 	 * @return token. <code>ElviraToken</code> 
 	 * @throws ParserException 
 	 * @throws IOException 
-	 * @throws NotEnoughMemoryException 
 	 * @throws ProbNodeNotFoundException */
 	private void getPotentials(ElviraToken token) 
 			throws IOException, ParserException, 
@@ -411,8 +410,7 @@ public class ElviraParser implements ProbNetReader {
  	 * @param variables. <code>ArrayList</code> of <code>Variable</code>
 	 * @return potential. <code>Potential</code> 
 	 * @throws ParserException 
-	 * @throws IOException 
-	 * @throws NotEnoughMemoryException */
+	 * @throws IOException  */
 	private Potential getPotential(List<Variable> variables) 
 			throws IOException, ParserException {
 		boolean isUtilityPotential = false;

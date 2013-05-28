@@ -59,7 +59,6 @@ public class ElviraWriter implements ProbNetWriter {
 	 *            . <code>ProbNet</code> <code>String</code>
 	 * @throws IOException
 	 * @throws WriterException 
-	 * @throws NotEnoughMemoryException 
 	 */
 	public void writeProbNet(String netName, ProbNet probNet)
 			throws WriterException {
@@ -87,8 +86,7 @@ public class ElviraWriter implements ProbNetWriter {
 	 *            <code>PrintWriter</code>
 	 * @param infoNet
 	 *            <code>InfoNet</code>
-	 * @throws WriterException
-	 * @throws NotEnoughMemoryException
+	 * @throws WriterException
 	 */
 	private void writeElviraNetwork(PrintWriter out, ProbNet probNet)
 			throws WriterException {
@@ -412,7 +410,6 @@ public class ElviraWriter implements ProbNetWriter {
 	 *            <code>PrintWriter</code>
 	 * @param infoNet
 	 *            <code>InfoNet</code>
-	 * @throws NotEnoughMemoryException
 	 * @throws WriterException 
 	 */
 	private void writeElviraRelations(PrintWriter out, ProbNet probNet)
@@ -432,7 +429,6 @@ public class ElviraWriter implements ProbNetWriter {
 	
 	/** @param out. <code>PrintWriter</code>
 	 * @param potential. <code>Potential</code>
-	 * @throws NotEnoughMemoryException
 	 * @throws WriterException */
 	private void writeElviraTablePotential(PrintWriter out, Potential potential) 
 			throws WriterException {
@@ -522,8 +518,7 @@ public class ElviraWriter implements ProbNetWriter {
 	}
 
 	/** @param out. <code>PrintWriter</code>
-	 * @param elviraPotential. <code>TablePotential</code> 
-	 * @throws NotEnoughMemoryException */
+	 * @param elviraPotential. <code>TablePotential</code>  */
 	private void writeElviraTable(PrintWriter out, TablePotential elviraPotential) {
 		HashMap<String, Object> infoPotential = elviraPotential.properties;
 		if ((infoPotential != null) && (infoPotential.size() > 0)) {
@@ -549,8 +544,7 @@ public class ElviraWriter implements ProbNetWriter {
 
 	/** @param variables TODO
 	 * @param out. <code>PrintWriter</code>
-	 * @param values. <code>double[]</code> 
-	 * @throws NotEnoughMemoryException */
+	 * @param values. <code>double[]</code>  */
 	private void writeElviraTable(PrintWriter out, List<Variable> variables, double[] values) 
 	{
 		if (variables != null) {
@@ -575,7 +569,6 @@ public class ElviraWriter implements ProbNetWriter {
 
 	/** @param out. <code>PrintWriter</code>
 	 * @param potential. <code>ICIPotential</code>
-	 * @throws <code>NotEnoughMemoryException</code>
 	 * @throws <code>WriterException</code> */
 	private void writeICIElviraPotentialBody(PrintWriter out, ICIPotential potential) 
 			throws WriterException {

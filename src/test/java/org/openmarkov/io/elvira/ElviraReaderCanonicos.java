@@ -104,7 +104,6 @@ public class ElviraReaderCanonicos {
 	 * @throws ParserException 
 	 * @throws IOException 
 	 * @throws FileNotFoundException 
-	 * @throws NotEnoughMemoryException 
 	 * @throws ConstraintViolationException 
 	 * @throws Exception */
     @Test public void testNaN() throws ProbNodeNotFoundException, 

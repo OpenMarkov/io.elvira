@@ -104,7 +104,6 @@ public class ElviraWriterTest {
 		variablesCAB.add(variableB);
 		
 		
-		//notEnoughMemoryException 
 		TablePotential potentialvaluesCAB = new TablePotential(variablesCAB,role,tableCAB);
 		
 		small = new ProbNet();
