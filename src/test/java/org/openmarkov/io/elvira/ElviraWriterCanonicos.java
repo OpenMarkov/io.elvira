@@ -105,9 +105,9 @@ public class ElviraWriterCanonicos {
 		
 		NodeType nodeType = NodeType.CHANCE;
 		
-		miniICI.addVariable(variableY, nodeType);
-		miniICI.addVariable(variableX1, nodeType);
-		miniICI.addVariable(variableX2, nodeType);
+		miniICI.addProbNode(variableY, nodeType);
+		miniICI.addProbNode(variableX1, nodeType);
+		miniICI.addProbNode(variableX2, nodeType);
 		
 		// Links throws NodeNotFoundException
 		try {

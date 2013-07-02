@@ -110,9 +110,9 @@ public class ElviraWriterTest {
 		
 		NodeType nodeType = NodeType.CHANCE;
 		
-		small.addVariable(variableA, nodeType);
-		small.addVariable(variableB, nodeType);
-		small.addVariable(variableC, nodeType);
+		small.addProbNode(variableA, nodeType);
+		small.addProbNode(variableB, nodeType);
+		small.addProbNode(variableC, nodeType);
 		
 		//Links throws NodeNotFoundException
 		try {

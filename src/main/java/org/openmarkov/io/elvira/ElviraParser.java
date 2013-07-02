@@ -290,7 +290,7 @@ public class ElviraParser implements ProbNetReader {
 							reverseOrderStatesNames[numStates - i - 1]);
 			}
 				variable = new Variable(variableName, statesNames);
-				probNode =	probNet.addVariable(variable, nodeType);
+				probNode =	probNet.addProbNode(variable, nodeType);
 				//probNode.properties = infoNode;
 				
 			} else if (reservedWord == ReservedWord.COMMENT) {
@@ -311,12 +311,12 @@ public class ElviraParser implements ProbNetReader {
 							+ " in line " +	scanner.lineno());
 				}
 				variable = new	Variable(variableName, true, min, max, true, precision);
-				probNode =	probNet.addVariable(variable, nodeType);
+				probNode =	probNet.addProbNode(variable, nodeType);
 				
 			} else { // default states
 				State[] statesNames = probNet.getDefaultStates();
 				variable = new Variable(variableName, statesNames);
-				probNode =	probNet.addVariable(variable, nodeType);
+				probNode =	probNet.addProbNode(variable, nodeType);
 			}
 		}
 		int coordX = (infoNode.containsKey ("CoordinateX"))? Integer.parseInt(infoNode.get("CoordinateX")) : 150;
