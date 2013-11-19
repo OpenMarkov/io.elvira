@@ -33,7 +33,7 @@ import org.openmarkov.core.model.network.potential.canonical.ICIPotential;
 
 /** @author marias
  * @vesion 1.0 */
-public class ElviraReaderCanonicos {
+public class ElviraReaderCanonicModelsTest {
 
 	// Constants
 	double maxError = 1E-5;

@@ -18,13 +18,13 @@ import org.junit.runners.Suite;
 	ElviraMiniredesTest.class,
 	ElviraMiniIDTest.class,
 	ElviraIDsTest.class,
-	ElviraReaderCanonicos.class,
+	ElviraReaderCanonicModelsTest.class,
 	ElviraParserTest.class,
 //	ElviraParserSVTest.class, // This test is eliminated because it includes unsupported types of potentials
-	ElviraParserSVTest2.class,
+	ElviraParserSVTest.class,
 	ElviraWriterTest.class,
-	ElviraWriterCanonicos.class,
-	ElviraNameAndTitle.class,
+	ElviraWriterCanonicModelsTest.class,
+	ElviraNameAndTitleTest.class,
 	Cromosomopatia2Test.class,
 	SuperValueTest.class
 })

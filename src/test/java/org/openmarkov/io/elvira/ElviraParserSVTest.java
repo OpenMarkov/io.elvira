@@ -28,7 +28,7 @@ import org.openmarkov.core.model.network.potential.TablePotential;
 
 /** @author marias
  * @vesion 1.0 */
-public class ElviraParserSVTest2 {
+public class ElviraParserSVTest {
 	
 	// Constants
 	private double maxError = 1E-5;

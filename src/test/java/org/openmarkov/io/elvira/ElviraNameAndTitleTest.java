@@ -9,7 +9,7 @@ import org.junit.Test;
 import org.openmarkov.core.exception.ProbNodeNotFoundException;
 import org.openmarkov.core.model.network.ProbNet;
 
-public class ElviraNameAndTitle {
+public class ElviraNameAndTitleTest {
 
 	private static String testFile = "BNU2-NasoNet.elv";
 	

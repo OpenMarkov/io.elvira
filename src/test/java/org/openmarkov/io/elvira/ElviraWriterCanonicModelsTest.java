@@ -20,7 +20,7 @@ import org.openmarkov.core.model.network.potential.PotentialRole;
 import org.openmarkov.core.model.network.potential.TablePotential;
 import org.openmarkov.core.model.network.potential.canonical.MaxPotential;
 
-public class ElviraWriterCanonicos {
+public class ElviraWriterCanonicModelsTest {
 
 	// Attributes
 	private ProbNet miniICI;
