@@ -317,7 +317,7 @@ public class ElviraWriterTest {
 				Potential potential2 = potentials1.get(j);
 				if ((potential1.getClass() == potential2.getClass()) && 
 						(potential1.getPotentialRole() == potential2.getPotentialRole()) &&
-						(potential1.getPotentialType() == potential2.getPotentialType()) &&
+						(potential1.getClass() == potential2.getClass()) &&
 						((potential1.isUtility() == potential2.isUtility() == false) ||
 						((potential1.isUtility() == potential2.isUtility() == true) && 
 						(potential1.getUtilityVariable() == potential2.getUtilityVariable())))) {
