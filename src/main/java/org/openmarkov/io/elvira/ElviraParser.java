@@ -458,11 +458,9 @@ public class ElviraParser implements ProbNetReader {
 					model = ICIModelType.CAUSAL_MIN;
 					potential = new MinPotential(model, variables);
 				} else if (reservedWord == ReservedWord.PRODUCT) {
-				    potential = new ProductPotential(variables.subList (1, variables.size ()), PotentialRole.UTILITY);
-				    potential.setUtilityVariable (variables.get (0));
+				    potential = new ProductPotential(variables.get (0), variables.subList (1, variables.size ()));
 				} else if (reservedWord == ReservedWord.SUM) {
-                    potential = new SumPotential(variables.subList (1, variables.size ()), PotentialRole.UTILITY);
-                    potential.setUtilityVariable (variables.get (0));
+                    potential = new SumPotential(variables.get (0), variables.subList (1, variables.size ()));
 				} else {
 					model = ICIModelType.GENERAL_MIN;
 					potential = new MinPotential(model, variables);
