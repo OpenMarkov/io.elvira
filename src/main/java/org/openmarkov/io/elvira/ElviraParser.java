@@ -103,13 +103,16 @@ public class ElviraParser implements ProbNetReader {
 			ElviraUtil.swapNameAndTitle(probNet);
 			
 		} catch (IOException e) {
-			throw new ParserException("Error reading general information in :" +
-					fileName + ".");
+			throw new ParserException("Error reading general information in : " +
+					fileName + ": " + e.getMessage());
 		} catch (ProbNodeNotFoundException e) {
-			throw new ParserException("Error reading:" + fileName + ":" + e.getMessage ());
+			throw new ParserException("Error reading:" + fileName + ": " + e.getMessage ());
 		} catch (ConstraintViolationException e) {
 			throw new ParserException("Constraint violation exception. " + 
 					e.getLocalizedMessage());
+		} catch (Exception e) {
+			throw new ParserException("Error reading file :\n" + fileName + ": " + 
+					e.getLocalizedMessage() + ".\n line: " + scanner.lineno());
 		}
 		
 		addSubPotentials(); // Only for canonical models
