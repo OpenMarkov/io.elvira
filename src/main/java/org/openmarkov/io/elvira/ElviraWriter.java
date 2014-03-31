@@ -26,11 +26,10 @@ import org.openmarkov.core.exception.WriterException;
 import org.openmarkov.core.exception.WrongCriterionException;
 import org.openmarkov.core.io.ProbNetWriter;
 import org.openmarkov.core.io.format.annotation.FormatType;
-import org.openmarkov.core.model.graph.Node;
 import org.openmarkov.core.model.network.EvidenceCase;
+import org.openmarkov.core.model.network.Node;
 import org.openmarkov.core.model.network.NodeType;
 import org.openmarkov.core.model.network.ProbNet;
-import org.openmarkov.core.model.network.ProbNode;
 import org.openmarkov.core.model.network.State;
 import org.openmarkov.core.model.network.Variable;
 import org.openmarkov.core.model.network.VariableType;
@@ -135,7 +134,7 @@ public class ElviraWriter implements ProbNetWriter {
 		Object objKindOfGraph = probNet.additionalProperties.get("KindOfGraph");
 		
 		
-		probNet.getGraph().toString();
+		probNet.toString();
 		if (objKindOfGraph != null) {
 			String kindOfGraph = objKindOfGraph.toString();
 			out.println("kindofgraph = " + '"' + kindOfGraph + '"' + ';');
@@ -223,8 +222,8 @@ public class ElviraWriter implements ProbNetWriter {
 		out.println();
 
 		// write nodes
-		List<ProbNode> probNodes = probNet.getProbNodes();
-		for (ProbNode probNode : probNodes) {
+		List<Node> probNodes = probNet.getNodes();
+		for (Node probNode : probNodes) {
 			if (probNode.getVariable().getName().contains(" ")) {
 				out.print("node \"" + probNode.getVariable().getName() + "\"(");
 			} else {
@@ -290,11 +289,11 @@ public class ElviraWriter implements ProbNetWriter {
 			out.println(';');
 
 			// write posX
-			Integer coordinateX = (int) probNode.getNode().getCoordinateX();
+			Integer coordinateX = (int) probNode.getCoordinateX();
 			out.println("pos_x =" + coordinateX.toString() + ";");
 
 			// write posY
-			Integer coordinateY = (int) probNode.getNode().getCoordinateY();
+			Integer coordinateY = (int) probNode.getCoordinateY();
 			out.println("pos_y =" + coordinateY.toString() + ";");
 
 			// write node relevance
@@ -386,20 +385,19 @@ public class ElviraWriter implements ProbNetWriter {
 		out.println();
 
 		// links
-		List<ProbNode> probNodes = probNet.getProbNodes();
-		for (ProbNode parentProbNode : probNodes) {
-			List<Node> children = parentProbNode.getNode().getChildren();
+		List<Node> probNodes = probNet.getNodes();
+		for (Node parentProbNode : probNodes) {
+			List<Node> children = parentProbNode.getChildren();
 			for (Node child : children) {
 				out.print("link ");
 				if (parentProbNode.getVariable().getName().contains(" ")) {
 					out.print("\"" + parentProbNode.getVariable().getName()	+ "\" ");
 				} else
 					out.print(parentProbNode.getVariable().getName() + " ");
-				ProbNode childProbNode = (ProbNode) child.getObject();
-				if (childProbNode.getVariable().getName().contains(" ")) {
-					out.println("\"" + childProbNode.getVariable().getName() + "\";");
+				if (child.getVariable().getName().contains(" ")) {
+					out.println("\"" + child.getVariable().getName() + "\";");
 				} else
-					out.println(childProbNode.getVariable().getName() + ";");
+					out.println(child.getVariable().getName() + ";");
 				out.println();
 			}
 		}
@@ -644,8 +642,8 @@ public class ElviraWriter implements ProbNetWriter {
 		
 
 		// Nodes additionalProperties
-		List<ProbNode> probNodes = probNet.getProbNodes();
-		for (ProbNode probNode : probNodes) {
+		List<Node> probNodes = probNet.getNodes();
+		for (Node probNode : probNodes) {
 			// sets the known probNode additionalProperties
 			Map<String, String> infoNode = probNode.additionalProperties;
 			//Variable fsVariable = (Variable) probNode.getVariable();

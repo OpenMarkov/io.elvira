@@ -16,7 +16,7 @@ import org.junit.Test;
 import org.openmarkov.core.exception.ParserException;
 import org.openmarkov.core.exception.ProbNodeNotFoundException;
 import org.openmarkov.core.model.network.ProbNet;
-import org.openmarkov.core.model.network.ProbNode;
+import org.openmarkov.core.model.network.Node;
 import org.openmarkov.core.model.network.State;
 import org.openmarkov.core.model.network.Variable;
 import org.openmarkov.core.model.network.potential.Potential;
@@ -69,11 +69,10 @@ public class Cromosomopatia2Test {
 		String[] ECO2trStatesNames = {"positivo", "negativo"};
 		testStates(2, ECO2tr, ECO2trStatesNames);
 		// Test number of links
-		List<ProbNode> diagnosticoProbNodes = ProbNet.getProbNodesOfNodes(
-				probNet.getProbNode(diagnostico).getNode().getChildren());
+		List<Node> diagnosticoProbNodes = probNet.getNode(diagnostico).getChildren();
 		assertEquals(4, diagnosticoProbNodes.size());
 		// Test potentials
-		List<Potential> diagnosticoPotentials = probNet.getProbNode(diagnostico).getPotentials();
+		List<Potential> diagnosticoPotentials = probNet.getNode(diagnostico).getPotentials();
 		assertEquals(1, diagnosticoPotentials.size());
 		TablePotential diagnosticoPotential = (TablePotential) diagnosticoPotentials.get(0);
 		assertEquals(3, diagnosticoPotential.values.length);

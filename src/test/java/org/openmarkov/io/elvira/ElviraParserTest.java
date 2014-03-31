@@ -19,9 +19,8 @@ import java.util.List;
 import org.junit.Before;
 import org.junit.Test;
 import org.openmarkov.core.exception.ConstraintViolationException;
-import org.openmarkov.core.model.graph.Node;
+import org.openmarkov.core.model.network.Node;
 import org.openmarkov.core.model.network.ProbNet;
-import org.openmarkov.core.model.network.ProbNode;
 import org.openmarkov.core.model.network.State;
 import org.openmarkov.core.model.network.Variable;
 import org.openmarkov.core.model.network.potential.Potential;
@@ -77,12 +76,12 @@ public class ElviraParserTest {
 		assertEquals(65, probNet.getNumNodes()); // Test number of nodes
 		// Test some attributes of one random node
 		String nameOfVariable = "v_ganancia_deslu"; 
-		ProbNode probNode = probNet.getProbNode(nameOfVariable);
+		Node probNode = probNet.getNode(nameOfVariable);
 		assertNotNull(probNode);
 		Variable variable = probNode.getVariable();
 		assertEquals(7, variable.getNumStates());
 		assertEquals(3, variable.getStateIndex("igual"));
-		Integer posX = (int)probNode.getNode().getCoordinateX();
+		Integer posX = (int)probNode.getCoordinateX();
 		assertNotNull(posX);
 		assertEquals(429, posX.intValue());
 		// Test variables
@@ -94,8 +93,8 @@ public class ElviraParserTest {
 	public void getLinks() throws Exception {
 		// Test children of one random node
 		String nameOfVariable = "retinopatia_diabetic"; 
-		ProbNode probNode = probNet.getProbNode(nameOfVariable);
-		List<Node> children = probNode.getNode().getChildren();
+		Node probNode = probNet.getNode(nameOfVariable);
+		List<Node> children = probNode.getChildren();
 		assertEquals(6, children.size());
 	}
 
@@ -144,7 +143,7 @@ public class ElviraParserTest {
         URL url = this.getClass ().getClassLoader ().getResource (testFile);
         elviraParser = new ElviraParser ();
         ProbNet unNodoTresEstados = elviraParser.loadProbNet (url.getFile ()).getProbNet ();
-        ProbNode uniqueNode = unNodoTresEstados.getProbNode ("Tres_estados");
+        Node uniqueNode = unNodoTresEstados.getNode ("Tres_estados");
         Variable uniqueVariable = uniqueNode.getVariable ();
         assertEquals (3, uniqueVariable.getNumStates ());
     }

@@ -20,7 +20,7 @@ import org.openmarkov.core.exception.WriterException;
 import org.openmarkov.core.model.graph.Link;
 import org.openmarkov.core.model.network.NodeType;
 import org.openmarkov.core.model.network.ProbNet;
-import org.openmarkov.core.model.network.ProbNode;
+import org.openmarkov.core.model.network.Node;
 import org.openmarkov.core.model.network.State;
 import org.openmarkov.core.model.network.Variable;
 import org.openmarkov.core.model.network.potential.Potential;
@@ -110,9 +110,9 @@ public class ElviraWriterTest {
 		
 		NodeType nodeType = NodeType.CHANCE;
 		
-		small.addProbNode(variableA, nodeType);
-		small.addProbNode(variableB, nodeType);
-		small.addProbNode(variableC, nodeType);
+		small.addNode(variableA, nodeType);
+		small.addNode(variableB, nodeType);
+		small.addNode(variableC, nodeType);
 		
 		//Links throws NodeNotFoundException
 		try {
@@ -215,15 +215,15 @@ public class ElviraWriterTest {
 	 * @param probNet2. <code>ProbNet</code>
 	 * @return boolean */
 	private boolean sameLinks(ProbNet probNet1, ProbNet probNet2) {
-		List<Link> links1 = probNet1.getGraph().getLinks();
-		List<Link> links2 = probNet1.getGraph().getLinks();
+		List<Link<Node>> links1 = probNet1.getLinks();
+		List<Link<Node>> links2 = probNet1.getLinks();
 		HashMap<Variable, List<Variable>> hashDirectedLinks = 
 				new HashMap<Variable, List<Variable>>();
 		HashMap<Variable, List<Variable>> hashUndirectedLinks = 
 				new HashMap<Variable, List<Variable>>();
-		for(Link link : links1) { // Create two hashMaps with a list of variables the links
-			Variable variable1 = ((ProbNode)link.getNode1().getObject()).getVariable();
-			Variable variable2 = ((ProbNode)link.getNode2().getObject()).getVariable();
+		for(Link<Node> link : links1) { // Create two hashMaps with a list of variables the links
+			Variable variable1 = link.getNode1().getVariable();
+			Variable variable2 = link.getNode2().getVariable();
 			if (link.isDirected()) {
 				List<Variable> arrayVariable1 = hashDirectedLinks.get(variable1); 
 				if (arrayVariable1 == null) {
@@ -252,14 +252,12 @@ public class ElviraWriterTest {
 		// For each link, looks in the created structures and removes the information stored 
 		// for that link. If it does not exist the links are not equals 
 		boolean equals = true; // A priori both probNets contain the same set of links
-		for(Link link : links2) {
+		for(Link<Node> link : links2) {
 			Variable variable1 = null;
 			Variable variable2 = null;
 			try {
-				variable1 = probNet1.getVariable(
-						((ProbNode)link.getNode1().getObject()).getVariable().getName());
-				variable2 = probNet1.getVariable(
-						((ProbNode)link.getNode2().getObject()).getVariable().getName());
+				variable1 = probNet1.getVariable(link.getNode1().getVariable().getName());
+				variable2 = probNet1.getVariable(link.getNode2().getVariable().getName());
 				if (link.isDirected()) {
 					List<Variable> arrayVariable1 = hashDirectedLinks.get(variable1);
 					equals &=  !((arrayVariable1 == null) || !arrayVariable1.contains(variable2));

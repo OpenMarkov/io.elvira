@@ -13,7 +13,7 @@ import org.openmarkov.core.exception.ParserException;
 import org.openmarkov.core.exception.ProbNodeNotFoundException;
 import org.openmarkov.core.model.network.NodeType;
 import org.openmarkov.core.model.network.ProbNet;
-import org.openmarkov.core.model.network.ProbNode;
+import org.openmarkov.core.model.network.Node;
 import org.openmarkov.core.model.network.potential.Potential;
 import org.openmarkov.core.model.network.potential.SumPotential;
 
@@ -34,7 +34,7 @@ public class SuperValueTest {
 			System.err.println(e.getMessage());
 			e.printStackTrace();
 		}
-		ProbNode probNode = probNet.getProbNode("Global utility", NodeType.UTILITY);
+		Node probNode = probNet.getNode("Global utility", NodeType.UTILITY);
 		assertNotNull(probNode);
 		List<Potential> potentials = probNode.getPotentials();
 		assertEquals(1, potentials.size());

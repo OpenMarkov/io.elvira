@@ -24,7 +24,7 @@ import org.openmarkov.core.exception.ConstraintViolationException;
 import org.openmarkov.core.exception.ParserException;
 import org.openmarkov.core.exception.ProbNodeNotFoundException;
 import org.openmarkov.core.model.network.ProbNet;
-import org.openmarkov.core.model.network.ProbNode;
+import org.openmarkov.core.model.network.Node;
 import org.openmarkov.core.model.network.Variable;
 import org.openmarkov.core.model.network.potential.Potential;
 import org.openmarkov.core.model.network.potential.canonical.ICIFamily;
@@ -78,7 +78,7 @@ public class ElviraReaderCanonicModelsTest {
         assertNotNull(C);
         
         // Test canonical potential
-        ProbNode probNodeC = probNet.getProbNode(C);
+        Node probNodeC = probNet.getNode(C);
         List<Potential> potentials = probNodeC.getPotentials();
         assertEquals(1, potentials.size());
         ICIPotential potential = (ICIPotential)potentials.get(0);
@@ -115,7 +115,7 @@ public class ElviraReaderCanonicModelsTest {
     	ProbNet probNet = elviraParser.loadProbNet(file).getProbNet();
     	// Test a canonical potential
     	assertNotNull(probNet); // Test NaN readed
-    	ProbNode probNodeFPC = probNet.getProbNode("fv-pre-catar");
+    	Node probNodeFPC = probNet.getNode("fv-pre-catar");
     	assertNotNull(probNodeFPC);
     	List<Potential> potentials = probNodeFPC.getPotentials();
     	assertNotNull(potentials);
@@ -129,7 +129,7 @@ public class ElviraReaderCanonicModelsTest {
 		URL url = this.getClass().getClassLoader().getResource(testFile);
         ProbNet probNet = elviraParser.loadProbNet(url.getFile()).getProbNet();
         // Test a normal probNode potential
-        ProbNode probNodeDCF = probNet.getProbNode("av_sin_catar");
+        Node probNodeDCF = probNet.getNode("av_sin_catar");
         assertEquals(1, probNodeDCF.getPotentials().size());
 	}
 

@@ -5,7 +5,7 @@ import java.util.List;
 import java.util.Map;
 
 import org.openmarkov.core.model.network.ProbNet;
-import org.openmarkov.core.model.network.ProbNode;
+import org.openmarkov.core.model.network.Node;
 import org.openmarkov.core.model.network.Variable;
 
 /** @author marias */
@@ -13,8 +13,8 @@ public class ElviraUtil {
 
 	/**  */
 	public static void swapNameAndTitle(ProbNet probNet) {
-		List<ProbNode> probNodes = probNet.getProbNodes();
-		for (ProbNode probNode : probNodes) {
+		List<Node> probNodes = probNet.getNodes();
+		for (Node probNode : probNodes) {
 			String title = probNode.additionalProperties.get("Title");
 			if ((title != null) && (title.length() > 0)) {
 				Variable variable = probNode.getVariable();

@@ -18,9 +18,8 @@ import java.util.List;
 
 import org.junit.Before;
 import org.junit.Test;
-import org.openmarkov.core.model.graph.Node;
+import org.openmarkov.core.model.network.Node;
 import org.openmarkov.core.model.network.ProbNet;
-import org.openmarkov.core.model.network.ProbNode;
 import org.openmarkov.core.model.network.State;
 import org.openmarkov.core.model.network.Variable;
 import org.openmarkov.core.model.network.potential.Potential;
@@ -67,12 +66,12 @@ public class ElviraParserSVTest {
 		assertEquals(8, probNet.getNumNodes()); // Test number of nodes
 		// Test some attributes of one random node
 		String nameOfVariable = "A"; 
-		ProbNode probNode = probNet.getProbNode(nameOfVariable);
+		Node probNode = probNet.getNode(nameOfVariable);
 		assertNotNull(probNode);
 		Variable variable = probNode.getVariable();
 		assertEquals(2, variable.getNumStates());
 		assertEquals(0, variable.getStateIndex("absent"));
-		Integer posX = (int)probNode.getNode().getCoordinateX();
+		Integer posX = (int)probNode.getCoordinateX();
 		assertNotNull(posX);
 		assertEquals(229, posX.intValue());
 		// Test variables
@@ -84,8 +83,8 @@ public class ElviraParserSVTest {
 	public void getLinks() throws Exception {
 		// Test children of one random node
 		String nameOfVariable = "A"; 
-		ProbNode probNode = probNet.getProbNode(nameOfVariable);
-		List<Node> children = probNode.getNode().getChildren();
+		Node probNode = probNet.getNode(nameOfVariable);
+		List<Node> children = probNode.getChildren();
 		assertEquals(3, children.size());
 	}
 

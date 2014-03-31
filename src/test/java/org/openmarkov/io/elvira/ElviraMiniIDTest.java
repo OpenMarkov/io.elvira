@@ -19,7 +19,7 @@ import java.util.List;
 import org.junit.Before;
 import org.junit.Test;
 import org.openmarkov.core.model.network.ProbNet;
-import org.openmarkov.core.model.network.ProbNode;
+import org.openmarkov.core.model.network.Node;
 import org.openmarkov.core.model.network.Variable;
 import org.openmarkov.core.model.network.VariableType;
 import org.openmarkov.core.model.network.potential.Potential;
@@ -34,11 +34,11 @@ public class ElviraMiniIDTest {
 	
 	private ProbNet probNet;
 	
-	private ProbNode probNodeA;
+	private Node probNodeA;
 
-	private ProbNode probNodeD1;
+	private Node probNodeD1;
 
-	private ProbNode probNodeD2;
+	private Node probNodeD2;
 
 //	private ProbNode probNodeU;
 	
@@ -57,9 +57,9 @@ public class ElviraMiniIDTest {
 	public void setUp() throws Exception {
 		URL url = this.getClass().getClassLoader().getResource(testFile);
 		probNet = new ElviraParser().loadProbNet(url.getFile()).getProbNet();
-		probNodeA = probNet.getProbNode("A");
-		probNodeD1 = probNet.getProbNode("D1");
-		probNodeD2 = probNet.getProbNode("D2");
+		probNodeA = probNet.getNode("A");
+		probNodeD1 = probNet.getNode("D1");
+		probNodeD2 = probNet.getNode("D2");
 		variableA = probNodeA.getVariable();
 		variableD1 = probNodeD1.getVariable();
 		variableD2 = probNodeD2.getVariable();

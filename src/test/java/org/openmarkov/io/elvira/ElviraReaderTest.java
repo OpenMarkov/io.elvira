@@ -26,7 +26,7 @@ public class ElviraReaderTest {
 		ProbNet probNet = elviraParser.loadProbNet(url.getFile()).getProbNet();
 		Assert.assertNotNull(probNet);
 		Assert.assertEquals(37, probNet.getNumNodes());
-		Assert.assertEquals(46, probNet.getGraph().getLinks().size());
+		Assert.assertEquals(46, probNet.getLinks().size());
 	}
 
 	@Test
@@ -35,7 +35,7 @@ public class ElviraReaderTest {
 		ProbNet probNet = elviraParser.loadProbNet(url.getFile()).getProbNet();
 		Assert.assertNotNull(probNet);
 		Assert.assertEquals(8, probNet.getNumNodes());
-		Assert.assertEquals(9, probNet.getGraph().getLinks().size());
+		Assert.assertEquals(9, probNet.getLinks().size());
 	}
 	
 	@Test
@@ -44,7 +44,7 @@ public class ElviraReaderTest {
 		ProbNet probNet = elviraParser.loadProbNet(url.getFile()).getProbNet();
 		Assert.assertNotNull(probNet);
 		Assert.assertEquals(7, probNet.getNumNodes());
-		Assert.assertEquals(9, probNet.getGraph().getLinks().size());
+		Assert.assertEquals(9, probNet.getLinks().size());
 	}	
 	
 	@Test
@@ -53,7 +53,7 @@ public class ElviraReaderTest {
 		ProbNet probNet = elviraParser.loadProbNet(url.getFile()).getProbNet();
 		Assert.assertNotNull(probNet);
 		Assert.assertEquals(48, probNet.getNumNodes());
-		Assert.assertEquals(84, probNet.getGraph().getLinks().size());
+		Assert.assertEquals(84, probNet.getLinks().size());
 	}	
 	
 	@Test
@@ -62,7 +62,7 @@ public class ElviraReaderTest {
 		ProbNet probNet = elviraParser.loadProbNet(url.getFile()).getProbNet();
 		Assert.assertNotNull(probNet);
 		Assert.assertEquals(23, probNet.getNumNodes());
-		Assert.assertEquals(24, probNet.getGraph().getLinks().size());
+		Assert.assertEquals(24, probNet.getLinks().size());
 	}	
 
 	@Test
@@ -71,7 +71,7 @@ public class ElviraReaderTest {
 		ProbNet probNet = elviraParser.loadProbNet(url.getFile()).getProbNet();
 		Assert.assertNotNull(probNet);
 		Assert.assertEquals(23, probNet.getNumNodes());
-		Assert.assertEquals(36, probNet.getGraph().getLinks().size());
+		Assert.assertEquals(36, probNet.getLinks().size());
 	}
 	
 	@Test
@@ -80,7 +80,7 @@ public class ElviraReaderTest {
 		ProbNet probNet = elviraParser.loadProbNet(url.getFile()).getProbNet();
 		Assert.assertNotNull(probNet);
 		Assert.assertEquals(5, probNet.getNumNodes());
-		Assert.assertEquals(5, probNet.getGraph().getLinks().size());
+		Assert.assertEquals(5, probNet.getLinks().size());
 	}		
 	
 	@Test
@@ -89,7 +89,7 @@ public class ElviraReaderTest {
 		ProbNet probNet = elviraParser.loadProbNet(url.getFile()).getProbNet();
 		Assert.assertNotNull(probNet);
 		Assert.assertEquals(18, probNet.getNumNodes());
-		Assert.assertEquals(17, probNet.getGraph().getLinks().size());
+		Assert.assertEquals(17, probNet.getLinks().size());
 	}	
 	
 	@Test
@@ -98,7 +98,7 @@ public class ElviraReaderTest {
 		ProbNet probNet = elviraParser.loadProbNet(url.getFile()).getProbNet();
 		Assert.assertNotNull(probNet);
 		Assert.assertEquals(413, probNet.getNumNodes());
-		Assert.assertEquals(602, probNet.getGraph().getLinks().size());
+		Assert.assertEquals(602, probNet.getLinks().size());
 	}		
 	
 	@Test
@@ -107,7 +107,7 @@ public class ElviraReaderTest {
 		ProbNet probNet = elviraParser.loadProbNet(url.getFile()).getProbNet();
 		Assert.assertNotNull(probNet);
 		Assert.assertEquals(5, probNet.getNumNodes());
-		Assert.assertEquals(4, probNet.getGraph().getLinks().size());
+		Assert.assertEquals(4, probNet.getLinks().size());
 	}		
 	
 	@Test
@@ -116,7 +116,7 @@ public class ElviraReaderTest {
 		ProbNet probNet = elviraParser.loadProbNet(url.getFile()).getProbNet();
 		Assert.assertNotNull(probNet);
 		Assert.assertEquals(10, probNet.getNumNodes());
-		Assert.assertEquals(10, probNet.getGraph().getLinks().size());
+		Assert.assertEquals(10, probNet.getLinks().size());
 	}		
 	
 	@Test
@@ -125,7 +125,7 @@ public class ElviraReaderTest {
 		ProbNet probNet = elviraParser.loadProbNet(url.getFile()).getProbNet();
 		Assert.assertNotNull(probNet);
 		Assert.assertEquals(56, probNet.getNumNodes());
-		Assert.assertEquals(66, probNet.getGraph().getLinks().size());
+		Assert.assertEquals(66, probNet.getLinks().size());
 	}	
 	
 	@Test
@@ -134,7 +134,7 @@ public class ElviraReaderTest {
 		ProbNet probNet = elviraParser.loadProbNet(url.getFile()).getProbNet();
 		Assert.assertNotNull(probNet);
 		Assert.assertEquals(12, probNet.getNumNodes());
-		Assert.assertEquals(11, probNet.getGraph().getLinks().size());
+		Assert.assertEquals(11, probNet.getLinks().size());
 	}
 	
 	@Test
@@ -143,7 +143,7 @@ public class ElviraReaderTest {
 		ProbNet probNet = elviraParser.loadProbNet(url.getFile()).getProbNet();
 		Assert.assertNotNull(probNet);
 		Assert.assertEquals(12, probNet.getNumNodes());
-		Assert.assertEquals(20, probNet.getGraph().getLinks().size());
+		Assert.assertEquals(20, probNet.getLinks().size());
 	}	
 	
 	@Test
@@ -152,7 +152,7 @@ public class ElviraReaderTest {
 		ProbNet probNet = elviraParser.loadProbNet(url.getFile()).getProbNet();
 		Assert.assertNotNull(probNet);
 		Assert.assertEquals(27, probNet.getNumNodes());
-		Assert.assertEquals(52, probNet.getGraph().getLinks().size());
+		Assert.assertEquals(52, probNet.getLinks().size());
 	}
 	
 	@Test
@@ -161,7 +161,7 @@ public class ElviraReaderTest {
 		ProbNet probNet = elviraParser.loadProbNet(url.getFile()).getProbNet();
 		Assert.assertNotNull(probNet);
 		Assert.assertEquals(8, probNet.getNumNodes());
-		Assert.assertEquals(9, probNet.getGraph().getLinks().size());
+		Assert.assertEquals(9, probNet.getLinks().size());
 	}	
 	
 	@Test
@@ -170,7 +170,7 @@ public class ElviraReaderTest {
 		ProbNet probNet = elviraParser.loadProbNet(url.getFile()).getProbNet();
 		Assert.assertNotNull(probNet);
 		Assert.assertEquals(8, probNet.getNumNodes());
-		Assert.assertEquals(10, probNet.getGraph().getLinks().size());
+		Assert.assertEquals(10, probNet.getLinks().size());
 	}
 	
 	@Test
@@ -179,7 +179,7 @@ public class ElviraReaderTest {
 		ProbNet probNet = elviraParser.loadProbNet(url.getFile()).getProbNet();
 		Assert.assertNotNull(probNet);
 		Assert.assertEquals(724, probNet.getNumNodes());
-		Assert.assertEquals(1125, probNet.getGraph().getLinks().size());
+		Assert.assertEquals(1125, probNet.getLinks().size());
 	}		
 	
 	@Test
@@ -188,7 +188,7 @@ public class ElviraReaderTest {
 		ProbNet probNet = elviraParser.loadProbNet(url.getFile()).getProbNet();
 		Assert.assertNotNull(probNet);
 		Assert.assertEquals(15, probNet.getNumNodes());
-		Assert.assertEquals(28, probNet.getGraph().getLinks().size());
+		Assert.assertEquals(28, probNet.getLinks().size());
 	}
 	
 	@Test
@@ -197,7 +197,7 @@ public class ElviraReaderTest {
 		ProbNet probNet = elviraParser.loadProbNet(url.getFile()).getProbNet();
 		Assert.assertNotNull(probNet);
 		Assert.assertEquals(35, probNet.getNumNodes());
-		Assert.assertEquals(46, probNet.getGraph().getLinks().size());
+		Assert.assertEquals(46, probNet.getLinks().size());
 	}
 	
 	@Test
@@ -206,7 +206,7 @@ public class ElviraReaderTest {
 		ProbNet probNet = elviraParser.loadProbNet(url.getFile()).getProbNet();
 		Assert.assertNotNull(probNet);
 		Assert.assertEquals(6, probNet.getNumNodes());
-		Assert.assertEquals(6, probNet.getGraph().getLinks().size());
+		Assert.assertEquals(6, probNet.getLinks().size());
 	}		
 	
 	@Test
@@ -215,7 +215,7 @@ public class ElviraReaderTest {
 		ProbNet probNet = elviraParser.loadProbNet(url.getFile()).getProbNet();
 		Assert.assertNotNull(probNet);
 		Assert.assertEquals(441, probNet.getNumNodes());
-		Assert.assertEquals(592, probNet.getGraph().getLinks().size());
+		Assert.assertEquals(592, probNet.getLinks().size());
 	}
 	
 	
@@ -225,6 +225,6 @@ public class ElviraReaderTest {
 		ProbNet probNet = elviraParser.loadProbNet(url.getFile()).getProbNet();
 		Assert.assertNotNull(probNet);
 		Assert.assertEquals(47, probNet.getNumNodes());
-		Assert.assertEquals(81, probNet.getGraph().getLinks().size());
+		Assert.assertEquals(81, probNet.getLinks().size());
 	}	
 }

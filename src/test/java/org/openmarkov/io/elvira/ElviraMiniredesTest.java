@@ -18,9 +18,8 @@ import java.util.List;
 
 import org.junit.Before;
 import org.junit.Test;
-import org.openmarkov.core.model.graph.Node;
+import org.openmarkov.core.model.network.Node;
 import org.openmarkov.core.model.network.ProbNet;
-import org.openmarkov.core.model.network.ProbNode;
 import org.openmarkov.core.model.network.Variable;
 import org.openmarkov.core.model.network.potential.Potential;
 import org.openmarkov.core.model.network.potential.TablePotential;
@@ -37,11 +36,11 @@ public class ElviraMiniredesTest {
 	
 	private ProbNet probNet;
 	
-	private ProbNode probNodeA;
+	private Node nodeA;
 
-	private ProbNode probNodeB;
+	private Node nodeB;
 
-	private ProbNode probNodeC;
+	private Node nodeC;
 	
 	private Variable variableA;
 
@@ -54,43 +53,37 @@ public class ElviraMiniredesTest {
 	private List<Potential> potentialsWithB;
 
 	private List<Potential> potentialsWithC;
-	
-	private Node nodeB;
-
-	private Node nodeC;
 
 	@Before
 	/** Create a ElviraScanner and opens a file for tests */
 	public void setUp() throws Exception {
 		URL url = this.getClass().getClassLoader().getResource(testFile);
 		probNet = new ElviraParser().loadProbNet(url.getFile()).getProbNet();
-		probNodeA = probNet.getProbNode("A");
-		probNodeB = probNet.getProbNode("B");
-		probNodeC = probNet.getProbNode("C");
-		variableA = probNodeA.getVariable();
-		variableB = probNodeB.getVariable();
-		variableC = probNodeC.getVariable();
+		nodeA = probNet.getNode("A");
+		nodeB = probNet.getNode("B");
+		nodeC = probNet.getNode("C");
+		variableA = nodeA.getVariable();
+		variableB = nodeB.getVariable();
+		variableC = nodeC.getVariable();
 		potentialsWithA = probNet.getPotentials(variableA);
 		potentialsWithB = probNet.getPotentials(variableB);
 		potentialsWithC = probNet.getPotentials(variableC);
-		nodeB = probNodeB.getNode();
-		nodeC = probNodeC.getNode();
 	}
 	
 	@Test
 	public void testNodes() {
-		assertNotNull(probNodeA);
-		assertNotNull(probNodeB);
-		assertNotNull(probNodeC);
+		assertNotNull(nodeA);
+		assertNotNull(nodeB);
+		assertNotNull(nodeC);
 	}
 	
 	@Test
 	public void testLinks() {
-		List<Node> childrenA = probNodeA.getNode().getChildren();
+		List<Node> childrenA = nodeA.getChildren();
 		assertEquals(2, childrenA.size());
-		assertTrue(childrenA.contains(nodeB));
+		assertTrue(childrenA.contains(nodeA));
 		assertTrue(childrenA.contains(nodeC));
-		List<Node> childrenB = probNodeB.getNode().getChildren();
+		List<Node> childrenB = nodeB.getChildren();
 		assertEquals(1, childrenB.size());
 		assertTrue(childrenB.contains(nodeC));
 	}

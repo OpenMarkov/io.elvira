@@ -23,7 +23,7 @@ import org.openmarkov.core.io.ProbNetReader;
 import org.openmarkov.core.io.format.annotation.FormatType;
 import org.openmarkov.core.model.network.NodeType;
 import org.openmarkov.core.model.network.ProbNet;
-import org.openmarkov.core.model.network.ProbNode;
+import org.openmarkov.core.model.network.Node;
 import org.openmarkov.core.model.network.State;
 import org.openmarkov.core.model.network.Variable;
 import org.openmarkov.core.model.network.VariableType;
@@ -223,7 +223,7 @@ public class ElviraParser implements ProbNetReader {
 	 * @throws ConstraintViolationException */
 	private ElviraToken getNode(ElviraToken token) 
 			throws IOException, ParserException, ConstraintViolationException {
-		ProbNode probNode = null;
+		Node probNode = null;
 		String variableName = token.getStringValue1();
 		NodeType nodeType = NodeType.CHANCE;
 		Variable variable = null;
@@ -293,7 +293,7 @@ public class ElviraParser implements ProbNetReader {
 							reverseOrderStatesNames[numStates - i - 1]);
 			}
 				variable = new Variable(variableName, statesNames);
-				probNode =	probNet.addProbNode(variable, nodeType);
+				probNode =	probNet.addNode(variable, nodeType);
 				//probNode.properties = infoNode;
 				
 			} else if (reservedWord == ReservedWord.COMMENT) {
@@ -314,18 +314,18 @@ public class ElviraParser implements ProbNetReader {
 							+ " in line " +	scanner.lineno());
 				}
 				variable = new	Variable(variableName, true, min, max, true, precision);
-				probNode =	probNet.addProbNode(variable, nodeType);
+				probNode =	probNet.addNode(variable, nodeType);
 				
 			} else { // default states
 				State[] statesNames = probNet.getDefaultStates();
 				variable = new Variable(variableName, statesNames);
-				probNode =	probNet.addProbNode(variable, nodeType);
+				probNode =	probNet.addNode(variable, nodeType);
 			}
 		}
 		int coordX = (infoNode.containsKey ("CoordinateX"))? Integer.parseInt(infoNode.get("CoordinateX")) : 150;
         int coordY = (infoNode.containsKey ("CoordinateY"))? Integer.parseInt(infoNode.get("CoordinateY")) : 50;
-		probNode.getNode().setCoordinateX(coordX);
-		probNode.getNode().setCoordinateY(coordY);
+		probNode.setCoordinateX(coordX);
+		probNode.setCoordinateY(coordY);
 		
 		if (infoNode.get("Comment") != null)
 			probNode.setComment((String)infoNode.get("Comment"));
@@ -357,8 +357,8 @@ public class ElviraParser implements ProbNetReader {
 		do {
 			String variable1Name = token.getStringValue1();
 			String variable2Name = token.getStringValue2();
-			ProbNode probNode1 = probNet.getProbNode(variable1Name);
-			ProbNode probNode2 = probNet.getProbNode(variable2Name);
+			Node probNode1 = probNet.getNode(variable1Name);
+			Node probNode2 = probNet.getNode(variable2Name);
 			if ((probNode1 == null) || (probNode2 == null)) {
 				String msg = new String("");
 				if (probNode1 == null) {
@@ -378,8 +378,7 @@ public class ElviraParser implements ProbNetReader {
 						variable2Name + " at line" + scanner.lineno();
 				throw new ParserException(msg);
 			}
-			probNet.getGraph().addLink(
-					probNode1.getNode(), probNode2.getNode(), true);
+			probNet.addLink(probNode1, probNode2, true);
 			token = scanner.getNextToken();
 		} while (token.getReservedWord() == ReservedWord.LINK);
 		return token;
