@@ -17,7 +17,7 @@ import java.util.List;
 
 import org.openmarkov.core.exception.ConstraintViolationException;
 import org.openmarkov.core.exception.ParserException;
-import org.openmarkov.core.exception.ProbNodeNotFoundException;
+import org.openmarkov.core.exception.NodeNotFoundException;
 import org.openmarkov.core.io.ProbNetInfo;
 import org.openmarkov.core.io.ProbNetReader;
 import org.openmarkov.core.io.format.annotation.FormatType;
@@ -105,7 +105,7 @@ public class ElviraParser implements ProbNetReader {
 		} catch (IOException e) {
 			throw new ParserException("Error reading general information in : " +
 					fileName + ": " + e.getMessage());
-		} catch (ProbNodeNotFoundException e) {
+		} catch (NodeNotFoundException e) {
 			throw new ParserException("Error reading:" + fileName + ": " + e.getMessage ());
 		} catch (ConstraintViolationException e) {
 			throw new ParserException("Constraint violation exception. " + 
@@ -223,7 +223,7 @@ public class ElviraParser implements ProbNetReader {
 	 * @throws ConstraintViolationException */
 	private ElviraToken getNode(ElviraToken token) 
 			throws IOException, ParserException, ConstraintViolationException {
-		Node probNode = null;
+		Node node = null;
 		String variableName = token.getStringValue1();
 		NodeType nodeType = NodeType.CHANCE;
 		Variable variable = null;
@@ -293,8 +293,8 @@ public class ElviraParser implements ProbNetReader {
 							reverseOrderStatesNames[numStates - i - 1]);
 			}
 				variable = new Variable(variableName, statesNames);
-				probNode =	probNet.addNode(variable, nodeType);
-				//probNode.properties = infoNode;
+				node =	probNet.addNode(variable, nodeType);
+				//node.properties = infoNode;
 				
 			} else if (reservedWord == ReservedWord.COMMENT) {
 				infoNode.put("Comment", token.getStringValue1());
@@ -314,34 +314,34 @@ public class ElviraParser implements ProbNetReader {
 							+ " in line " +	scanner.lineno());
 				}
 				variable = new	Variable(variableName, true, min, max, true, precision);
-				probNode =	probNet.addNode(variable, nodeType);
+				node =	probNet.addNode(variable, nodeType);
 				
 			} else { // default states
 				State[] statesNames = probNet.getDefaultStates();
 				variable = new Variable(variableName, statesNames);
-				probNode =	probNet.addNode(variable, nodeType);
+				node =	probNet.addNode(variable, nodeType);
 			}
 		}
 		int coordX = (infoNode.containsKey ("CoordinateX"))? Integer.parseInt(infoNode.get("CoordinateX")) : 150;
         int coordY = (infoNode.containsKey ("CoordinateY"))? Integer.parseInt(infoNode.get("CoordinateY")) : 50;
-		probNode.setCoordinateX(coordX);
-		probNode.setCoordinateY(coordY);
+		node.setCoordinateX(coordX);
+		node.setCoordinateY(coordY);
 		
 		if (infoNode.get("Comment") != null)
-			probNode.setComment((String)infoNode.get("Comment"));
+			node.setComment((String)infoNode.get("Comment"));
 		if (infoNode.get("Purpose") != null)
-			probNode.setPurpose((String)infoNode.get("Purpose"));
+			node.setPurpose((String)infoNode.get("Purpose"));
 		if (infoNode.get("Relevance") != null)
-			probNode.setRelevance(
+			node.setRelevance(
 					Double.parseDouble(infoNode.get("Relevance")));
 		if (infoNode.get("Min") != null)
-			probNode.additionalProperties.put("Min",infoNode.get("Min"));
+			node.additionalProperties.put("Min",infoNode.get("Min"));
 		if (infoNode.get("Max") != null)
-			probNode.additionalProperties.put("Max",infoNode.get("Max"));
+			node.additionalProperties.put("Max",infoNode.get("Max"));
 		if (infoNode.get("Precision") != null)
-			probNode.additionalProperties.put("Precision",infoNode.get("Precision"));
+			node.additionalProperties.put("Precision",infoNode.get("Precision"));
 		if (infoNode.get("Title") != null) {
-			probNode.additionalProperties.put("Title", infoNode.get("Title"));
+			node.additionalProperties.put("Title", infoNode.get("Title"));
 		}
 		return token;
 	}
@@ -351,22 +351,22 @@ public class ElviraParser implements ProbNetReader {
 	 * @return token. <code>ElviraToken</code> 
 	 * @throws IOException 
 	 * @throws ParserException 
-	 * @throws ProbNodeNotFoundException */
+	 * @throws NodeNotFoundException */
 	private ElviraToken getLinks(ElviraToken token) 
-			throws IOException, ParserException, ProbNodeNotFoundException {
+			throws IOException, ParserException, NodeNotFoundException {
 		do {
 			String variable1Name = token.getStringValue1();
 			String variable2Name = token.getStringValue2();
-			Node probNode1 = probNet.getNode(variable1Name);
-			Node probNode2 = probNet.getNode(variable2Name);
-			if ((probNode1 == null) || (probNode2 == null)) {
+			Node node1 = probNet.getNode(variable1Name);
+			Node node2 = probNet.getNode(variable2Name);
+			if ((node1 == null) || (node2 == null)) {
 				String msg = new String("");
-				if (probNode1 == null) {
+				if (node1 == null) {
 					msg = msg + "Variable " + variable1Name + 
 					        " does not exists on probNet";
 				}
-				if (probNode2 == null) {
-					if (probNode1 == null) {
+				if (node2 == null) {
+					if (node1 == null) {
 						msg = msg + " and v";
 					} else {
 						msg = msg + "V";
@@ -378,7 +378,7 @@ public class ElviraParser implements ProbNetReader {
 						variable2Name + " at line" + scanner.lineno();
 				throw new ParserException(msg);
 			}
-			probNet.addLink(probNode1, probNode2, true);
+			probNet.addLink(node1, node2, true);
 			token = scanner.getNextToken();
 		} while (token.getReservedWord() == ReservedWord.LINK);
 		return token;
@@ -389,10 +389,10 @@ public class ElviraParser implements ProbNetReader {
 	 * @return token. <code>ElviraToken</code> 
 	 * @throws ParserException 
 	 * @throws IOException 
-	 * @throws ProbNodeNotFoundException */
+	 * @throws NodeNotFoundException */
 	private void getPotentials(ElviraToken token) 
 			throws IOException, ParserException, 
-					ProbNodeNotFoundException {
+					NodeNotFoundException {
 		do {
 			// Gets relation variables
 			String[] variablesListNames = token.getStringListValue();

@@ -22,7 +22,7 @@ import org.junit.Before;
 import org.junit.Test;
 import org.openmarkov.core.exception.ConstraintViolationException;
 import org.openmarkov.core.exception.ParserException;
-import org.openmarkov.core.exception.ProbNodeNotFoundException;
+import org.openmarkov.core.exception.NodeNotFoundException;
 import org.openmarkov.core.model.network.ProbNet;
 import org.openmarkov.core.model.network.Node;
 import org.openmarkov.core.model.network.Variable;
@@ -78,8 +78,8 @@ public class ElviraReaderCanonicModelsTest {
         assertNotNull(C);
         
         // Test canonical potential
-        Node probNodeC = probNet.getNode(C);
-        List<Potential> potentials = probNodeC.getPotentials();
+        Node nodeC = probNet.getNode(C);
+        List<Potential> potentials = nodeC.getPotentials();
         assertEquals(1, potentials.size());
         ICIPotential potential = (ICIPotential)potentials.get(0);
         ICIFamily family = potential.getFamily();
@@ -106,7 +106,7 @@ public class ElviraReaderCanonicModelsTest {
 	 * @throws FileNotFoundException 
 	 * @throws ConstraintViolationException 
 	 * @throws Exception */
-    @Test public void testNaN() throws ProbNodeNotFoundException, 
+    @Test public void testNaN() throws NodeNotFoundException, 
     		FileNotFoundException, IOException, 
     		ParserException, ConstraintViolationException {
     	String testFile = "cataratas-NaN.elv";
@@ -115,9 +115,9 @@ public class ElviraReaderCanonicModelsTest {
     	ProbNet probNet = elviraParser.loadProbNet(file).getProbNet();
     	// Test a canonical potential
     	assertNotNull(probNet); // Test NaN readed
-    	Node probNodeFPC = probNet.getNode("fv-pre-catar");
-    	assertNotNull(probNodeFPC);
-    	List<Potential> potentials = probNodeFPC.getPotentials();
+    	Node nodeFPC = probNet.getNode("fv-pre-catar");
+    	assertNotNull(nodeFPC);
+    	List<Potential> potentials = nodeFPC.getPotentials();
     	assertNotNull(potentials);
     	assertEquals(1, potentials.size());
 	}
@@ -128,9 +128,9 @@ public class ElviraReaderCanonicModelsTest {
         String testFile = "cataratas-escenarios-091123.elv";
 		URL url = this.getClass().getClassLoader().getResource(testFile);
         ProbNet probNet = elviraParser.loadProbNet(url.getFile()).getProbNet();
-        // Test a normal probNode potential
-        Node probNodeDCF = probNet.getNode("av_sin_catar");
-        assertEquals(1, probNodeDCF.getPotentials().size());
+        // Test a normal node potential
+        Node nodeDCF = probNet.getNode("av_sin_catar");
+        assertEquals(1, nodeDCF.getPotentials().size());
 	}
 
 

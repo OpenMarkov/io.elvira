@@ -6,7 +6,7 @@ import java.net.URL;
 
 import org.junit.Before;
 import org.junit.Test;
-import org.openmarkov.core.exception.ProbNodeNotFoundException;
+import org.openmarkov.core.exception.NodeNotFoundException;
 import org.openmarkov.core.model.network.ProbNet;
 
 public class ElviraNameAndTitleTest {
@@ -23,7 +23,7 @@ public class ElviraNameAndTitleTest {
 	}
 	
 	@Test
-	public void testTitleAndName() throws ProbNodeNotFoundException {
+	public void testTitleAndName() throws NodeNotFoundException {
 		assertNotNull(probNet.getVariable("Primary infiltrating tumor on nasopharyngeal anterior wall"));
 	}
 

@@ -10,7 +10,7 @@ import java.util.List;
 
 import org.junit.Test;
 import org.openmarkov.core.exception.ParserException;
-import org.openmarkov.core.exception.ProbNodeNotFoundException;
+import org.openmarkov.core.exception.NodeNotFoundException;
 import org.openmarkov.core.model.network.NodeType;
 import org.openmarkov.core.model.network.ProbNet;
 import org.openmarkov.core.model.network.Node;
@@ -23,7 +23,7 @@ public class SuperValueTest {
 	private ProbNet probNet;
 	
 	@Test
-	public void test1() throws ProbNodeNotFoundException {
+	public void test1() throws NodeNotFoundException {
 		try {
 			URL url = this.getClass().getClassLoader().getResource("IDE4-decide-test.elv");
 			probNet = new ElviraParser().loadProbNet(url.getFile()).getProbNet();
@@ -34,9 +34,9 @@ public class SuperValueTest {
 			System.err.println(e.getMessage());
 			e.printStackTrace();
 		}
-		Node probNode = probNet.getNode("Global utility", NodeType.UTILITY);
-		assertNotNull(probNode);
-		List<Potential> potentials = probNode.getPotentials();
+		Node node = probNet.getNode("Global utility", NodeType.UTILITY);
+		assertNotNull(node);
+		List<Potential> potentials = node.getPotentials();
 		assertEquals(1, potentials.size());
 	    assertTrue(potentials.get (0) instanceof SumPotential);
 //		Potential potential = potentials.get(0);

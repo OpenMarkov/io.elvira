@@ -34,14 +34,12 @@ public class ElviraMiniIDTest {
 	
 	private ProbNet probNet;
 	
-	private Node probNodeA;
+	private Node nodeA;
 
-	private Node probNodeD1;
+	private Node nodeD1;
 
-	private Node probNodeD2;
+	private Node nodeD2;
 
-//	private ProbNode probNodeU;
-	
 	private Variable variableA;
 	
 	private Variable variableD1;
@@ -57,12 +55,12 @@ public class ElviraMiniIDTest {
 	public void setUp() throws Exception {
 		URL url = this.getClass().getClassLoader().getResource(testFile);
 		probNet = new ElviraParser().loadProbNet(url.getFile()).getProbNet();
-		probNodeA = probNet.getNode("A");
-		probNodeD1 = probNet.getNode("D1");
-		probNodeD2 = probNet.getNode("D2");
-		variableA = probNodeA.getVariable();
-		variableD1 = probNodeD1.getVariable();
-		variableD2 = probNodeD2.getVariable();
+		nodeA = probNet.getNode("A");
+		nodeD1 = probNet.getNode("D1");
+		nodeD2 = probNet.getNode("D2");
+		variableA = nodeA.getVariable();
+		variableD1 = nodeD1.getVariable();
+		variableD2 = nodeD2.getVariable();
 		variableU = probNet.getVariable("U");
 		utilityPotentials = probNet.getUtilityPotentials(variableD2);
 	}

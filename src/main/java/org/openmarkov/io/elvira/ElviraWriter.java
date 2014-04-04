@@ -222,15 +222,15 @@ public class ElviraWriter implements ProbNetWriter {
 		out.println();
 
 		// write nodes
-		List<Node> probNodes = probNet.getNodes();
-		for (Node probNode : probNodes) {
-			if (probNode.getVariable().getName().contains(" ")) {
-				out.print("node \"" + probNode.getVariable().getName() + "\"(");
+		List<Node> nodes = probNet.getNodes();
+		for (Node node : nodes) {
+			if (node.getVariable().getName().contains(" ")) {
+				out.print("node \"" + node.getVariable().getName() + "\"(");
 			} else {
-				out.print("node " + probNode.getVariable().getName() + "(");
+				out.print("node " + node.getVariable().getName() + "(");
 			}
 
-			VariableType variableKind = (VariableType) probNode.getVariable().
+			VariableType variableKind = (VariableType) node.getVariable().
 			getVariableType();
 			
 			switch (variableKind) {
@@ -253,7 +253,7 @@ public class ElviraWriter implements ProbNetWriter {
 			// write comment
 			//hay dos tipos de comentarios para un nodo (de definición y de 
 			//tablas de probabilidad) en OpenMarkov
-			String comment = probNode.getComment();
+			String comment = node.getComment();
 			
 			if (comment != null) {
 				out.print("comment = ");
@@ -264,13 +264,13 @@ public class ElviraWriter implements ProbNetWriter {
 			}
 
 			// write kind of node
-			NodeType nodeType = probNode.getNodeType();
+			NodeType nodeType = node.getNodeType();
 			String nodeKindName = nodeType.name().toString();
 			nodeKindName.toLowerCase();
 			out.println("kind-of-node = " + nodeKindName.toLowerCase() + ";");
 
 			// write kind of variable
-			variableKind = probNode.getVariable().getVariableType();
+			variableKind = node.getVariable().getVariableType();
 			out.print("type-of-variable = ");
 			switch (variableKind) {
 			case FINITE_STATES: {
@@ -289,22 +289,22 @@ public class ElviraWriter implements ProbNetWriter {
 			out.println(';');
 
 			// write posX
-			Integer coordinateX = (int) probNode.getCoordinateX();
+			Integer coordinateX = (int) node.getCoordinateX();
 			out.println("pos_x =" + coordinateX.toString() + ";");
 
 			// write posY
-			Integer coordinateY = (int) probNode.getCoordinateY();
+			Integer coordinateY = (int) node.getCoordinateY();
 			out.println("pos_y =" + coordinateY.toString() + ";");
 
 			// write node relevance
-			Double relevance = probNode.getRelevance();
+			Double relevance = node.getRelevance();
 			if ((relevance != null)
 					&& (relevance.doubleValue() > Double.MIN_VALUE)) {
 				out.println("relevance = " + relevance.toString() + ";");
 			}
 
 			// write purpose node
-			String purpose = probNode.getPurpose();
+			String purpose = node.getPurpose();
 			if (purpose != null) {
 				out.print("purpose = ");
 				out.print('"');
@@ -316,10 +316,10 @@ public class ElviraWriter implements ProbNetWriter {
 			// write number of states
 			//TODO revisar el uso de "UseDefaultStates"
 			if (variableKind != VariableType.NUMERIC) {
-				int numStates = probNode.getVariable().getNumStates();
+				int numStates = node.getVariable().getNumStates();
 				boolean defaultStates = false;
-				if ((probNode.additionalProperties.get("UseDefaultStates") != null)
-						&& Boolean.parseBoolean(probNode.additionalProperties
+				if ((node.additionalProperties.get("UseDefaultStates") != null)
+						&& Boolean.parseBoolean(node.additionalProperties
 								.get("UseDefaultStates"))) {
 					defaultStates = true;
 					out.print("//");
@@ -327,7 +327,7 @@ public class ElviraWriter implements ProbNetWriter {
 				out.println("num-states = " + numStates + ";");
 				if (!defaultStates) { // print states
 					State[] reverseOrderStates = 
-						probNode.getVariable().getStates();
+						node.getVariable().getStates();
 					
 					State[] states = new State[numStates];
 					for (int i = 0; i < numStates; i++) {
@@ -351,15 +351,15 @@ public class ElviraWriter implements ProbNetWriter {
 					}
 				}
 			} else {
-				String min = probNode.additionalProperties.get("Min").toString();
+				String min = node.additionalProperties.get("Min").toString();
 				if (min != null) {
 					out.println("min = " + min + ";");
 				}
-				String max = probNode.additionalProperties.get("Max").toString();
+				String max = node.additionalProperties.get("Max").toString();
 				if (max != null) {
 					out.println("max = " + max + ";");
 				}
-				String precision = probNode.additionalProperties.get("Precision")
+				String precision = node.additionalProperties.get("Precision")
 						.toString();
 				if (precision != null) {
 					out.println("precision = " + precision + ";");
@@ -385,15 +385,15 @@ public class ElviraWriter implements ProbNetWriter {
 		out.println();
 
 		// links
-		List<Node> probNodes = probNet.getNodes();
-		for (Node parentProbNode : probNodes) {
-			List<Node> children = parentProbNode.getChildren();
+		List<Node> nodes = probNet.getNodes();
+		for (Node parentNode : nodes) {
+			List<Node> children = parentNode.getChildren();
 			for (Node child : children) {
 				out.print("link ");
-				if (parentProbNode.getVariable().getName().contains(" ")) {
-					out.print("\"" + parentProbNode.getVariable().getName()	+ "\" ");
+				if (parentNode.getVariable().getName().contains(" ")) {
+					out.print("\"" + parentNode.getVariable().getName()	+ "\" ");
 				} else
-					out.print(parentProbNode.getVariable().getName() + " ");
+					out.print(parentNode.getVariable().getName() + " ");
 				if (child.getVariable().getName().contains(" ")) {
 					out.println("\"" + child.getVariable().getName() + "\";");
 				} else
@@ -642,19 +642,19 @@ public class ElviraWriter implements ProbNetWriter {
 		
 
 		// Nodes additionalProperties
-		List<Node> probNodes = probNet.getNodes();
-		for (Node probNode : probNodes) {
-			// sets the known probNode additionalProperties
-			Map<String, String> infoNode = probNode.additionalProperties;
-			//Variable fsVariable = (Variable) probNode.getVariable();
+		List<Node> nodes = probNet.getNodes();
+		for (Node node : nodes) {
+			// sets the known node additionalProperties
+			Map<String, String> infoNode = node.additionalProperties;
+			//Variable fsVariable = (Variable) node.getVariable();
 			//String[] states = fsVariable.getStates();
 			ArrayList<String> statesNames = new ArrayList<String>();
-			State[] states = probNode.getVariable().getStates();
+			State[] states = node.getVariable().getStates();
 			for (int i = 0; i < states.length; i++) {
 				statesNames.add(states[i].getName());
 			}
 			ElviraUtil.putPropertyArray(infoNode, "NodeStates", statesNames);
-			NodeType nodeType = probNode.getNodeType();
+			NodeType nodeType = node.getNodeType();
 			infoNode.put("NodeType", nodeType.toString());
 			if (nodeType == NodeType.UTILITY) {
 				infoNode.put("TypeOfVariable", VariableType.NUMERIC.toString());

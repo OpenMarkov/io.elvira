@@ -15,7 +15,7 @@ import org.junit.Before;
 import org.junit.Test;
 import org.openmarkov.core.exception.NodeNotFoundException;
 import org.openmarkov.core.exception.ParserException;
-import org.openmarkov.core.exception.ProbNodeNotFoundException;
+import org.openmarkov.core.exception.NodeNotFoundException;
 import org.openmarkov.core.exception.WriterException;
 import org.openmarkov.core.model.graph.Link;
 import org.openmarkov.core.model.network.NodeType;
@@ -203,7 +203,7 @@ public class ElviraWriterTest {
 						equals &= states1[j].getName().contentEquals(states2[j++].getName());
 					}
 				}
-			} catch (ProbNodeNotFoundException e) {
+			} catch (NodeNotFoundException e) {
 				equals = false;
 			}
 		}
@@ -285,7 +285,7 @@ public class ElviraWriterTest {
 						}
 					}
 				}
-			} catch (ProbNodeNotFoundException e) {
+			} catch (NodeNotFoundException e) {
 				equals = false;
 			}
 		}
@@ -337,7 +337,7 @@ public class ElviraWriterTest {
 								}
 							}
 						}
-					} catch (ProbNodeNotFoundException e) {
+					} catch (NodeNotFoundException e) {
 						equals = false; // There is at least one different variable
 					}
 				}
@@ -351,10 +351,10 @@ public class ElviraWriterTest {
 	 * @param probNet. <code>ProbNet</code>
 	 * @param variable. <code>Variable</code>
 	 * @return The variable of <code>probNet</code> with the same name of <code>variable</code>
-	 * @throws ProbNodeNotFoundException when the variable with the same name does not exist in
+	 * @throws NodeNotFoundException when the variable with the same name does not exist in
 	 *  <code>probNet</code> */
 	private Variable getEquivalentVariable(ProbNet probNet, Variable variable) 
-			throws ProbNodeNotFoundException {
+			throws NodeNotFoundException {
 		return probNet.getVariable(variable.getName());
 	}
 	
@@ -362,10 +362,10 @@ public class ElviraWriterTest {
      * @param probNet. <code>ProbNet</code>
      * @param variables. <code>ArrayList</code> of <code>Variable</code>
      * @return <code>ArrayList</code> of <code>Variable</code>
-     * @throws ProbNodeNotFoundException
+     * @throws NodeNotFoundException
      */
     private List<Variable> getEquivalentVariableList (ProbNet probNet, List<Variable> variables)
-        throws ProbNodeNotFoundException
+        throws NodeNotFoundException
     {
         List<Variable> equivalent = new ArrayList<Variable> (variables.size ());
         for (Variable variable : variables)

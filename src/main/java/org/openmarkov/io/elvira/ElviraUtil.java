@@ -13,14 +13,14 @@ public class ElviraUtil {
 
 	/**  */
 	public static void swapNameAndTitle(ProbNet probNet) {
-		List<Node> probNodes = probNet.getNodes();
-		for (Node probNode : probNodes) {
-			String title = probNode.additionalProperties.get("Title");
+		List<Node> nodes = probNet.getNodes();
+		for (Node node : nodes) {
+			String title = node.additionalProperties.get("Title");
 			if ((title != null) && (title.length() > 0)) {
-				Variable variable = probNode.getVariable();
+				Variable variable = node.getVariable();
 				String variableName = variable.getName();
 				variable.setName(title);
-				probNode.additionalProperties.put("Title", variableName);
+				node.additionalProperties.put("Title", variableName);
 			}
 		}
 	}

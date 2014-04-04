@@ -76,12 +76,12 @@ public class ElviraParserTest {
 		assertEquals(65, probNet.getNumNodes()); // Test number of nodes
 		// Test some attributes of one random node
 		String nameOfVariable = "v_ganancia_deslu"; 
-		Node probNode = probNet.getNode(nameOfVariable);
-		assertNotNull(probNode);
-		Variable variable = probNode.getVariable();
+		Node node = probNet.getNode(nameOfVariable);
+		assertNotNull(node);
+		Variable variable = node.getVariable();
 		assertEquals(7, variable.getNumStates());
 		assertEquals(3, variable.getStateIndex("igual"));
-		Integer posX = (int)probNode.getCoordinateX();
+		Integer posX = (int)node.getCoordinateX();
 		assertNotNull(posX);
 		assertEquals(429, posX.intValue());
 		// Test variables
@@ -93,8 +93,8 @@ public class ElviraParserTest {
 	public void getLinks() throws Exception {
 		// Test children of one random node
 		String nameOfVariable = "retinopatia_diabetic"; 
-		Node probNode = probNet.getNode(nameOfVariable);
-		List<Node> children = probNode.getChildren();
+		Node node = probNet.getNode(nameOfVariable);
+		List<Node> children = node.getChildren();
 		assertEquals(6, children.size());
 	}
 
