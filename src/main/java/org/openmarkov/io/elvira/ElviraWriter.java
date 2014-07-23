@@ -351,16 +351,15 @@ public class ElviraWriter implements ProbNetWriter {
 					}
 				}
 			} else {
-				String min = node.additionalProperties.get("Min").toString();
+				String min = node.additionalProperties.get("Min");
 				if (min != null) {
 					out.println("min = " + min + ";");
 				}
-				String max = node.additionalProperties.get("Max").toString();
+				String max = node.additionalProperties.get("Max");
 				if (max != null) {
 					out.println("max = " + max + ";");
 				}
-				String precision = node.additionalProperties.get("Precision")
-						.toString();
+				String precision = node.additionalProperties.get("Precision");
 				if (precision != null) {
 					out.println("precision = " + precision + ";");
 				}
