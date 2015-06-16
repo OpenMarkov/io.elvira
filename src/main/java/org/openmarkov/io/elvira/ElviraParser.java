@@ -11,6 +11,7 @@ package org.openmarkov.io.elvira;
 
 import java.io.FileNotFoundException;
 import java.io.IOException;
+import java.io.InputStream;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
@@ -119,7 +120,15 @@ public class ElviraParser implements ProbNetReader {
 
 		return new ProbNetInfo(probNet, null);
 	}
-	
+
+	@Override
+	// This method is intended, among other purposes, to open a network from a URL,
+	// and it was necessary to add it to the interface of ProbNetInfo.
+	// It is not yet developed for networks in Elvira format.
+	public ProbNetInfo loadProbNet(InputStream file, String netName) throws ParserException {
+		return null;
+	}
+
 	/** Reads the probNet type, creates the right compound constraint and
 	 *  associate that constraint to <code>probNet</code> 
 	 * @throws ParserException 
@@ -412,7 +421,8 @@ public class ElviraParser implements ProbNetReader {
  	 * @param variables. <code>ArrayList</code> of <code>Variable</code>
 	 * @return potential. <code>Potential</code> 
 	 * @throws ParserException 
-	 * @throws IOException  */
+	 * @throws IOException 
+ */
 	private Potential getPotential(List<Variable> variables) 
 			throws IOException, ParserException {
 		boolean isUtilityPotential = false;
