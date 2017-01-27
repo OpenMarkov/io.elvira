@@ -45,7 +45,7 @@ import org.openmarkov.core.model.network.type.NetworkType;
 
 /** This class writes a <code>ProbNet</code> in elvira format. 
  * @author marias */
-@FormatType( name="ElviraWriter", extension = "elv", description="Elvira", role="Writer")
+@FormatType( name="ElviraWriter", version = "0.1", extension = "elv", description="Elvira", role="Writer")
 public class ElviraWriter implements ProbNetWriter {
 
 	// Attributes
@@ -483,8 +483,14 @@ public class ElviraWriter implements ProbNetWriter {
 		// The potentials in OpenMarkov are stored in the opposite in Elvira
 		// The same method do the two conversions:
 		// Elvira -> OpenMarkov and OpenMarkov -> Elvira
-		if (potential.isUtility()) {
-			writeUtilityVariable(out, potential.getUtilityVariable());
+		Variable firstVariablePotential = null;
+		try {
+			firstVariablePotential = potential.getVariables().get(0);
+		} catch (Exception e) {
+			System.err.println(e.getMessage());
+		}
+		if (firstVariablePotential.getDecisionCriterion() != null) {
+			writeUtilityVariable(out, firstVariablePotential);
 		}
 		writeVariables(out, potential.getVariables());
 
@@ -517,7 +523,7 @@ public class ElviraWriter implements ProbNetWriter {
 	/** @param out. <code>PrintWriter</code>
 	 * @param elviraPotential. <code>TablePotential</code>  */
 	private void writeElviraTable(PrintWriter out, TablePotential elviraPotential) {
-		HashMap<String, Object> infoPotential = elviraPotential.properties;
+		Map<String, Object> infoPotential = elviraPotential.properties;
 		if ((infoPotential != null) && (infoPotential.size() > 0)) {
 			String comment = (String) infoPotential.get("comment");
 			if ((comment != null) && (comment.length() > 0)) {

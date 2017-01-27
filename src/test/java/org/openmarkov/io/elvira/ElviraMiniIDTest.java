@@ -88,8 +88,8 @@ public class ElviraMiniIDTest {
 		assertEquals(2, utilityVariables.size());
 		assertEquals(variableA, utilityVariables.get(0));
 		assertEquals(variableD2, utilityVariables.get(1));
-		assertTrue(utilityPotential.isUtility());
-		assertEquals(variableU, utilityPotential.getUtilityVariable());
+		assertTrue(utilityPotential.getVariable(0).getDecisionCriterion() != null || 
+				utilityPotential.getCriterion() != null);
 	}
 	
 }

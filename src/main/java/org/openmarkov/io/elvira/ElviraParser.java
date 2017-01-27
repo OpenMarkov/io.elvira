@@ -24,6 +24,7 @@ import org.openmarkov.core.io.ProbNetReader;
 import org.openmarkov.core.io.format.annotation.FormatType;
 import org.openmarkov.core.model.network.NodeType;
 import org.openmarkov.core.model.network.ProbNet;
+import org.openmarkov.core.model.network.Criterion;
 import org.openmarkov.core.model.network.Node;
 import org.openmarkov.core.model.network.State;
 import org.openmarkov.core.model.network.Variable;
@@ -44,7 +45,7 @@ import org.openmarkov.core.model.network.type.InfluenceDiagramType;
 /** Reads a probabilistic network in Elvira format and builds a 
  *  <code>ProbNet</code>
  *  @author marias */
-@FormatType( name="ElviraParser", extension = "elv", description="Elvira", role="Reader")
+@FormatType( name="ElviraParser", version = "0.1", extension = "elv", description="Elvira", role="Reader")
 public class ElviraParser implements ProbNetReader {
 
 	// Attributes
@@ -68,6 +69,8 @@ public class ElviraParser implements ProbNetReader {
 
 	private boolean continuousVariable;
 	
+	private Criterion decisionCriterion;
+	
 	// Constructor
 	/** @param scanner. <code>ElviraScanner</code>  */
 	public ElviraParser(ElviraScanner scanner) {
@@ -76,6 +79,7 @@ public class ElviraParser implements ProbNetReader {
 		iciPotentials = new ArrayList<ICIPotential>();
 		subPotentials = new HashMap<String, TablePotential>();
 		fileName = null;
+		decisionCriterion = new Criterion("Effectiveness", "Eff-Unit");
 	}
 	
 	public ElviraParser() throws FileNotFoundException
@@ -125,8 +129,13 @@ public class ElviraParser implements ProbNetReader {
 	// This method is intended, among other purposes, to open a network from a URL,
 	// and it was necessary to add it to the interface of ProbNetInfo.
 	// It is not yet developed for networks in Elvira format.
-	public ProbNetInfo loadProbNet(InputStream file, String netName) throws ParserException {
+	public ProbNetInfo loadProbNetInfo(String netName, InputStream... file) throws ParserException {
 		return null;
+	}
+	
+	@Override
+	public ProbNet loadProbNet(String netName, InputStream... file) throws ParserException {
+		return loadProbNetInfo(netName, file).getProbNet();
 	}
 
 	/** Reads the probNet type, creates the right compound constraint and
@@ -470,9 +479,9 @@ public class ElviraParser implements ProbNetReader {
 					model = ICIModelType.CAUSAL_MIN;
 					potential = new MinPotential(model, variables);
 				} else if (reservedWord == ReservedWord.PRODUCT) {
-				    potential = new ProductPotential(variables.get (0), variables.subList (1, variables.size ()));
+				    potential = new ProductPotential(variables, PotentialRole.CONDITIONAL_PROBABILITY);
 				} else if (reservedWord == ReservedWord.SUM) {
-                    potential = new SumPotential(variables.get (0), variables.subList (1, variables.size ()));
+                    potential = new SumPotential(variables, PotentialRole.CONDITIONAL_PROBABILITY);
 				} else {
 					model = ICIModelType.GENERAL_MIN;
 					potential = new MinPotential(model, variables);
@@ -487,17 +496,15 @@ public class ElviraParser implements ProbNetReader {
 					(reservedWord == ReservedWord.GENERALIZED_TABLE)) {
 				PotentialRole role = PotentialRole.CONDITIONAL_PROBABILITY;
 				if (isUtilityPotential) {
-					variables.remove(utilityVariable);
-					role = PotentialRole.UTILITY;
+					Variable variable = variables.get(0);
+					variable.setDecisionCriterion(decisionCriterion);
 				}
 				variables = elvira2OpenMarkovVariables(variables);
 				TablePotential tablePotential = 
 					new TablePotential(variables, role);
 				tablePotential.values = token.getDoublesTableValue();
 				tablePotential = elvira2OpenMarkovPotential(tablePotential);
-				if (isUtilityPotential) {
-					tablePotential.setUtilityVariable(utilityVariable);
-				}
+
 				tablePotential.properties = properties;
 				// If it is part of a canonical model adds it to the last
 				// ICIPotential
