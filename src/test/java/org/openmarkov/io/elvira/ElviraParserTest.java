@@ -28,7 +28,11 @@ import org.openmarkov.core.model.network.potential.canonical.ICIPotential;
 import org.openmarkov.core.model.network.type.BayesianNetworkType;
 
 /** @author marias
- * @vesion 1.0 */
+ * @version 1.0 
+ * @version 1.1 carmenyago fixed the way mechaVitreaPotential is located
+ * After reading a Bayesian network coded in Elvira format, tests the allocation of the general info, the nodes, links and potentials in the ProbNet
+ * Test two networks, the first with binary variables and the second with a variable with three states
+ * */
 public class ElviraParserTest {
 
 	// Constants
@@ -110,8 +114,14 @@ public class ElviraParserTest {
 		List<Potential> mechaVitreaPotentials = 
 			probNet.getPotentials(mechaVitreaVariable);
 		assertEquals(5, mechaVitreaPotentials.size());
+		//CMI
+		/*
 		ICIPotential mechaVitreaPotential = 
 			(ICIPotential) mechaVitreaPotentials.get(0);
+		*/	
+		ICIPotential mechaVitreaPotential = 
+            (ICIPotential) probNet.getNode( mechaVitreaVariable ).getPotentials().get( 0 );	
+		//CMF
 		// Test sub-potentials
 		Variable miopiaMagnaVariable = probNet.getVariable("miopia_magna");
 		assertNotNull(miopiaMagnaVariable);

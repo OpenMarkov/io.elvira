@@ -26,7 +26,10 @@ import org.openmarkov.core.model.network.potential.Potential;
 import org.openmarkov.core.model.network.potential.TablePotential;
 
 /** @author marias
- * @vesion 1.0 */
+ * @version 1.0 
+ * @version 1.1 carmenyago changed the number for finding the TablePotential of U3 from 0 to 1 due to getPotentials put first the potential of the children
+ * After reading an influence diagram with super value nodes coded in Elvira format, test general information, links and TablePotential
+ * */
 public class ElviraParserSVTest {
 	
 	// Constants
@@ -99,7 +102,7 @@ public class ElviraParserSVTest {
 		// Gets potentials corresponding to variable Quality_of_life_U1
 		List<Potential> U1Potentials = probNet.getPotentials(U1Variable);
 		assertEquals(2, U1Potentials.size());
-		TablePotential U1Potential = (TablePotential) U1Potentials.get(0);
+		TablePotential U1Potential = (TablePotential) U1Potentials.get(1);
 		// Test sub-potentials
 		/*ArrayList<TablePotential> U1SubPotentials = 
 			U1Potential.getSubPotentials();*/
