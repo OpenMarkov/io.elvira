@@ -44,7 +44,8 @@ import org.openmarkov.core.model.network.type.InfluenceDiagramType;
 
 /** Reads a probabilistic network in Elvira format and builds a 
  *  <code>ProbNet</code>
- *  @author marias */
+ *  @author marias 
+ *  @version 1.1 carmenyago - adapted parser to new IO methods for OpenMarkov 0.3.x by filling loadProbNetInfo(String netName, InputStream... file) */
 @FormatType( name="ElviraParser", version = "0.1", extension = "elv", description="Elvira", role="Reader")
 public class ElviraParser implements ProbNetReader {
 
@@ -126,10 +127,18 @@ public class ElviraParser implements ProbNetReader {
 	}
 
 	@Override
-	// This method is intended, among other purposes, to open a network from a URL,
-	// and it was necessary to add it to the interface of ProbNetInfo.
-	// It is not yet developed for networks in Elvira format.
+	/**
+	 * When file.length == 0 returns an object ProbNetInfo with the network stored in netName, otherwise returns null
+	 * Called by org.openmarkov.core.gui.dialog.io.NetsIO.openNetworkFile(String)
+	 * See also {@link org.openmarkov.core.gui.dialog.io.NetsIO#openNetworkFile(String)}.
+	 * 
+	 */
 	public ProbNetInfo loadProbNetInfo(String netName, InputStream... file) throws ParserException {
+	    
+	    if (file.length == 0){
+	        return loadProbNet(netName);
+	    }
+	    
 		return null;
 	}
 	
