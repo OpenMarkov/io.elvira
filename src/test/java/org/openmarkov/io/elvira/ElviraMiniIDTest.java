@@ -26,7 +26,11 @@ import org.openmarkov.core.model.network.potential.Potential;
 import org.openmarkov.core.model.network.potential.TablePotential;
 
 /** @author marias
- * @vesion 1.0 */
+ * @version 1.0 
+ * @version 1.1 carmenyago changed to include the node variable inside the utility potential
+ * After reading an influence diagram coded in Elvira format, 
+ * tests the allocation and type of Decision and Utility variables and the allocation of variables in utility potential
+ * */
 public class ElviraMiniIDTest {
 
 	// Attributes
@@ -85,9 +89,18 @@ public class ElviraMiniIDTest {
 		TablePotential utilityPotential = 
 			(TablePotential)utilityPotentials.get(0);
 		List<Variable> utilityVariables = utilityPotential.getVariables();
+		//CMI
+		/* Test fails because it does not consider that now the utility variable is in the utility potential */
+		/*
 		assertEquals(2, utilityVariables.size());
 		assertEquals(variableA, utilityVariables.get(0));
 		assertEquals(variableD2, utilityVariables.get(1));
+        */
+	    assertEquals(3, utilityVariables.size());
+	    assertEquals(variableU, utilityVariables.get(0));
+	    assertEquals(variableA, utilityVariables.get(1));
+	    assertEquals(variableD2, utilityVariables.get(2));
+		//CMF
 		assertTrue(utilityPotential.getVariable(0).getDecisionCriterion() != null || 
 				utilityPotential.getCriterion() != null);
 	}
