@@ -129,8 +129,8 @@ public class ElviraParser implements ProbNetReader {
 	@Override
 	/**
 	 * When file.length == 0 returns an object ProbNetInfo with the network stored in netName, otherwise returns null
-	 * Called by org.openmarkov.core.gui.dialog.io.NetsIO.openNetworkFile(String)
-	 * See also {@link org.openmarkov.core.gui.dialog.io.NetsIO#openNetworkFile(String)}.
+	 * Called by org.openmarkov.gui.dialog.io.NetsIO.openNetworkFile(String)
+	 * See also {@link org.openmarkov.gui.dialog.io.NetsIO#openNetworkFile(String)}.
 	 * 
 	 */
 	public ProbNetInfo loadProbNetInfo(String netName, InputStream... file) throws ParserException {
