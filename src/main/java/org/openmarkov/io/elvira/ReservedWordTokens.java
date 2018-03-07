@@ -14,7 +14,7 @@ public class ReservedWordTokens {
 	
 	/** @return The enum that corresponds to the reserved word if it exists.
 	 *  <code>ReservedWord</code>.
-	 * @param word. <code>String</code> */
+	 * @param word <code>String</code> */
 	public static ReservedWord getReservedWord(String word) {
 		if (!hastablePresent) {
 			createReservedWordTokens();

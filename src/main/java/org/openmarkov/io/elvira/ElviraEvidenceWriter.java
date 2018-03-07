@@ -20,7 +20,7 @@ public class ElviraEvidenceWriter {
 
 	// Methods
 	/** @param fileName = path + network name + extension.
-	 * @param probNet. <code>ProbNet</code> <code>String</code>
+	 * @param evidence <code>EvidenceCase</code> evidence case
 	 * @throws IOException */
 	public static void writeEvidenceCase(String fileName, EvidenceCase evidence)
 			throws IOException {

@@ -41,22 +41,12 @@ public class ElviraScanner
     private String               fileName;
 
     // Constructor
-    /**
-     * @param fullFileName. Path + file name with .elv extension.
-     *            <code>String</code>
-     * @throws FileNotFoundException
-     */
     private ElviraScanner ()
     {
         fileName = null;
     }
 
     // Methods
-    /**
-     * @param fullFileName. Path + file name with .elv extension.
-     *            <code>String</code>
-     * @throws FileNotFoundException
-     */
     public static ElviraScanner getUniqueInstance ()
         throws FileNotFoundException
     {
@@ -453,7 +443,7 @@ public class ElviraScanner
     }
 
     /**
-     * @param reservedWord. <code>ReservedWord</code>
+     * @param reservedWord <code>ReservedWord</code>
      * @return ElviraToken
      */
     private ElviraToken getCanonicalToken (ReservedWord reservedWord)
@@ -480,7 +470,7 @@ public class ElviraScanner
     /**
      * Reads next token and tries to identify it as a reserved word. Considere
      * the case that the token can have underline characters.
-     * @param streamTokenizer. <code>StreamTokenizer</code>
+     * @param streamTokenizer <code>StreamTokenizer</code>
      * @return The reserved word or <code>null</code>. <code>ReservedWord</code>
      * @throws IOException launch by <code>StreamTokenizer</code> if an I/O
      *             error occurs.
@@ -511,7 +501,7 @@ public class ElviraScanner
     /**
      * Reads a token and ensures that it has a given type
      * @throws Exception if the readed token is not the expected one.
-     * @param streamTokenizer. <code>StreamTokenizer/code>
+     * @param streamTokenizer <code>StreamTokenizer/code>
      * @param ttype <code>StreamTokenizer</code> descriptor. <code>int</code>
      * @throws IOException launch by <code>StreamTokenizer</code> if an I/O
      *             error occurs.
@@ -531,7 +521,7 @@ public class ElviraScanner
 
     /**
      * Reads a token.
-     * @param streamTokenizer. <code>StreamTokenizer/code>
+     * @param streamTokenizer <code>StreamTokenizer/code>
      * @throws IOException
      */
     private void readToken (StreamTokenizer streamTokenizer)
@@ -546,8 +536,8 @@ public class ElviraScanner
 
     /**
      * Reads a token and checks that it is equals to an expected token.
-     * @param streamTokenizer. <code>StreamTokenizer/code>
-     * @param reservedTokenExpected. <code>ReservedWord</code>
+     * @param streamTokenizer <code>StreamTokenizer/code>
+     * @param reservedWordExpected <code>ReservedWord</code>
      * @throws ParserException
      */
     private void checkToken (StreamTokenizer streamTokenizer, ReservedWord reservedWordExpected)
@@ -566,7 +556,7 @@ public class ElviraScanner
 
     /**
      * Reads an identifier string with quotations or not.
-     * @param streamTokenizer. <code>StreamTokenizer</code>
+     * @param streamTokenizer <code>StreamTokenizer</code>
      * @param skipNextToken Put this parameter to <code>true</code> when the
      *            identifiers are separates with one symbol (i.e. commas).
      *            <code>boolean</code>
@@ -592,8 +582,8 @@ public class ElviraScanner
 
     /**
      * Reads a double with quotations or not.
-     * @param streamTokenizer. <code>StreamTokenizer/code>
-     * @param skipNextToken. <code>boolean</code>
+     * @param streamTokenizer <code>StreamTokenizer/code>
+     * @param skipNextToken <code>boolean</code>
      * @return Readed double. <code>double</code>
      * @throws IOException
      */
@@ -611,8 +601,8 @@ public class ElviraScanner
 
     /**
      * Reads an integer with quotations or not.
-     * @param streamTokenizer. <code>StreamTokenizer/code>
-     * @param skipNextToken. <code>boolean</code>
+     * @param streamTokenizer <code>StreamTokenizer/code>
+     * @param skipNextToken <code>boolean</code>
      * @return Readed int. <code>int</code>
      * @throws IOException
      */

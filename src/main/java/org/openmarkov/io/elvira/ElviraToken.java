@@ -44,8 +44,8 @@ public class ElviraToken {
 	
 	// Constructors
 	/** Integer value constructor.
-	 *  @param tokenType. <code>TokenType</code>
-	 *  @param integerValue. <code>int</code> */
+	 *  @param tokenType <code>TokenType</code>
+	 *  @param integerValue <code>int</code> */
 	public ElviraToken(TokenType tokenType, int integerValue) {
 		this.tokenType = tokenType;
 		this.integerValue = integerValue;
@@ -53,8 +53,8 @@ public class ElviraToken {
 	}
 	
 	/** Double value constructor.
-	 *  @param tokenType. <code>TokenType</code>
-	 *  @param doubleValue. <code>double</code> */
+	 *  @param tokenType <code>TokenType</code>
+	 *  @param doubleValue <code>double</code> */
 	public ElviraToken(TokenType tokenType, double doubleValue) {
 		this.tokenType = tokenType;
 		this.doubleValue = doubleValue;
@@ -62,8 +62,8 @@ public class ElviraToken {
 	}
 
 	/** Identifier constructor.
-	 *  @param tokenType. <code>TokenType</code>
-	 *  @param identifierString. <code>String</code>
+	 *  @param tokenType <code>TokenType</code>
+	 *  @param identifierString <code>String</code>
 	 *  @invariant tokenType == IDENTIFIER */
 	public ElviraToken(TokenType tokenType, String identifierString) {
 		this.tokenType = tokenType;
@@ -72,8 +72,8 @@ public class ElviraToken {
 	}
 	
 	/** Reserved word constructor.
-	 *  @param tokenType. <code>TokenType</code>
-	 *  @param reservedWord. <code>ReservedWord</code> */
+	 *  @param tokenType <code>TokenType</code>
+	 *  @param reservedWord <code>ReservedWord</code> */
 	public ElviraToken(TokenType tokenType, ReservedWord reservedWord) {
 		this.tokenType = tokenType;
 		this.reservedWord = reservedWord;
@@ -81,9 +81,9 @@ public class ElviraToken {
 	}
 
 	/** Reserved word constructor.
-	 *  @param tokenType. <code>TokenType</code>
-	 *  @param reservedWord. <code>ReservedWord</code>
-	 *  @param intValue. <code>int</code> */
+	 *  @param tokenType <code>TokenType</code>
+	 *  @param reservedWord <code>ReservedWord</code>
+	 *  @param integerValue <code>int</code> */
 	public ElviraToken(
 			TokenType tokenType, ReservedWord reservedWord, int integerValue) {
 		this(tokenType, reservedWord);
@@ -92,9 +92,9 @@ public class ElviraToken {
 	}
 	
 	/** Reserved word constructor.
-	 *  @param tokenType. <code>TokenType</code>
-	 *  @param reservedWord. <code>ReservedWord</code>
-	 *  @param doubleValue. <code>double</code> */
+	 *  @param tokenType <code>TokenType</code>
+	 *  @param reservedWord <code>ReservedWord</code>
+	 *  @param doubleValue <code>double</code> */
 	public ElviraToken(
 			TokenType tokenType, ReservedWord reservedWord, double doubleValue){
 		this(tokenType, reservedWord);
@@ -103,8 +103,8 @@ public class ElviraToken {
 	}
 	
 	/** Boolean value constructor.
-	 *  @param tokenType. <code>TokenType</code>
-	 *  @param booleanValue. <code>boolean</code> */
+	 *  @param tokenType <code>TokenType</code>
+	 *  @param booleanValue <code>boolean</code> */
 	public ElviraToken(TokenType tokenType, 
 			ReservedWord reservedWord, boolean booleanValue) {
 		this(tokenType, reservedWord);
@@ -113,9 +113,9 @@ public class ElviraToken {
 	}
 
 	/** Reserved word constructor.
-	 *  @param tokenType. <code>TokenType</code>
-	 *  @param reservedWord. <code>ReservedWord</code>
-	 *  @param stringValue. <code>String</code> */
+	 *  @param tokenType <code>TokenType</code>
+	 *  @param reservedWord <code>ReservedWord</code>
+	 *  @param stringValue <code>String</code> */
 	public ElviraToken(TokenType tokenType, 
 			ReservedWord reservedWord, String stringValue1) {
 		this(tokenType, reservedWord);
@@ -123,9 +123,10 @@ public class ElviraToken {
 	}
 	
 	/** Reserved word constructor.
-	 *  @param tokenType. <code>TokenType</code>
-	 *  @param reservedWord. <code>ReservedWord</code>
-	 *  @param stringValue. <code>String</code> */
+	 *  @param tokenType <code>TokenType</code>
+	 *  @param reservedWord <code>ReservedWord</code>
+	 *  @param stringValue1 <code>String</code>
+	 *  @param stringValue2 <code>String</code>*/
 	public ElviraToken(TokenType tokenType, ReservedWord reservedWord, 
 			String stringValue1, String stringValue2) {
 		this(tokenType, reservedWord);
@@ -134,9 +135,9 @@ public class ElviraToken {
 	}
 	
 	/** Reserved word constructor for words with a list of strings.
-	 *  @param tokenType. <code>TokenType</code>
-	 *  @param reservedWord. <code>ReservedWord</code>
-	 *  @param stringListValue. <code>String[]</code> */
+	 *  @param tokenType <code>TokenType</code>
+	 *  @param reservedWord <code>ReservedWord</code>
+	 *  @param stringListValue <code>String[]</code> */
 	public ElviraToken(TokenType tokenType, 
 			ReservedWord reservedWord, String[] stringListValue) {
 		this(tokenType, reservedWord);
@@ -144,9 +145,9 @@ public class ElviraToken {
 	}
 	
 	/** Reserved word constructor for tables of doubles.
-	 *  @param tokenType. <code>TokenType</code>
-	 *  @param reservedWord. <code>ReservedWord</code>
-	 *  @param doublesListValue. <code>double[]</code> */
+	 *  @param tokenType <code>TokenType</code>
+	 *  @param reservedWord <code>ReservedWord</code>
+	 *  @param doublesListValue <code>double[]</code> */
 	public ElviraToken(TokenType tokenType, ReservedWord reservedWord,
 			double[] table) {
 		this(tokenType, reservedWord);
@@ -244,7 +245,7 @@ public class ElviraToken {
 		return tokenType;
 	}
 	
-	/** @param token. <code>ElviraToken</code>
+	/** @param token <code>ElviraToken</code>
 	 * @return boolean */
 	public boolean sameToken(ElviraToken token) {
 		boolean equalStringList;

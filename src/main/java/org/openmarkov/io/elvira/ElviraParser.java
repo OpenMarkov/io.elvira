@@ -71,7 +71,7 @@ public class ElviraParser implements ProbNetReader {
 	private Criterion decisionCriterion;
 	
 	// Constructor
-	/** @param scanner. <code>ElviraScanner</code>  */
+	/** @param scanner <code>ElviraScanner</code>  */
 	public ElviraParser(ElviraScanner scanner) {
 		this.scanner = scanner;
 		// Only for canonical models
@@ -228,7 +228,7 @@ public class ElviraParser implements ProbNetReader {
 	}
 
 	/** Reads nodes (variables)
-	 * @param token. <code>ElviraToken</code> 
+	 * @param token <code>ElviraToken</code>
 	 * @throws ParserException
 	 * @throws IOException 
 	 * @throws ConstraintViolationException */
@@ -241,7 +241,7 @@ public class ElviraParser implements ProbNetReader {
 		return token;
 	}
 
-	/** @param token. <code>ElviraToken</code>
+	/** @param token <code>ElviraToken</code>
 	 * @return token. <code>ElviraToken</code> 
 	 * @throws ParserException 
 	 * @throws IOException 
@@ -372,7 +372,7 @@ public class ElviraParser implements ProbNetReader {
 	}
 
 	/** Reads and creates links between variables.
-	 * @param token. <code>ElviraToken</code>
+	 * @param token <code>ElviraToken</code>
 	 * @return token. <code>ElviraToken</code> 
 	 * @throws IOException 
 	 * @throws ParserException 
@@ -410,8 +410,8 @@ public class ElviraParser implements ProbNetReader {
 	}
 
 	/** Reads potentials information and create potentials.
-	 * @param token. <code>ElviraToken</code>
-	 * @return token. <code>ElviraToken</code> 
+	 * @param token <code>ElviraToken</code>
+	 * @return token <code>ElviraToken</code>
 	 * @throws ParserException 
 	 * @throws IOException 
 	 * @throws NodeNotFoundException */
@@ -434,7 +434,7 @@ public class ElviraParser implements ProbNetReader {
 	}
 
 	/** Reads and create one potential 
- 	 * @param variables. <code>ArrayList</code> of <code>Variable</code>
+ 	 * @param variables <code>ArrayList</code> of <code>Variable</code>
 	 * @return potential. <code>Potential</code> 
 	 * @throws ParserException 
 	 * @throws IOException 
