@@ -115,7 +115,7 @@ public class ElviraToken {
 	/** Reserved word constructor.
 	 *  @param tokenType <code>TokenType</code>
 	 *  @param reservedWord <code>ReservedWord</code>
-	 *  @param stringValue <code>String</code> */
+	 *  @param stringValue1 <code>String</code> */
 	public ElviraToken(TokenType tokenType, 
 			ReservedWord reservedWord, String stringValue1) {
 		this(tokenType, reservedWord);
@@ -147,7 +147,7 @@ public class ElviraToken {
 	/** Reserved word constructor for tables of doubles.
 	 *  @param tokenType <code>TokenType</code>
 	 *  @param reservedWord <code>ReservedWord</code>
-	 *  @param doublesListValue <code>double[]</code> */
+	 *  */
 	public ElviraToken(TokenType tokenType, ReservedWord reservedWord,
 			double[] table) {
 		this(tokenType, reservedWord);
