@@ -22,30 +22,30 @@ import org.openmarkov.core.model.network.Variable;
 import org.openmarkov.core.model.network.potential.Potential;
 import org.openmarkov.core.model.network.potential.TablePotential;
 
-/** @author marias
- * @vesion 1.0 */
+/**
+ * @author marias
+ * @vesion 1.0
+ */
 public class ElviraMiniredesTest {
-	
-	// Constants
-	private double maxError = 1E-5;
 
 	// Attributes
 	private static String testFile = "peque.elv";
-	
+	// Constants
+	private double maxError = 1E-5;
 	private ProbNet probNet;
-	
+
 	private Node nodeA;
 
 	private Node nodeB;
 
 	private Node nodeC;
-	
+
 	private Variable variableA;
 
 	private Variable variableB;
 
 	private Variable variableC;
-	
+
 	private List<Potential> potentialsWithA;
 
 	private List<Potential> potentialsWithB;
@@ -53,8 +53,7 @@ public class ElviraMiniredesTest {
 	private List<Potential> potentialsWithC;
 
 	@Before
-	/** Create a ElviraScanner and opens a file for tests */
-	public void setUp() throws Exception {
+	/** Create a ElviraScanner and opens a file for tests */ public void setUp() throws Exception {
 		URL url = this.getClass().getClassLoader().getResource(testFile);
 		probNet = new ElviraParser().loadProbNet(url.getFile()).getProbNet();
 		nodeA = probNet.getNode("A");
@@ -67,16 +66,14 @@ public class ElviraMiniredesTest {
 		potentialsWithB = probNet.getPotentials(variableB);
 		potentialsWithC = probNet.getPotentials(variableC);
 	}
-	
-	@Test
-	public void testNodes() {
+
+	@Test public void testNodes() {
 		assertNotNull(nodeA);
 		assertNotNull(nodeB);
 		assertNotNull(nodeC);
 	}
-	
-	@Test
-	public void testLinks() {
+
+	@Test public void testLinks() {
 		List<Node> childrenA = nodeA.getChildren();
 		assertEquals(2, childrenA.size());
 		assertTrue(childrenA.contains(nodeB));
@@ -85,9 +82,8 @@ public class ElviraMiniredesTest {
 		assertEquals(1, childrenB.size());
 		assertTrue(childrenB.contains(nodeC));
 	}
-	
-	@Test
-	public void testRelations() {
+
+	@Test public void testRelations() {
 		assertEquals(3, potentialsWithA.size());
 		assertEquals(2, potentialsWithB.size());
 		assertEquals(1, potentialsWithC.size());
@@ -95,7 +91,7 @@ public class ElviraMiniredesTest {
 		potentialsWithB.removeAll(potentialsWithC); // gets only p(B|A))
 		// Test potentials
 		// Potential P(A)
-		TablePotential probA = (TablePotential)potentialsWithA.get(0);
+		TablePotential probA = (TablePotential) potentialsWithA.get(0);
 		List<Variable> variablesA = probA.getVariables();
 		assertEquals(1, variablesA.size());
 		assertEquals(variableA, variablesA.get(0));
@@ -104,7 +100,7 @@ public class ElviraMiniredesTest {
 		assertEquals(0.2, probA.values[0], maxError);
 		assertEquals(0.8, probA.values[1], maxError);
 		// Potential P(B|A)
-		TablePotential probBA = (TablePotential)potentialsWithB.get(0);
+		TablePotential probBA = (TablePotential) potentialsWithB.get(0);
 		List<Variable> variablesBA = probBA.getVariables();
 		assertEquals(2, variablesBA.size());
 		assertEquals(variableB, variablesBA.get(0));
@@ -116,7 +112,7 @@ public class ElviraMiniredesTest {
 		assertEquals(0.9, probBA.values[2], maxError);
 		assertEquals(0.1, probBA.values[3], maxError);
 		// Potential P(C|B,A)
-		TablePotential probCBA = (TablePotential)potentialsWithC.get(0);
+		TablePotential probCBA = (TablePotential) potentialsWithC.get(0);
 		List<Variable> variablesCBA = probCBA.getVariables();
 		assertEquals(3, variablesCBA.size());
 		assertEquals(variableC, variablesCBA.get(0));

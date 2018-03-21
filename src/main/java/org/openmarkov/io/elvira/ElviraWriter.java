@@ -41,24 +41,60 @@ import org.openmarkov.core.model.network.type.BayesianNetworkType;
 import org.openmarkov.core.model.network.type.InfluenceDiagramType;
 import org.openmarkov.core.model.network.type.NetworkType;
 
-/** This class writes a <code>ProbNet</code> in elvira format. 
- * @author marias */
-@FormatType( name="ElviraWriter", version = "0.1", extension = "elv", description="Elvira", role="Writer")
-public class ElviraWriter implements ProbNetWriter {
+/**
+ * This class writes a <code>ProbNet</code> in elvira format.
+ *
+ * @author marias
+ */
+@FormatType(name = "ElviraWriter", version = "0.1", extension = "elv", description = "Elvira", role = "Writer") public class ElviraWriter
+		implements ProbNetWriter {
 
 	// Attributes
 
 	// @Override
+
 	/**
-	 * @param netName
-	 *            = path + network name + extension.
-	 * @param probNet
-	 *            . <code>ProbNet</code> <code>String</code>
-	 * @throws IOException
-	 * @throws WriterException 
+	 * This method is used to translate openmarkov potentials to elvira potentials.
+	 * This method modify <code>elviraPotential</code> table.
+	 *
+	 * @param openMarkovPotential A <code>TablePotential</code>
+	 * @return A <code>TablePotential</code> with the same variables but in
+	 * Elvira order: Conditioned variable the last one and the first
+	 * configuration equals to (yes, yes...yes), increasing first the
+	 * right-most variable: Conf. 0 = (yes, yes...yes) -> Conf. 1 =
+	 * (yes, yes...no), etc.
+	 * @throws <code>NotEnoughtMemoryException</code>
 	 */
-	public void writeProbNet(String netName, ProbNet probNet)
-			throws WriterException {
+	private static TablePotential openMarkov2ElviraPotential(TablePotential openMarkovPotential) {
+		List<Variable> potentialVariables = openMarkovPotential.getVariables();
+		int numVariables = potentialVariables.size();
+		List<Variable> elviraVariables = new ArrayList<Variable>(numVariables);
+		for (int i = 0; i < numVariables; i++) {
+			elviraVariables.add(potentialVariables.get(numVariables - i - 1));
+		}
+
+		TablePotential elviraPotential = DiscretePotentialOperations.reorder(openMarkovPotential, elviraVariables);
+
+		// Invert potential values
+		double[] table = elviraPotential.values;
+		double aux;
+		int sizePotential = table.length, halfPotential = sizePotential / 2;
+		for (int i = 0; i < halfPotential; i++) {
+			aux = table[i];
+			table[i] = table[sizePotential - i - 1];
+			table[sizePotential - i - 1] = aux;
+		}
+
+		return elviraPotential;
+	}
+
+	/**
+	 * @param netName = path + network name + extension.
+	 * @param probNet . <code>ProbNet</code> <code>String</code>
+	 * @throws IOException
+	 * @throws WriterException
+	 */
+	public void writeProbNet(String netName, ProbNet probNet) throws WriterException {
 		if (probNet.additionalProperties.get("hasElviraProperties") == null) {
 			generateElviraProperties(probNet);
 		}
@@ -69,7 +105,7 @@ public class ElviraWriter implements ProbNetWriter {
 		} catch (IOException e) {
 			throw new WriterException("Can not create file " + netName + ".");
 		}
-		out = new PrintWriter(new BufferedWriter (new OutputStreamWriter(writer, Charset.forName("windows-1252"))));
+		out = new PrintWriter(new BufferedWriter(new OutputStreamWriter(writer, Charset.forName("windows-1252"))));
 		ElviraUtil.swapNameAndTitle(probNet);
 		writeElviraNetwork(out, probNet);
 		ElviraUtil.swapNameAndTitle(probNet); // Restore previous version
@@ -78,27 +114,24 @@ public class ElviraWriter implements ProbNetWriter {
 
 	/**
 	 * This method writes the <code>BayesNet</code> in a file
-	 * 
-	 * @param out
-	 *            <code>PrintWriter</code>
-	 * @param probNet
-	 *            <code>InfoNet</code>
+	 *
+	 * @param out     <code>PrintWriter</code>
+	 * @param probNet <code>InfoNet</code>
 	 * @throws WriterException
-
 	 */
-	private void writeElviraNetwork(PrintWriter out, ProbNet probNet)
-			throws WriterException {
+	private void writeElviraNetwork(PrintWriter out, ProbNet probNet) throws WriterException {
 		writeElviraPreamble(out, probNet);
 		writeElviraNodes(out, probNet);
 		writeElviraLinks(out, probNet);
 		writeElviraRelations(out, probNet);
 	}
 
-	/** @param out <code>PrintWriter</code>
+	/**
+	 * @param out     <code>PrintWriter</code>
 	 * @param probNet <code>InfoNet</code>
-	 * @throws WriterException */
-	private void writeElviraPreamble(PrintWriter out,
-				ProbNet probNet) throws WriterException {	
+	 * @throws WriterException
+	 */
+	private void writeElviraPreamble(PrintWriter out, ProbNet probNet) throws WriterException {
 		// preamble comment
 		out.println("//	   Network");
 		out.println("//	   Elvira format");
@@ -106,18 +139,17 @@ public class ElviraWriter implements ProbNetWriter {
 
 		//Object object = infoNet.get("InfluenceDiagram");
 		NetworkType networkType = probNet.getNetworkType();
-		
-		if (networkType instanceof InfluenceDiagramType){
+
+		if (networkType instanceof InfluenceDiagramType) {
 			out.print("idiagram ");
-		} else if (networkType instanceof BayesianNetworkType){
-				out.print("bnet ");
-			} else {
-				throw new WriterException("Network type unknown: " + 
-						"neither Bayesian or IDiagram.");
+		} else if (networkType instanceof BayesianNetworkType) {
+			out.print("bnet ");
+		} else {
+			throw new WriterException("Network type unknown: " + "neither Bayesian or IDiagram.");
 		}
-		
+
 		out.print('"');
-		
+
 		if (probNet.getName() != null) {
 			out.println(probNet.getName() + '"' + " {");
 		} else {
@@ -131,14 +163,12 @@ public class ElviraWriter implements ProbNetWriter {
 
 		//kindofgraph = "...";
 		Object objKindOfGraph = probNet.additionalProperties.get("KindOfGraph");
-		
-		
+
 		probNet.toString();
 		if (objKindOfGraph != null) {
 			String kindOfGraph = objKindOfGraph.toString();
 			out.println("kindofgraph = " + '"' + kindOfGraph + '"' + ';');
 		}
-		
 
 		// comment = "...";
 		String comment = probNet.getComment();
@@ -210,10 +240,8 @@ public class ElviraWriter implements ProbNetWriter {
 	}
 
 	/**
-	 * @param out
-	 *            <code>PrintWriter</code>
-	 * @param probNet
-	 *            <code>InfoNet</code>
+	 * @param out     <code>PrintWriter</code>
+	 * @param probNet <code>InfoNet</code>
 	 */
 	private void writeElviraNodes(PrintWriter out, ProbNet probNet) {
 		// write coment
@@ -230,8 +258,8 @@ public class ElviraWriter implements ProbNetWriter {
 			}
 
 			VariableType variableKind = (VariableType) node.getVariable().
-			getVariableType();
-			
+					getVariableType();
+
 			switch (variableKind) {
 			case FINITE_STATES: {
 				out.print("finite-states");
@@ -250,10 +278,10 @@ public class ElviraWriter implements ProbNetWriter {
 			out.println(") {");
 
 			// write comment
-			//hay dos tipos de comentarios para un nodo (de definición y de 
+			//hay dos tipos de comentarios para un nodo (de definición y de
 			//tablas de probabilidad) en OpenMarkov
 			String comment = node.getComment();
-			
+
 			if (comment != null) {
 				out.print("comment = ");
 				out.print('"');
@@ -297,8 +325,7 @@ public class ElviraWriter implements ProbNetWriter {
 
 			// write node relevance
 			Double relevance = node.getRelevance();
-			if ((relevance != null)
-					&& (relevance.doubleValue() > Double.MIN_VALUE)) {
+			if ((relevance != null) && (relevance.doubleValue() > Double.MIN_VALUE)) {
 				out.println("relevance = " + relevance.toString() + ";");
 			}
 
@@ -317,17 +344,15 @@ public class ElviraWriter implements ProbNetWriter {
 			if (variableKind != VariableType.NUMERIC) {
 				int numStates = node.getVariable().getNumStates();
 				boolean defaultStates = false;
-				if ((node.additionalProperties.get("UseDefaultStates") != null)
-						&& Boolean.parseBoolean(node.additionalProperties
-								.get("UseDefaultStates"))) {
+				if ((node.additionalProperties.get("UseDefaultStates") != null) && Boolean
+						.parseBoolean(node.additionalProperties.get("UseDefaultStates"))) {
 					defaultStates = true;
 					out.print("//");
 				}
 				out.println("num-states = " + numStates + ";");
 				if (!defaultStates) { // print states
-					State[] reverseOrderStates = 
-						node.getVariable().getStates();
-					
+					State[] reverseOrderStates = node.getVariable().getStates();
+
 					State[] states = new State[numStates];
 					for (int i = 0; i < numStates; i++) {
 						states[i] = reverseOrderStates[numStates - i - 1];
@@ -345,8 +370,7 @@ public class ElviraWriter implements ProbNetWriter {
 					if (isInteger(states[numStates_1].getName())) {
 						out.println(states[numStates_1].getName() + ");");
 					} else {
-						out.println('"' + states[numStates_1].getName() + '"' +
-								");");
+						out.println('"' + states[numStates_1].getName() + '"' + ");");
 					}
 				}
 			} else {
@@ -372,10 +396,8 @@ public class ElviraWriter implements ProbNetWriter {
 	}
 
 	/**
-	 * @param out
-	 *            <code>PrintWriter</code>
-	 * @param probNet
-	 *            <code>InfoNet</code>
+	 * @param out     <code>PrintWriter</code>
+	 * @param probNet <code>InfoNet</code>
 	 */
 	private void writeElviraLinks(PrintWriter out, ProbNet probNet) {
 		// links comment
@@ -389,7 +411,7 @@ public class ElviraWriter implements ProbNetWriter {
 			for (Node child : children) {
 				out.print("link ");
 				if (parentNode.getVariable().getName().contains(" ")) {
-					out.print("\"" + parentNode.getVariable().getName()	+ "\" ");
+					out.print("\"" + parentNode.getVariable().getName() + "\" ");
 				} else
 					out.print(parentNode.getVariable().getName() + " ");
 				if (child.getVariable().getName().contains(" ")) {
@@ -402,14 +424,11 @@ public class ElviraWriter implements ProbNetWriter {
 	}
 
 	/**
-	 * @param out
-	 *            <code>PrintWriter</code>
-	 * @param probNet
-	 *            <code>InfoNet</code>
-	 * @throws WriterException 
+	 * @param out     <code>PrintWriter</code>
+	 * @param probNet <code>InfoNet</code>
+	 * @throws WriterException
 	 */
-	private void writeElviraRelations(PrintWriter out, ProbNet probNet)
-			throws WriterException {
+	private void writeElviraRelations(PrintWriter out, ProbNet probNet) throws WriterException {
 		// relations comment
 		out.println("//		Network Relationships:");
 		out.println();
@@ -422,38 +441,41 @@ public class ElviraWriter implements ProbNetWriter {
 		out.println('}');
 		out.println();
 	}
-	
-	/** @param out <code>PrintWriter</code>
+
+	/**
+	 * @param out       <code>PrintWriter</code>
 	 * @param potential <code>Potential</code>
-	 * @throws WriterException */
-	private void writeElviraTablePotential(PrintWriter out, Potential potential) 
-			throws WriterException {
+	 * @throws WriterException
+	 */
+	private void writeElviraTablePotential(PrintWriter out, Potential potential) throws WriterException {
 		writeCommonElviraPotentialPreamble(out, potential);
 		TablePotential elviraPotential;
 		if (potential.getClass() != TablePotential.class) {
 			if (potential instanceof ICIPotential) {
 				writeICIElviraPotentialPreamble(out, potential.getVariables());
-				writeICIElviraPotentialBody(out, (ICIPotential)potential);
+				writeICIElviraPotentialBody(out, (ICIPotential) potential);
 			} else {
 				try {
 					elviraPotential = potential.tableProject(null, null).get(0);
 				} catch (NonProjectablePotentialException e) {
-					throw new WriterException("Can not project potential type " + 
-							potential.getClass().toString() + " to a TablePotential in " +
-									"ElviraWriter.");
+					throw new WriterException("Can not project potential type " + potential.getClass().toString()
+							+ " to a TablePotential in " + "ElviraWriter.");
 				} catch (WrongCriterionException e) {
-					throw new WriterException("Exception writing potential type " + 
-							potential.getClass().toString() + ": " + e.getMessage());
+					throw new WriterException(
+							"Exception writing potential type " + potential.getClass().toString() + ": " + e
+									.getMessage());
 				}
 				writeElviraTable(out, openMarkov2ElviraPotential(elviraPotential));
 			}
 		} else {
-			writeElviraTable(out, openMarkov2ElviraPotential((TablePotential)potential));
-		}		
+			writeElviraTable(out, openMarkov2ElviraPotential((TablePotential) potential));
+		}
 	}
-	
-	/** @param out <code>PrintWriter</code>
-	 * @param variables <code>ArrayList</code> of <code>Variable</code> */
+
+	/**
+	 * @param out       <code>PrintWriter</code>
+	 * @param variables <code>ArrayList</code> of <code>Variable</code>
+	 */
 	private void writeSubPotentialTrash(PrintWriter out, List<Variable> variables) {
 		out.println("comment = \"new\";");
 		writeICIElviraPotentialPreamble(out, variables);
@@ -508,7 +530,7 @@ public class ElviraWriter implements ProbNetWriter {
 				out.print("\"" + variables.get(i).getName() + "\" ");
 			} else
 				out.print(variables.get(i).getName() + " ");
-		}		
+		}
 	}
 
 	private void writeElviraTable(PrintWriter out, TablePotential elviraPotential) {
@@ -518,8 +540,7 @@ public class ElviraWriter implements ProbNetWriter {
 			if ((comment != null) && (comment.length() > 0)) {
 				out.println("comment = " + '"' + comment + '"' + ";");
 			}
-			String kindOfRelation = (String) infoPotential
-					.get("kindrelation");
+			String kindOfRelation = (String) infoPotential.get("kindrelation");
 			if (kindOfRelation != null) {
 				out.println("kind-of-relation = " + kindOfRelation + ";");
 			}
@@ -534,11 +555,10 @@ public class ElviraWriter implements ProbNetWriter {
 		out.println();
 	}
 
-	private void writeElviraTable(PrintWriter out, List<Variable> variables, double[] values) 
-	{
+	private void writeElviraTable(PrintWriter out, List<Variable> variables, double[] values) {
 		if (variables != null) {
-			TablePotential openMarkovPotential = 
-					new TablePotential(variables, PotentialRole.CONDITIONAL_PROBABILITY, values);
+			TablePotential openMarkovPotential = new TablePotential(variables, PotentialRole.CONDITIONAL_PROBABILITY,
+					values);
 			TablePotential elviraPotential = openMarkov2ElviraPotential(openMarkovPotential);
 			values = elviraPotential.values;
 		}
@@ -556,20 +576,32 @@ public class ElviraWriter implements ProbNetWriter {
 		out.println('}');
 	}
 
-	private void writeICIElviraPotentialBody(PrintWriter out, ICIPotential potential) 
-			throws WriterException {
+	private void writeICIElviraPotentialBody(PrintWriter out, ICIPotential potential) throws WriterException {
 		out.println("values = function ");
 		out.print("          ");
 		ICIModelType modelType = potential.getModelType();
 		switch (modelType) {
-		case OR: out.print("Or"); break;
-		case CAUSAL_MAX: out.print("CausalMax"); break;
-		case GENERAL_MAX: out.print("GeneralizedMax"); break;
-		case AND: out.print("And"); break;
-		case CAUSAL_MIN: out.print("CausalMin"); break;
-		case GENERAL_MIN: out.print("GeneralizedMin"); break;
-		default: throw new WriterException("Trying to write an ICI model (" + 
-				modelType.toString() + ") not supported by Elvira format");
+		case OR:
+			out.print("Or");
+			break;
+		case CAUSAL_MAX:
+			out.print("CausalMax");
+			break;
+		case GENERAL_MAX:
+			out.print("GeneralizedMax");
+			break;
+		case AND:
+			out.print("And");
+			break;
+		case CAUSAL_MIN:
+			out.print("CausalMin");
+			break;
+		case GENERAL_MIN:
+			out.print("GeneralizedMin");
+			break;
+		default:
+			throw new WriterException(
+					"Trying to write an ICI model (" + modelType.toString() + ") not supported by Elvira format");
 		}
 		out.print("(");
 		List<Variable> potentialVariables = potential.getVariables();
@@ -584,7 +616,7 @@ public class ElviraWriter implements ProbNetWriter {
 		out.println("henrionVSdiez = \"Diez\";");
 		out.println("}");
 		out.println();
-		
+
 		// Write sub-potentials
 		for (int i = 1; i < numVariables; i++) {
 			Variable conditioningVariable = potentialVariables.get(i);
@@ -610,24 +642,25 @@ public class ElviraWriter implements ProbNetWriter {
 		writeElviraTable(out, residualVariable, leakyParameters);
 		out.println();
 	}
-	
-	/** Generate a <code>HashMap</code> with the <code>probNet</code> 
+
+	/**
+	 * Generate a <code>HashMap</code> with the <code>probNet</code>
 	 * additionalProperties to write in a elvira format file.
-	 * @param probNet <code>ProbNet</code> */
+	 *
+	 * @param probNet <code>ProbNet</code>
+	 */
 	private void generateElviraProperties(ProbNet probNet) {
 		HashMap<Object, Object> elviraNetworkProperties = new HashMap<Object, Object>();
 		elviraNetworkProperties.put("ProbNet", probNet);
 		elviraNetworkProperties.put("Name", probNet.getName());
 		elviraNetworkProperties.put("DefaulNodeStates", probNet.getDefaultStates());
-		
-		@SuppressWarnings("rawtypes")
-		Class networkTypeClass = probNet.getNetworkType().getClass();
+
+		@SuppressWarnings("rawtypes") Class networkTypeClass = probNet.getNetworkType().getClass();
 		if (networkTypeClass == BayesianNetworkType.class) {
 			elviraNetworkProperties.put("BayesNet", probNet);
 		} else if (networkTypeClass == InfluenceDiagramType.class) {
 			elviraNetworkProperties.put("InfluenceDiagram", probNet);
 		}
-		
 
 		// Nodes additionalProperties
 		List<Node> nodes = probNet.getNodes();
@@ -647,15 +680,13 @@ public class ElviraWriter implements ProbNetWriter {
 			if (nodeType == NodeType.UTILITY) {
 				infoNode.put("TypeOfVariable", VariableType.NUMERIC.toString());
 			} else {
-				infoNode.put("TypeOfVariable", 
-						VariableType.FINITE_STATES.toString());
+				infoNode.put("TypeOfVariable", VariableType.FINITE_STATES.toString());
 			}
 		}
 	}
 
 	/**
-	 * @param string
-	 *            with an integer or something else.
+	 * @param string with an integer or something else.
 	 * @return <code>true</code> if <code>string</code> contains an integer.
 	 */
 	private boolean isInteger(String string) {
@@ -676,50 +707,10 @@ public class ElviraWriter implements ProbNetWriter {
 	}
 
 	/**
-	 * This method is used to translate openmarkov potentials to elvira potentials.
-	 * This method modify <code>elviraPotential</code> table.
-	 * 
-	 * @return A <code>TablePotential</code> with the same variables but in
-	 *         Elvira order: Conditioned variable the last one and the first
-	 *         configuration equals to (yes, yes...yes), increasing first the
-	 *         right-most variable: Conf. 0 = (yes, yes...yes) -> Conf. 1 =
-	 *         (yes, yes...no), etc.
-	 * @param openMarkovPotential
-	 *            A <code>TablePotential</code>
-	 * @throws <code>NotEnoughtMemoryException</code>
-	 */
-	private static TablePotential openMarkov2ElviraPotential(TablePotential openMarkovPotential)
-	{
-	    List<Variable> potentialVariables = openMarkovPotential.getVariables();
-		int numVariables = potentialVariables.size();
-		List<Variable> elviraVariables = new ArrayList<Variable>(numVariables);
-		for (int i = 0; i < numVariables; i++) {
-			elviraVariables.add(potentialVariables.get(numVariables - i - 1));
-		}
-
-		TablePotential elviraPotential = DiscretePotentialOperations.reorder(
-				openMarkovPotential, elviraVariables);
-
-		// Invert potential values
-		double[] table = elviraPotential.values;
-		double aux;
-		int sizePotential = table.length, halfPotential = sizePotential / 2;
-		for (int i = 0; i < halfPotential; i++) {
-			aux = table[i];
-			table[i] = table[sizePotential - i - 1];
-			table[sizePotential - i - 1] = aux;
-		}
-
-		return elviraPotential;
-	}
-
-	/**
 	 * Ignores evidence, as evidence is stores in another file in Elvira
 	 */
-    public void writeProbNet (String netName, ProbNet probNet, List<EvidenceCase> evidence)
-        throws WriterException
-    {
-        writeProbNet(netName, probNet);
-    }
+	public void writeProbNet(String netName, ProbNet probNet, List<EvidenceCase> evidence) throws WriterException {
+		writeProbNet(netName, probNet);
+	}
 
 }

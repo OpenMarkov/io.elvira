@@ -15,40 +15,37 @@ import java.net.URL;
 import org.junit.Before;
 import org.junit.Test;
 
-/** @author marias
- * @vesion 1.0 */
+/**
+ * @author marias
+ * @vesion 1.0
+ */
 public class ElviraScannerTest {
 
-	// Constants
-	private double maxError = 1E-5;
-	
-	private ElviraScanner elviraScanner;
-	
 	// Attributes
 	private static String testFile = "catarnet1.elv";
-	
+	// Constants
+	private double maxError = 1E-5;
+	private ElviraScanner elviraScanner;
 	private ElviraToken token;
-	
+
 	@Before
-	/** Create a ElviraScanner and opens a file for tests */
-	public void setUp() throws Exception {
+	/** Create a ElviraScanner and opens a file for tests */ public void setUp() throws Exception {
 		try {
 			elviraScanner = ElviraScanner.getUniqueInstance();
-			URL url=this.getClass().getClassLoader().getResource(testFile);
+			URL url = this.getClass().getClassLoader().getResource(testFile);
 			elviraScanner.initializeScanner(url.getFile());
 		} catch (FileNotFoundException e) {
 			fail("ElviraScannerTest: File " + testFile + " not found");
 		}
 	}
 
-	@Test
-	public void testGetNextToken() throws Exception {
+	@Test public void testGetNextToken() throws Exception {
 		// bnet token
 		token = elviraScanner.getNextToken();
 		assertEquals(TokenType.RESERVED, token.getTokenType());
 		assertEquals(ReservedWord.BNET, token.getReservedWord());
 		assertTrue(token.getStringValue1().contentEquals(""));
-		
+
 		// ProbNet attributes
 		// kindofgraph
 		token = elviraScanner.getNextToken();
@@ -73,7 +70,7 @@ public class ElviraScannerTest {
 		assertEquals(2, defaultStates.length);
 		assertTrue(defaultStates[0].contentEquals("presente"));
 		assertTrue(defaultStates[1].contentEquals("ausente"));
-		
+
 		// NODE
 		// ----
 		token = elviraScanner.getNextToken();
@@ -88,8 +85,7 @@ public class ElviraScannerTest {
 		token = elviraScanner.getNextToken();
 		assertEquals(TokenType.RESERVED, token.getTokenType());
 		assertEquals(ReservedWord.COMMENT, token.getReservedWord());
-		assertEquals(token.getStringValue1(),
-				"Disminución agudeza por causas distintas de la catarata");
+		assertEquals(token.getStringValue1(), "Disminución agudeza por causas distintas de la catarata");
 		// kind-of-node = ...
 		token = elviraScanner.getNextToken();
 		assertEquals(TokenType.RESERVED, token.getTokenType());
@@ -145,7 +141,7 @@ public class ElviraScannerTest {
 		token = elviraScanner.getNextToken();
 		assertEquals(TokenType.RESERVED, token.getTokenType());
 		assertEquals(ReservedWord.RIGHTCB, token.getReservedWord());
-		
+
 		// LINKS
 		do {
 			token = elviraScanner.getNextToken();

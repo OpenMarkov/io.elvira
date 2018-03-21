@@ -9,12 +9,24 @@ package org.openmarkov.io.elvira;
 
 import java.util.Hashtable;
 
-/** @author marias */
+/**
+ * @author marias
+ */
 public class ReservedWordTokens {
-	
-	/** @return The enum that corresponds to the reserved word if it exists.
-	 *  <code>ReservedWord</code>.
-	 * @param word <code>String</code> */
+
+	/**
+	 * Initial capacity for </code>Hashtable</code> (it works better with
+	 * prime numbers and much more than enough capacity.)
+	 */
+	private final static int initialCapacity = 151;
+	private static Hashtable<String, ReservedWord> hashtable;
+	private static boolean hastablePresent = false;
+
+	/**
+	 * @param word <code>String</code>
+	 * @return The enum that corresponds to the reserved word if it exists.
+	 * <code>ReservedWord</code>.
+	 */
 	public static ReservedWord getReservedWord(String word) {
 		if (!hastablePresent) {
 			createReservedWordTokens();
@@ -22,22 +34,14 @@ public class ReservedWordTokens {
 		}
 		return hashtable.get(word.toLowerCase());
 	}
-	
-	/** Initial capacity for </code>Hashtable</code> (it works better with 
-	 * prime numbers and much more than enough capacity.) */
-	private final static int initialCapacity = 151;
-	
-	private static Hashtable<String, ReservedWord> hashtable;
-	
-	private static boolean hastablePresent = false;
-	
+
 	private static void createReservedWordTokens() {
 		hashtable = new Hashtable<String, ReservedWord>(initialCapacity);
 		hashtable.put("active", ReservedWord.ACTIVE);
 		hashtable.put("and", ReservedWord.AND);
 		hashtable.put("=", ReservedWord.ASSIGNMENT);
 		hashtable.put("author", ReservedWord.AUTHOR);
-        hashtable.put("autor", ReservedWord.AUTHOR);
+		hashtable.put("autor", ReservedWord.AUTHOR);
 		hashtable.put("bnet", ReservedWord.BNET);
 		hashtable.put("causalmax", ReservedWord.CAUSAL_MAX);
 		hashtable.put("causalmin", ReservedWord.CAUSAL_MIN);
@@ -54,7 +58,7 @@ public class ReservedWordTokens {
 		hashtable.put("finite-states", ReservedWord.FINITE_STATES);
 		hashtable.put("function", ReservedWord.FUNCTION);
 		hashtable.put("generalizedmax", ReservedWord.GENERALIZED_MAX);
-		hashtable.put("generalizedtable", ReservedWord.GENERALIZED_TABLE);		
+		hashtable.put("generalizedtable", ReservedWord.GENERALIZED_TABLE);
 		hashtable.put("henrionvsdiez", ReservedWord.HENRIONVSDIEZ);
 		hashtable.put("idiagram", ReservedWord.IDIAGRAM);
 		hashtable.put("id-with-svnodes", ReservedWord.IDIAGRAMSV);
@@ -94,7 +98,7 @@ public class ReservedWordTokens {
 		hashtable.put("utility", ReservedWord.UTILITY);
 		hashtable.put("version", ReservedWord.VERSION);
 		hashtable.put("visualprecision", ReservedWord.VISUALPRECISION);
-        hashtable.put("unit", ReservedWord.UNIT);
+		hashtable.put("unit", ReservedWord.UNIT);
 		hashtable.put("utility-combination", ReservedWord.UTILITYCOMBINATION);
 		hashtable.put("values", ReservedWord.VALUES);
 		hashtable.put("variable", ReservedWord.VARIABLE);

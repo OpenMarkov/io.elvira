@@ -15,15 +15,19 @@ import org.openmarkov.core.model.network.EvidenceCase;
 import org.openmarkov.core.model.network.Finding;
 import org.openmarkov.core.model.network.Variable;
 
-/** @author marias */
+/**
+ * @author marias
+ */
 public class ElviraEvidenceWriter {
 
 	// Methods
-	/** @param fileName = path + network name + extension.
+
+	/**
+	 * @param fileName = path + network name + extension.
 	 * @param evidence <code>EvidenceCase</code> evidence case
-	 * @throws IOException */
-	public static void writeEvidenceCase(String fileName, EvidenceCase evidence)
-			throws IOException {
+	 * @throws IOException
+	 */
+	public static void writeEvidenceCase(String fileName, EvidenceCase evidence) throws IOException {
 		FileWriter writer;
 		PrintWriter out;
 		writer = new FileWriter(fileName);
@@ -34,8 +38,7 @@ public class ElviraEvidenceWriter {
 		out.close();
 	}
 
-	private static void writeEvidencePreamble(
-			PrintWriter out, EvidenceCase evidence) {
+	private static void writeEvidencePreamble(PrintWriter out, EvidenceCase evidence) {
 		out.println("//	   Evidence case");
 		out.println("//	   Elvira format\n");
 		out.println("evidence NoName {\n");
@@ -50,9 +53,8 @@ public class ElviraEvidenceWriter {
 			Variable variable = finding.getVariable();
 			int numStates = variable.getNumStates();
 			int elviraEvidenceStateIndex = numStates - stateIndex - 1;
-			out.println(finding.getVariable().getName() + " = "
-					+ elviraEvidenceStateIndex + ",     // "
-					+ variable.getStateName(stateIndex));
+			out.println(finding.getVariable().getName() + " = " + elviraEvidenceStateIndex + ",     // " + variable
+					.getStateName(stateIndex));
 		}
 	}
 

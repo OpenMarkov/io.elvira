@@ -19,18 +19,16 @@ import org.openmarkov.core.model.network.ProbNet;
 public class ElviraNameAndTitleTest {
 
 	private static String testFile = "BNU2-NasoNet.elv";
-	
+
 	private ProbNet probNet;
-	
+
 	@Before
-	/** Create a ElviraScanner and opens a file for tests */
-	public void setUp() throws Exception {
+	/** Create a ElviraScanner and opens a file for tests */ public void setUp() throws Exception {
 		URL url = this.getClass().getClassLoader().getResource(testFile);
 		probNet = new ElviraParser().loadProbNet(url.getFile()).getProbNet();
 	}
-	
-	@Test
-	public void testTitleAndName() throws NodeNotFoundException {
+
+	@Test public void testTitleAndName() throws NodeNotFoundException {
 		assertNotNull(probNet.getVariable("Primary infiltrating tumor on nasopharyngeal anterior wall"));
 	}
 

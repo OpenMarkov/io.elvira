@@ -24,13 +24,14 @@ import org.openmarkov.core.model.network.Node;
 import org.openmarkov.core.model.network.potential.Potential;
 import org.openmarkov.core.model.network.potential.SumPotential;
 
-/** @author marias */
+/**
+ * @author marias
+ */
 public class SuperValueTest {
 
 	private ProbNet probNet;
-	
-	@Test
-	public void test1() throws NodeNotFoundException {
+
+	@Test public void test1() throws NodeNotFoundException {
 		try {
 			URL url = this.getClass().getClassLoader().getResource("IDE4-decide-test.elv");
 			probNet = new ElviraParser().loadProbNet(url.getFile()).getProbNet();
@@ -45,13 +46,12 @@ public class SuperValueTest {
 		assertNotNull(node);
 		List<Potential> potentials = node.getPotentials();
 		assertEquals(1, potentials.size());
-	    assertTrue(potentials.get (0) instanceof SumPotential);
-//		Potential potential = potentials.get(0);
-		
+		assertTrue(potentials.get(0) instanceof SumPotential);
+		//		Potential potential = potentials.get(0);
+
 	}
 
-	@Test
-	public void test2() {
+	@Test public void test2() {
 		try {
 			URL url = this.getClass().getClassLoader().getResource("IDU2-rodilla.elv");
 			probNet = new ElviraParser().loadProbNet(url.getFile()).getProbNet();
@@ -65,9 +65,7 @@ public class SuperValueTest {
 		assertNotNull(probNet);
 	}
 
-
-	@Test
-	public void test3() {
+	@Test public void test3() {
 		try {
 			URL url = this.getClass().getClassLoader().getResource("IDU2-rodilla-ce.elv");
 			probNet = new ElviraParser().loadProbNet(url.getFile()).getProbNet();

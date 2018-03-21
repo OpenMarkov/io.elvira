@@ -23,19 +23,19 @@ import org.openmarkov.core.model.network.VariableType;
 import org.openmarkov.core.model.network.potential.Potential;
 import org.openmarkov.core.model.network.potential.TablePotential;
 
-/** @author marias
- * @version 1.0 
+/**
+ * @author marias
  * @version 1.1 carmenyago changed to include the node variable inside the utility potential
- * After reading an influence diagram coded in Elvira format, 
+ * After reading an influence diagram coded in Elvira format,
  * tests the allocation and type of Decision and Utility variables and the allocation of variables in utility potential
- * */
+ */
 public class ElviraMiniIDTest {
 
 	// Attributes
 	private static String testFile = "trivial3jensen.elv";
-	
+
 	private ProbNet probNet;
-	
+
 	private Node nodeA;
 
 	private Node nodeD1;
@@ -43,18 +43,17 @@ public class ElviraMiniIDTest {
 	private Node nodeD2;
 
 	private Variable variableA;
-	
+
 	private Variable variableD1;
-	
+
 	private Variable variableD2;
-	
+
 	private Variable variableU;
-	
+
 	private List<Potential> utilityPotentials;
-	
+
 	@Before
-	/** Create a ElviraScanner and opens a file for tests */
-	public void setUp() throws Exception {
+	/** Create a ElviraScanner and opens a file for tests */ public void setUp() throws Exception {
 		URL url = this.getClass().getClassLoader().getResource(testFile);
 		probNet = new ElviraParser().loadProbNet(url.getFile()).getProbNet();
 		nodeA = probNet.getNode("A");
@@ -66,13 +65,12 @@ public class ElviraMiniIDTest {
 		variableU = probNet.getVariable("U");
 		utilityPotentials = probNet.getUtilityPotentials(variableD2);
 	}
-	
-	@Test
-	public void testDecisionAndUtilityVariables() {
+
+	@Test public void testDecisionAndUtilityVariables() {
 		assertNotNull(variableD1);
 		assertNotNull(variableD2);
 		assertNotNull(variableU);
-		
+
 		assertEquals(3, variableD1.getNumStates());
 		assertEquals(2, variableD2.getNumStates());
 
@@ -80,12 +78,10 @@ public class ElviraMiniIDTest {
 		assertEquals(VariableType.FINITE_STATES, variableD2.getVariableType());
 		assertEquals(VariableType.NUMERIC, variableU.getVariableType());
 	}
-	
-	@Test
-	public void testUtilityPotential() {
+
+	@Test public void testUtilityPotential() {
 		assertEquals(1, utilityPotentials.size());
-		TablePotential utilityPotential = 
-			(TablePotential)utilityPotentials.get(0);
+		TablePotential utilityPotential = (TablePotential) utilityPotentials.get(0);
 		List<Variable> utilityVariables = utilityPotential.getVariables();
 		//CMI
 		/* Test fails because it does not consider that now the utility variable is in the utility potential */
@@ -94,13 +90,13 @@ public class ElviraMiniIDTest {
 		assertEquals(variableA, utilityVariables.get(0));
 		assertEquals(variableD2, utilityVariables.get(1));
         */
-	    assertEquals(3, utilityVariables.size());
-	    assertEquals(variableU, utilityVariables.get(0));
-	    assertEquals(variableA, utilityVariables.get(1));
-	    assertEquals(variableD2, utilityVariables.get(2));
+		assertEquals(3, utilityVariables.size());
+		assertEquals(variableU, utilityVariables.get(0));
+		assertEquals(variableA, utilityVariables.get(1));
+		assertEquals(variableD2, utilityVariables.get(2));
 		//CMF
-		assertTrue(utilityPotential.getVariable(0).getDecisionCriterion() != null || 
-				utilityPotential.getCriterion() != null);
+		assertTrue(utilityPotential.getVariable(0).getDecisionCriterion() != null
+				|| utilityPotential.getCriterion() != null);
 	}
-	
+
 }

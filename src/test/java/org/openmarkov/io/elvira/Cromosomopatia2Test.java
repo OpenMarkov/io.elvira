@@ -6,7 +6,7 @@
  */
 
 /**
- * 
+ *
  */
 package org.openmarkov.io.elvira;
 
@@ -29,16 +29,16 @@ import org.openmarkov.core.model.network.Variable;
 import org.openmarkov.core.model.network.potential.Potential;
 import org.openmarkov.core.model.network.potential.TablePotential;
 
-/** @author marias */
+/**
+ * @author marias
+ */
 public class Cromosomopatia2Test {
 
-	private ProbNet probNet;
-	
 	private final double epsilon = 1E-9;
-	
+	private ProbNet probNet;
+
 	@Before
-	/** Create a ElviraScanner and opens a file for tests */
-	public void setUp() {
+	/** Create a ElviraScanner and opens a file for tests */ public void setUp() {
 		try {
 			URL url = this.getClass().getClassLoader().getResource("RedCromosomopatia2.elv");
 			probNet = new ElviraParser().loadProbNet(url.getFile()).getProbNet();
@@ -50,9 +50,8 @@ public class Cromosomopatia2Test {
 			e.printStackTrace();
 		}
 	}
-	
-	@Test
-	public void testCromosopatia() throws NodeNotFoundException {
+
+	@Test public void testCromosopatia() throws NodeNotFoundException {
 		// Variables exist
 		Variable diagnostico = probNet.getVariable("Diagnostico");
 		assertNotNull(diagnostico);
@@ -65,15 +64,15 @@ public class Cromosomopatia2Test {
 		Variable ECO2tr = probNet.getVariable("ECO_2_tr");
 		assertNotNull(ECO2tr);
 		// States
-		String[] diagnosticoStatesNames = {"Edwards", "Down", "Normal"};
+		String[] diagnosticoStatesNames = { "Edwards", "Down", "Normal" };
 		testStates(3, diagnostico, diagnosticoStatesNames);
-		String[] testFetalStatesNames = {"positivo", "negativo"};
+		String[] testFetalStatesNames = { "positivo", "negativo" };
 		testStates(2, testFetal, testFetalStatesNames);
-		String[] scr2trStatesNames = {"positivo", "negativo"};
+		String[] scr2trStatesNames = { "positivo", "negativo" };
 		testStates(2, testFetal, scr2trStatesNames);
-		String[] testAmnioCentesis = {"positivo", "negativo"};
+		String[] testAmnioCentesis = { "positivo", "negativo" };
 		testStates(2, amniocentesis, testAmnioCentesis);
-		String[] ECO2trStatesNames = {"positivo", "negativo"};
+		String[] ECO2trStatesNames = { "positivo", "negativo" };
 		testStates(2, ECO2tr, ECO2trStatesNames);
 		// Test number of links
 		List<Node> diagnosticoNodes = probNet.getNode(diagnostico).getChildren();
@@ -85,11 +84,14 @@ public class Cromosomopatia2Test {
 		assertEquals(3, diagnosticoPotential.values.length);
 		assertEquals(0.9975, diagnosticoPotential.values[0], epsilon);
 	}
-	
-	/** Checks the number of states of a variable and its names 
+
+	/**
+	 * Checks the number of states of a variable and its names
+	 *
 	 * @param numStates
 	 * @param variable
-	 * @param statesNames */
+	 * @param statesNames
+	 */
 	private void testStates(int numStates, Variable variable, String[] statesNames) {
 		int numStatesVariable = variable.getNumStates();
 		assertEquals(numStates, numStatesVariable);

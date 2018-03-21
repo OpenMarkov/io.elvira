@@ -5,7 +5,6 @@
  * WITHOUT WARRANTIES OF ANY KIND.
  */
 
-
 package org.openmarkov.io.elvira;
 
 import static org.junit.Assert.assertEquals;
@@ -29,8 +28,10 @@ import org.openmarkov.core.model.network.potential.canonical.ICIFamily;
 import org.openmarkov.core.model.network.potential.canonical.ICIModelType;
 import org.openmarkov.core.model.network.potential.canonical.ICIPotential;
 
-/** @author marias
- * @vesion 1.0 */
+/**
+ * @author marias
+ * @vesion 1.0
+ */
 public class ElviraReaderCanonicModelsTest {
 
 	// Constants
@@ -53,83 +54,86 @@ public class ElviraReaderCanonicModelsTest {
 			"deslu_pre_no_catar", "deslu_contral", "D", "deslu_pre",
 			"deslu_post", "fv_global_post", "fv_global_pre", "catarata_contral",
 			"deslu_global_pre", "deslu_global_post"}; */
-	
-	@Before
-	public void setUp() throws Exception {
+
+	@Before public void setUp() throws Exception {
 		elviraParser = new ElviraParser();
 	}
 
 	@Test public void testLoadElviraOr() throws Exception {
-        String testFile = "puerta-or.elv";
+		String testFile = "puerta-or.elv";
 		URL url = this.getClass().getClassLoader().getResource(testFile);
-        ProbNet probNet = elviraParser.loadProbNet(url.getFile()).getProbNet();
+		ProbNet probNet = elviraParser.loadProbNet(url.getFile()).getProbNet();
 
-        // Test probNet
-        assertNotNull(probNet);
-        List<Variable> variables = probNet.getVariables();
-        assertEquals(3, variables.size());
-        Variable A = probNet.getVariable("A");
-        Variable B = probNet.getVariable("B");
-        Variable C = probNet.getVariable("C");
-        assertNotNull(A);
-        assertNotNull(B);
-        assertNotNull(C);
-        
-        // Test canonical potential
-        Node nodeC = probNet.getNode(C);
-        List<Potential> potentials = nodeC.getPotentials();
-        assertEquals(1, potentials.size());
-        ICIPotential potential = (ICIPotential)potentials.get(0);
-        ICIFamily family = potential.getFamily();
-        ICIModelType model = potential.getModelType();
-        assertEquals(ICIFamily.OR, family);
-        assertEquals(ICIModelType.OR, model);
-        // Test subPotentials
-        // Noisy parameters A
-        assertEquals(4, potential.getNoisyParameters (A).length);
-        assertEquals(1.0, potential.getNoisyParameters (A)[0], maxError);
-        assertEquals(0.2, potential.getNoisyParameters (A)[2], maxError);
-        // Noisy parameters B
-        assertEquals(1.0, potential.getNoisyParameters (B)[0], maxError);
-        assertEquals(0.3, potential.getNoisyParameters (B)[2], maxError);
-        // Leaky parameters C
-        assertEquals(2, potential.getLeakyParameters ().length);
-        assertEquals(0.999, potential.getLeakyParameters ()[0], maxError);
-        assertEquals(0.001, potential.getLeakyParameters ()[1], maxError);
+		// Test probNet
+		assertNotNull(probNet);
+		List<Variable> variables = probNet.getVariables();
+		assertEquals(3, variables.size());
+		Variable A = probNet.getVariable("A");
+		Variable B = probNet.getVariable("B");
+		Variable C = probNet.getVariable("C");
+		assertNotNull(A);
+		assertNotNull(B);
+		assertNotNull(C);
+
+		// Test canonical potential
+		Node nodeC = probNet.getNode(C);
+		List<Potential> potentials = nodeC.getPotentials();
+		assertEquals(1, potentials.size());
+		ICIPotential potential = (ICIPotential) potentials.get(0);
+		ICIFamily family = potential.getFamily();
+		ICIModelType model = potential.getModelType();
+		assertEquals(ICIFamily.OR, family);
+		assertEquals(ICIModelType.OR, model);
+		// Test subPotentials
+		// Noisy parameters A
+		assertEquals(4, potential.getNoisyParameters(A).length);
+		assertEquals(1.0, potential.getNoisyParameters(A)[0], maxError);
+		assertEquals(0.2, potential.getNoisyParameters(A)[2], maxError);
+		// Noisy parameters B
+		assertEquals(1.0, potential.getNoisyParameters(B)[0], maxError);
+		assertEquals(0.3, potential.getNoisyParameters(B)[2], maxError);
+		// Leaky parameters C
+		assertEquals(2, potential.getLeakyParameters().length);
+		assertEquals(0.999, potential.getLeakyParameters()[0], maxError);
+		assertEquals(0.001, potential.getLeakyParameters()[1], maxError);
 	}
 
-	/** Reads a big probabilistic network with canonical models. 
-	 * @throws ParserException 
-	 * @throws IOException 
-	 * @throws FileNotFoundException 
-	 * @throws ConstraintViolationException 
-	 * @throws Exception */
-    @Test public void testNaN() throws NodeNotFoundException, 
-    		FileNotFoundException, IOException, 
-    		ParserException, ConstraintViolationException {
-    	String testFile = "cataratas-NaN.elv";
-    	URL url = this.getClass().getClassLoader().getResource(testFile);
-    	String file = url.getFile();
-    	ProbNet probNet = elviraParser.loadProbNet(file).getProbNet();
-    	// Test a canonical potential
-    	assertNotNull(probNet); // Test NaN readed
-    	Node nodeFPC = probNet.getNode("fv-pre-catar");
-    	assertNotNull(nodeFPC);
-    	List<Potential> potentials = nodeFPC.getPotentials();
-    	assertNotNull(potentials);
-    	assertEquals(1, potentials.size());
+	/**
+	 * Reads a big probabilistic network with canonical models.
+	 *
+	 * @throws ParserException
+	 * @throws IOException
+	 * @throws FileNotFoundException
+	 * @throws ConstraintViolationException
+	 * @throws Exception
+	 */
+	@Test public void testNaN() throws NodeNotFoundException, FileNotFoundException, IOException, ParserException,
+			ConstraintViolationException {
+		String testFile = "cataratas-NaN.elv";
+		URL url = this.getClass().getClassLoader().getResource(testFile);
+		String file = url.getFile();
+		ProbNet probNet = elviraParser.loadProbNet(file).getProbNet();
+		// Test a canonical potential
+		assertNotNull(probNet); // Test NaN readed
+		Node nodeFPC = probNet.getNode("fv-pre-catar");
+		assertNotNull(nodeFPC);
+		List<Potential> potentials = nodeFPC.getPotentials();
+		assertNotNull(potentials);
+		assertEquals(1, potentials.size());
 	}
 
-    /** Reads a big probabilistic network with canonical models. 
-     * @throws Exception */
+	/**
+	 * Reads a big probabilistic network with canonical models.
+	 *
+	 * @throws Exception
+	 */
 	@Test public void testCataratas() throws Exception {
-        String testFile = "cataratas-escenarios-091123.elv";
+		String testFile = "cataratas-escenarios-091123.elv";
 		URL url = this.getClass().getClassLoader().getResource(testFile);
-        ProbNet probNet = elviraParser.loadProbNet(url.getFile()).getProbNet();
-        // Test a normal node potential
-        Node nodeDCF = probNet.getNode("av_sin_catar");
-        assertEquals(1, nodeDCF.getPotentials().size());
+		ProbNet probNet = elviraParser.loadProbNet(url.getFile()).getProbNet();
+		// Test a normal node potential
+		Node nodeDCF = probNet.getNode("av_sin_catar");
+		assertEquals(1, nodeDCF.getPotentials().size());
 	}
-
 
 }
