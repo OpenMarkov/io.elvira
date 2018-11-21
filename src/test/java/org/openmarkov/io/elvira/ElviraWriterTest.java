@@ -90,7 +90,6 @@ public class ElviraWriterTest {
 		double[] tableBA = { 0.7, 0.3, 0.9, 0.1 };
 
 		ArrayList<Variable> variablesBA = new ArrayList<Variable>();
-		;
 		variablesBA.add(variableB);
 		variablesBA.add(variableA);
 
