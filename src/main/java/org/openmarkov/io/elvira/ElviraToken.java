@@ -76,7 +76,7 @@ public class ElviraToken {
 	 *
 	 * @param tokenType        <code>TokenType</code>
 	 * @param identifierString <code>String</code>
-	 * @invariant tokenType == IDENTIFIER
+	 * tokenType == IDENTIFIER during the whole method execution
 	 */
 	public ElviraToken(TokenType tokenType, String identifierString) {
 		this.tokenType = tokenType;
@@ -187,7 +187,6 @@ public class ElviraToken {
 
 	/**
 	 * @return Reserved word of this token. <code>ReservedWord</code>
-	 * @consultation
 	 */
 	public ReservedWord getReservedWord() {
 		return reservedWord;
@@ -195,7 +194,6 @@ public class ElviraToken {
 
 	/**
 	 * @return isInteger. <code>boolean</code>
-	 * @consultation
 	 */
 	public boolean isInteger() {
 		return isInteger;
@@ -203,7 +201,6 @@ public class ElviraToken {
 
 	/**
 	 * @return isDouble. <code>boolean</code>
-	 * @consultation
 	 */
 	public boolean isDouble() {
 		return isDouble;
@@ -211,7 +208,6 @@ public class ElviraToken {
 
 	/**
 	 * @return isReservedWord. <code>boolean</code>
-	 * @consultation
 	 */
 	public boolean isReservedWord() {
 		return isReservedWord;
@@ -219,7 +215,6 @@ public class ElviraToken {
 
 	/**
 	 * @return isIdentifier. <code>boolean</code>
-	 * @consultation
 	 */
 	public boolean isIdentifier() {
 		return isIdentifier;
@@ -227,7 +222,6 @@ public class ElviraToken {
 
 	/**
 	 * @return isBoolean. <code>boolean</code>
-	 * @consultation
 	 */
 	public boolean isBoolean() {
 		return isBoolean;
@@ -235,7 +229,6 @@ public class ElviraToken {
 
 	/**
 	 * @return integerValue. <code>int</code>
-	 * @consultation
 	 */
 	public int getIntegerValue() {
 		return integerValue;
@@ -243,7 +236,6 @@ public class ElviraToken {
 
 	/**
 	 * @return doubleValue. <code>double</code>
-	 * @consultation
 	 */
 	public double getDoubleValue() {
 		return doubleValue;
@@ -251,7 +243,6 @@ public class ElviraToken {
 
 	/**
 	 * @return stringValue. <code>String</code>
-	 * @consultation
 	 */
 	public String getStringValue1() {
 		return stringValue1;
@@ -259,7 +250,6 @@ public class ElviraToken {
 
 	/**
 	 * @return stringValue. <code>String</code>
-	 * @consultation
 	 */
 	public String getStringValue2() {
 		return stringValue2;
@@ -267,7 +257,6 @@ public class ElviraToken {
 
 	/**
 	 * @return identifierString. <code>String</code>
-	 * @consultation
 	 */
 	public String getIdentifierString() {
 		return identifierString;
@@ -275,7 +264,6 @@ public class ElviraToken {
 
 	/**
 	 * @return booleanValue. <code>boolean</code>
-	 * @consultation
 	 */
 	public boolean getBooleanValue() {
 		return booleanValue;
@@ -283,7 +271,6 @@ public class ElviraToken {
 
 	/**
 	 * @return stringListValue. <code>String[]</code>
-	 * @consultation
 	 */
 	public String[] getStringListValue() {
 		return stringListValue;
@@ -291,7 +278,6 @@ public class ElviraToken {
 
 	/**
 	 * @return doublesTableValue. <code>double[]</code>
-	 * @consultation
 	 */
 	public double[] getDoublesTableValue() {
 		return doublesTableValue;
@@ -299,7 +285,6 @@ public class ElviraToken {
 
 	/**
 	 * @return tokenType. <code>Enumerate TokenType</code>
-	 * @consultation
 	 */
 	public TokenType getTokenType() {
 		return tokenType;

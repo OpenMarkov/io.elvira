@@ -15,7 +15,7 @@ import java.util.Hashtable;
 public class ReservedWordTokens {
 
 	/**
-	 * Initial capacity for </code>Hashtable</code> (it works better with
+	 * Initial capacity for <code>Hashtable</code> (it works better with
 	 * prime numbers and much more than enough capacity.)
 	 */
 	private final static int initialCapacity = 151;

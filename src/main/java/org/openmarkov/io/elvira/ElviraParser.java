@@ -102,8 +102,7 @@ import org.openmarkov.core.model.network.type.InfluenceDiagramType;
 	 * @return A <code>TablePotential</code> with the same variables but
 	 * in OpenMarkov order: First the conditioned variable and the first
 	 * configuration equals to (no, no...no), increasing first the left-most
-	 * variable: Conf. 0 = (no, no...no) -> Conf. 1 = (yes, no...no), etc.
-	 * @throws <code>NotEnoughtMemoryException</code>
+	 * variable: Conf. 0 = (no, no...no) -&gt; Conf. 1 = (yes, no...no), etc.
 	 */
 	static TablePotential elvira2OpenMarkovPotential(TablePotential elviraPotential) {
 		List<Variable> elviraVariables = elviraPotential.getVariables();
@@ -131,7 +130,6 @@ import org.openmarkov.core.model.network.type.InfluenceDiagramType;
 	 * @param elviraPotential A <code>ICIPotential</code>
 	 * @return A <code>ICIPotential</code> with the same variables but
 	 * in OpenMarkov order: First the conditioned variable
-	 * @throws <code>NotEnoughtMemoryException</code>
 	 */
 	static ICIPotential elvira2ICIOpenMarkovPotential(ICIPotential elviraPotential) {
 		List<Variable> elviraVariables = elviraPotential.getVariables();
@@ -168,8 +166,7 @@ import org.openmarkov.core.model.network.type.InfluenceDiagramType;
 
 	/** Reads the probNet type, creates the right compound constraint and
 	 *  associate that constraint to <code>probNet</code> 
-	 * @throws ParserException
-	 * @throws IOException */
+	 * @throws ParserException */
 
 	public ProbNetInfo loadProbNet(String fileName) throws ParserException {
 		this.fileName = fileName;
@@ -232,7 +229,6 @@ import org.openmarkov.core.model.network.type.InfluenceDiagramType;
 	 * associate that constraint to <code>probNet</code>
 	 *
 	 * @throws ParserException
-	 * @throws IOException
 	 */
 	private void getConstraints() throws ParserException {
 		ElviraToken token;
@@ -483,7 +479,6 @@ import org.openmarkov.core.model.network.type.InfluenceDiagramType;
 	 * Reads potentials information and create potentials.
 	 *
 	 * @param token <code>ElviraToken</code>
-	 * @return token <code>ElviraToken</code>
 	 * @throws ParserException
 	 * @throws IOException
 	 * @throws NodeNotFoundException

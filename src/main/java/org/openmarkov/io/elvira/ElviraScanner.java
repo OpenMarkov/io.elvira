@@ -374,12 +374,11 @@ public class ElviraScanner {
 	/**
 	 * Reads a token and ensures that it has a given type
 	 *
-	 * @param streamTokenizer <code>StreamTokenizer/code>
+	 * @param streamTokenizer <code>StreamTokenizer</code>
 	 * @param ttype           <code>StreamTokenizer</code> descriptor. <code>int</code>
-	 * @throws Exception       if the readed token is not the expected one.
 	 * @throws IOException     launch by <code>StreamTokenizer</code> if an I/O
 	 *                         error occurs.
-	 * @throws ParserException
+	 * @throws ParserException parser exception
 	 */
 	private void readTokenType(StreamTokenizer streamTokenizer, int ttype) throws IOException, ParserException {
 		readToken(streamTokenizer);
@@ -393,7 +392,7 @@ public class ElviraScanner {
 	/**
 	 * Reads a token.
 	 *
-	 * @param streamTokenizer <code>StreamTokenizer/code>
+	 * @param streamTokenizer <code>StreamTokenizer</code>
 	 * @throws IOException
 	 */
 	private void readToken(StreamTokenizer streamTokenizer) throws IOException {
@@ -406,7 +405,7 @@ public class ElviraScanner {
 	/**
 	 * Reads a token and checks that it is equals to an expected token.
 	 *
-	 * @param streamTokenizer      <code>StreamTokenizer/code>
+	 * @param streamTokenizer      <code>StreamTokenizer</code>
 	 * @param reservedWordExpected <code>ReservedWord</code>
 	 * @throws ParserException
 	 */
@@ -428,8 +427,8 @@ public class ElviraScanner {
 	 * @param skipNextToken   Put this parameter to <code>true</code> when the
 	 *                        identifiers are separates with one symbol (i.e. commas).
 	 *                        <code>boolean</code>
+	 * @throws IOException IOException
 	 * @return <code>String</code>
-	 * @throws <code>IOException</code>
 	 */
 	private String readIdentifier(StreamTokenizer streamTokenizer, boolean skipNextToken) throws IOException {
 		String identifier = null;
@@ -447,7 +446,7 @@ public class ElviraScanner {
 	/**
 	 * Reads a double with quotations or not.
 	 *
-	 * @param streamTokenizer <code>StreamTokenizer/code>
+	 * @param streamTokenizer <code>StreamTokenizer</code>
 	 * @param skipNextToken   <code>boolean</code>
 	 * @return Readed double. <code>double</code>
 	 * @throws IOException
@@ -464,7 +463,7 @@ public class ElviraScanner {
 	/**
 	 * Reads an integer with quotations or not.
 	 *
-	 * @param streamTokenizer <code>StreamTokenizer/code>
+	 * @param streamTokenizer <code>StreamTokenizer</code>
 	 * @param skipNextToken   <code>boolean</code>
 	 * @return Readed int. <code>int</code>
 	 * @throws IOException

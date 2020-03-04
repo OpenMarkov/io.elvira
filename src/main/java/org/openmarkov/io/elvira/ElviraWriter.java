@@ -61,9 +61,8 @@ import org.openmarkov.core.model.network.type.NetworkType;
 	 * @return A <code>TablePotential</code> with the same variables but in
 	 * Elvira order: Conditioned variable the last one and the first
 	 * configuration equals to (yes, yes...yes), increasing first the
-	 * right-most variable: Conf. 0 = (yes, yes...yes) -> Conf. 1 =
+	 * right-most variable: Conf. 0 = (yes, yes...yes) -&gt; Conf. 1 =
 	 * (yes, yes...no), etc.
-	 * @throws <code>NotEnoughtMemoryException</code>
 	 */
 	private static TablePotential openMarkov2ElviraPotential(TablePotential openMarkovPotential) {
 		List<Variable> potentialVariables = openMarkovPotential.getVariables();
@@ -91,8 +90,7 @@ import org.openmarkov.core.model.network.type.NetworkType;
 	/**
 	 * @param netName = path + network name + extension.
 	 * @param probNet . <code>ProbNet</code> <code>String</code>
-	 * @throws IOException
-	 * @throws WriterException
+	 * @throws WriterException WriterException
 	 */
 	public void writeProbNet(String netName, ProbNet probNet) throws WriterException {
 		if (probNet.additionalProperties.get("hasElviraProperties") == null) {
