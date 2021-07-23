@@ -119,7 +119,7 @@ import org.openmarkov.core.model.network.type.InfluenceDiagramType;
 		}
 
 		// Creation of openmarkov potential reordering configurations
-		TablePotential openMarkovPotential = DiscretePotentialOperations.reorder(elviraPotential, auxVariables);
+		TablePotential openMarkovPotential = (TablePotential) elviraPotential.reorder(auxVariables);
 		return openMarkovPotential;
 	}
 

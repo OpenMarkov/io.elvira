@@ -72,7 +72,7 @@ import org.openmarkov.core.model.network.type.NetworkType;
 			elviraVariables.add(potentialVariables.get(numVariables - i - 1));
 		}
 
-		TablePotential elviraPotential = DiscretePotentialOperations.reorder(openMarkovPotential, elviraVariables);
+		TablePotential elviraPotential = (TablePotential) openMarkovPotential.reorder(elviraVariables);
 
 		// Invert potential values
 		double[] table = elviraPotential.values;
