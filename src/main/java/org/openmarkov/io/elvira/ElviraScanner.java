@@ -470,7 +470,7 @@ public class ElviraScanner {
 	 */
 	private int readInt(StreamTokenizer streamTokenizer, boolean skipNextToken) throws IOException {
 		streamTokenizer.nextToken();
-		int value = new Double(streamTokenizer.sval).intValue();
+		int value = Double.valueOf(streamTokenizer.sval).intValue();
 		if (skipNextToken) {
 			streamTokenizer.nextToken();
 		}

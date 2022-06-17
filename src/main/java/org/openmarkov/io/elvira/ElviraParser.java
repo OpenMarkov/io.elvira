@@ -36,7 +36,6 @@ import org.openmarkov.core.model.network.potential.canonical.ICIModelType;
 import org.openmarkov.core.model.network.potential.canonical.ICIPotential;
 import org.openmarkov.core.model.network.potential.canonical.MaxPotential;
 import org.openmarkov.core.model.network.potential.canonical.MinPotential;
-import org.openmarkov.core.model.network.potential.operation.DiscretePotentialOperations;
 import org.openmarkov.core.model.network.type.BayesianNetworkType;
 import org.openmarkov.core.model.network.type.InfluenceDiagramType;
 
@@ -362,7 +361,7 @@ import org.openmarkov.core.model.network.type.InfluenceDiagramType;
 			} else if (reservedWord == ReservedWord.POSY) {
 				infoNode.put("CoordinateY", Integer.toString(token.getIntegerValue()));
 			} else if (reservedWord == ReservedWord.PRECISION) {
-				infoNode.put("Precision", new Double(token.getIntegerValue()).toString());
+				infoNode.put("Precision", Double.valueOf(token.getIntegerValue()).toString());
 			} else if (reservedWord == ReservedWord.MIN) {
 				infoNode.put("Min", Double.toString(token.getDoubleValue()));
 			} else if (reservedWord == ReservedWord.MAX) {
@@ -509,10 +508,10 @@ import org.openmarkov.core.model.network.type.InfluenceDiagramType;
 	 */
 	private Potential getPotential(List<Variable> variables) throws IOException, ParserException {
 		boolean isUtilityPotential = false;
-		Variable utilityVariable = null;
+//		Variable utilityVariable = null; // TODO Remove
 		if (variables.get(0).getVariableType() == VariableType.NUMERIC) {
 			isUtilityPotential = true;
-			utilityVariable = variables.get(0);
+//			utilityVariable = variables.get(0);
 		}
 		Potential potential = null;
 		HashMap<String, Object> properties = new HashMap<String, Object>();
