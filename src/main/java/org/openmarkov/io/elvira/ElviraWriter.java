@@ -104,7 +104,12 @@ import org.openmarkov.core.model.network.type.NetworkType;
 		}
 		out = new PrintWriter(new BufferedWriter(new OutputStreamWriter(writer, Charset.forName("windows-1252"))));
 		ElviraUtil.swapNameAndTitle(probNet);
-		writeElviraNetwork(out, probNet);
+		try {
+			writeElviraNetwork(out, probNet);
+		}catch (WriterException ex){
+			out.close();
+			throw ex;
+		}
 		ElviraUtil.swapNameAndTitle(probNet); // Restore previous version
 		out.close();
 	}
