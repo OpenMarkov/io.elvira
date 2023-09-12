@@ -39,7 +39,7 @@ public class ElviraParserSVTest {
 	@Before
 	/** Create a ElviraScanner and opens a file for tests */ public void setUp() throws Exception {
 		URL url = this.getClass().getClassLoader().getResource(testFile);
-		probNet = new ElviraParser().loadProbNet(url.getFile()).getProbNet();
+		probNet = new ElviraParser().loadProbNet(url.getFile());
 	}
 
 	// Unit tests

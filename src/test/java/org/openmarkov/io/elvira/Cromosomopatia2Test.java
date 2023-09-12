@@ -41,7 +41,7 @@ public class Cromosomopatia2Test {
 	/** Create a ElviraScanner and opens a file for tests */ public void setUp() {
 		try {
 			URL url = this.getClass().getClassLoader().getResource("RedCromosomopatia2.elv");
-			probNet = new ElviraParser().loadProbNet(url.getFile()).getProbNet();
+			probNet = new ElviraParser().loadProbNet(url.getFile());
 		} catch (FileNotFoundException e) {
 			System.err.println(e.getMessage());
 			e.printStackTrace();

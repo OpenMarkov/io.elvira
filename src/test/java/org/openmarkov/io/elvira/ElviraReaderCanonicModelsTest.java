@@ -62,7 +62,7 @@ public class ElviraReaderCanonicModelsTest {
 	@Test public void testLoadElviraOr() throws Exception {
 		String testFile = "puerta-or.elv";
 		URL url = this.getClass().getClassLoader().getResource(testFile);
-		ProbNet probNet = elviraParser.loadProbNet(url.getFile()).getProbNet();
+		ProbNet probNet = elviraParser.loadProbNet(url.getFile());
 
 		// Test probNet
 		assertNotNull(probNet);
@@ -112,7 +112,7 @@ public class ElviraReaderCanonicModelsTest {
 		String testFile = "cataratas-NaN.elv";
 		URL url = this.getClass().getClassLoader().getResource(testFile);
 		String file = url.getFile();
-		ProbNet probNet = elviraParser.loadProbNet(file).getProbNet();
+		ProbNet probNet = elviraParser.loadProbNet(file);
 		// Test a canonical potential
 		assertNotNull(probNet); // Test NaN readed
 		Node nodeFPC = probNet.getNode("fv-pre-catar");
@@ -130,7 +130,7 @@ public class ElviraReaderCanonicModelsTest {
 	@Test public void testCataratas() throws Exception {
 		String testFile = "cataratas-escenarios-091123.elv";
 		URL url = this.getClass().getClassLoader().getResource(testFile);
-		ProbNet probNet = elviraParser.loadProbNet(url.getFile()).getProbNet();
+		ProbNet probNet = elviraParser.loadProbNet(url.getFile());
 		// Test a normal node potential
 		Node nodeDCF = probNet.getNode("av_sin_catar");
 		assertEquals(1, nodeDCF.getPotentials().size());

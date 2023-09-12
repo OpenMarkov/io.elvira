@@ -44,7 +44,7 @@ public class ElviraParserTest {
 	/** Create a ElviraScanner and opens a file for tests */ public void setUp() throws Exception {
 		URL url = this.getClass().getClassLoader().getResource(testFile);
 		elviraParser = new ElviraParser();
-		probNet = elviraParser.loadProbNet(url.getFile()).getProbNet();
+		probNet = elviraParser.loadProbNet(url.getFile());
 	}
 
 	// Unit tests
@@ -132,7 +132,7 @@ public class ElviraParserTest {
 		String testFile = "UnNodoTresEstados.elv";
 		URL url = this.getClass().getClassLoader().getResource(testFile);
 		elviraParser = new ElviraParser();
-		ProbNet unNodoTresEstados = elviraParser.loadProbNet(url.getFile()).getProbNet();
+		ProbNet unNodoTresEstados = elviraParser.loadProbNet(url.getFile());
 		Node uniqueNode = unNodoTresEstados.getNode("Tres_estados");
 		Variable uniqueVariable = uniqueNode.getVariable();
 		assertEquals(3, uniqueVariable.getNumStates());

@@ -34,7 +34,7 @@ public class SuperValueTest {
 	@Test public void test1() throws NodeNotFoundException {
 		try {
 			URL url = this.getClass().getClassLoader().getResource("IDE4-decide-test.elv");
-			probNet = new ElviraParser().loadProbNet(url.getFile()).getProbNet();
+			probNet = new ElviraParser().loadProbNet(url.getFile());
 		} catch (FileNotFoundException e) {
 			System.err.println(e.getMessage());
 			e.printStackTrace();
@@ -54,7 +54,7 @@ public class SuperValueTest {
 	@Test public void test2() {
 		try {
 			URL url = this.getClass().getClassLoader().getResource("IDU2-rodilla.elv");
-			probNet = new ElviraParser().loadProbNet(url.getFile()).getProbNet();
+			probNet = new ElviraParser().loadProbNet(url.getFile());
 		} catch (FileNotFoundException e) {
 			System.err.println(e.getMessage());
 			e.printStackTrace();
@@ -68,7 +68,7 @@ public class SuperValueTest {
 	@Test public void test3() {
 		try {
 			URL url = this.getClass().getClassLoader().getResource("IDU2-rodilla-ce.elv");
-			probNet = new ElviraParser().loadProbNet(url.getFile()).getProbNet();
+			probNet = new ElviraParser().loadProbNet(url.getFile());
 		} catch (FileNotFoundException e) {
 			System.err.println(e.getMessage());
 			e.printStackTrace();

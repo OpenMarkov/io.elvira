@@ -55,7 +55,7 @@ public class ElviraMiniIDTest {
 	@Before
 	/** Create a ElviraScanner and opens a file for tests */ public void setUp() throws Exception {
 		URL url = this.getClass().getClassLoader().getResource(testFile);
-		probNet = new ElviraParser().loadProbNet(url.getFile()).getProbNet();
+		probNet = new ElviraParser().loadProbNet(url.getFile());
 		nodeA = probNet.getNode("A");
 		nodeD1 = probNet.getNode("D1");
 		nodeD2 = probNet.getNode("D2");

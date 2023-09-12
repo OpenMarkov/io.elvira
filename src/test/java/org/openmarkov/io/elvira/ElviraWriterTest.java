@@ -156,7 +156,7 @@ public class ElviraWriterTest {
 		ProbNet readNetwork = null;
 		try {
 			readNetwork = new ElviraParser().
-					loadProbNet(smallTestFile).getProbNet();
+					loadProbNet(smallTestFile);
 		} catch (FileNotFoundException e) {
 			System.err.println(e.getMessage());
 			fail("Not exists file: " + smallTestFile);

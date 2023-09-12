@@ -28,7 +28,7 @@ public class ElviraReaderTest {
 
 	@Test public void testAlarm() throws ParserException {
 		URL url = this.getClass().getClassLoader().getResource("alarm.elv");
-		ProbNet probNet = elviraParser.loadProbNet(url.getFile()).getProbNet();
+		ProbNet probNet = elviraParser.loadProbNet(url.getFile());
 		Assert.assertNotNull(probNet);
 		Assert.assertEquals(37, probNet.getNumNodes());
 		Assert.assertEquals(46, probNet.getLinks().size());
@@ -36,7 +36,7 @@ public class ElviraReaderTest {
 
 	@Test public void testApples() throws ParserException {
 		URL url = this.getClass().getClassLoader().getResource("apples.elv");
-		ProbNet probNet = elviraParser.loadProbNet(url.getFile()).getProbNet();
+		ProbNet probNet = elviraParser.loadProbNet(url.getFile());
 		Assert.assertNotNull(probNet);
 		Assert.assertEquals(8, probNet.getNumNodes());
 		Assert.assertEquals(9, probNet.getLinks().size());
@@ -44,7 +44,7 @@ public class ElviraReaderTest {
 
 	@Test public void testAzar() throws ParserException {
 		URL url = this.getClass().getClassLoader().getResource("azar.elv");
-		ProbNet probNet = elviraParser.loadProbNet(url.getFile()).getProbNet();
+		ProbNet probNet = elviraParser.loadProbNet(url.getFile());
 		Assert.assertNotNull(probNet);
 		Assert.assertEquals(7, probNet.getNumNodes());
 		Assert.assertEquals(9, probNet.getLinks().size());
@@ -52,7 +52,7 @@ public class ElviraReaderTest {
 
 	@Test public void testBarley() throws ParserException {
 		URL url = this.getClass().getClassLoader().getResource("Barley.elv");
-		ProbNet probNet = elviraParser.loadProbNet(url.getFile()).getProbNet();
+		ProbNet probNet = elviraParser.loadProbNet(url.getFile());
 		Assert.assertNotNull(probNet);
 		Assert.assertEquals(48, probNet.getNumNodes());
 		Assert.assertEquals(84, probNet.getLinks().size());
@@ -60,7 +60,7 @@ public class ElviraReaderTest {
 
 	@Test public void testBoblo() throws ParserException {
 		URL url = this.getClass().getClassLoader().getResource("boblo.elv");
-		ProbNet probNet = elviraParser.loadProbNet(url.getFile()).getProbNet();
+		ProbNet probNet = elviraParser.loadProbNet(url.getFile());
 		Assert.assertNotNull(probNet);
 		Assert.assertEquals(23, probNet.getNumNodes());
 		Assert.assertEquals(24, probNet.getLinks().size());
@@ -68,7 +68,7 @@ public class ElviraReaderTest {
 
 	@Test public void testBoerlage92() throws ParserException {
 		URL url = this.getClass().getClassLoader().getResource("boerlage92.elv");
-		ProbNet probNet = elviraParser.loadProbNet(url.getFile()).getProbNet();
+		ProbNet probNet = elviraParser.loadProbNet(url.getFile());
 		Assert.assertNotNull(probNet);
 		Assert.assertEquals(23, probNet.getNumNodes());
 		Assert.assertEquals(36, probNet.getLinks().size());
@@ -76,7 +76,7 @@ public class ElviraReaderTest {
 
 	@Test public void testCancer() throws ParserException {
 		URL url = this.getClass().getClassLoader().getResource("cancer.elv");
-		ProbNet probNet = elviraParser.loadProbNet(url.getFile()).getProbNet();
+		ProbNet probNet = elviraParser.loadProbNet(url.getFile());
 		Assert.assertNotNull(probNet);
 		Assert.assertEquals(5, probNet.getNumNodes());
 		Assert.assertEquals(5, probNet.getLinks().size());
@@ -84,7 +84,7 @@ public class ElviraReaderTest {
 
 	@Test public void testCarStarts() throws ParserException {
 		URL url = this.getClass().getClassLoader().getResource("car-starts.elv");
-		ProbNet probNet = elviraParser.loadProbNet(url.getFile()).getProbNet();
+		ProbNet probNet = elviraParser.loadProbNet(url.getFile());
 		Assert.assertNotNull(probNet);
 		Assert.assertEquals(18, probNet.getNumNodes());
 		Assert.assertEquals(17, probNet.getLinks().size());
@@ -92,7 +92,7 @@ public class ElviraReaderTest {
 
 	@Test public void testDiabetes() throws ParserException {
 		URL url = this.getClass().getClassLoader().getResource("Diabetes.elv");
-		ProbNet probNet = elviraParser.loadProbNet(url.getFile()).getProbNet();
+		ProbNet probNet = elviraParser.loadProbNet(url.getFile());
 		Assert.assertNotNull(probNet);
 		Assert.assertEquals(413, probNet.getNumNodes());
 		Assert.assertEquals(602, probNet.getLinks().size());
@@ -100,7 +100,7 @@ public class ElviraReaderTest {
 
 	@Test public void testDogProblem() throws ParserException {
 		URL url = this.getClass().getClassLoader().getResource("dog-problem.elv");
-		ProbNet probNet = elviraParser.loadProbNet(url.getFile()).getProbNet();
+		ProbNet probNet = elviraParser.loadProbNet(url.getFile());
 		Assert.assertNotNull(probNet);
 		Assert.assertEquals(5, probNet.getNumNodes());
 		Assert.assertEquals(4, probNet.getLinks().size());
@@ -108,7 +108,7 @@ public class ElviraReaderTest {
 
 	@Test public void testElimbel2() throws ParserException {
 		URL url = this.getClass().getClassLoader().getResource("elimbel2.elv");
-		ProbNet probNet = elviraParser.loadProbNet(url.getFile()).getProbNet();
+		ProbNet probNet = elviraParser.loadProbNet(url.getFile());
 		Assert.assertNotNull(probNet);
 		Assert.assertEquals(10, probNet.getNumNodes());
 		Assert.assertEquals(10, probNet.getLinks().size());
@@ -116,7 +116,7 @@ public class ElviraReaderTest {
 
 	@Test public void testHailfinder() throws ParserException {
 		URL url = this.getClass().getClassLoader().getResource("hailfinder.elv");
-		ProbNet probNet = elviraParser.loadProbNet(url.getFile()).getProbNet();
+		ProbNet probNet = elviraParser.loadProbNet(url.getFile());
 		Assert.assertNotNull(probNet);
 		Assert.assertEquals(56, probNet.getNumNodes());
 		Assert.assertEquals(66, probNet.getLinks().size());
@@ -124,7 +124,7 @@ public class ElviraReaderTest {
 
 	@Test public void testHeadache() throws ParserException {
 		URL url = this.getClass().getClassLoader().getResource("headache.elv");
-		ProbNet probNet = elviraParser.loadProbNet(url.getFile()).getProbNet();
+		ProbNet probNet = elviraParser.loadProbNet(url.getFile());
 		Assert.assertNotNull(probNet);
 		Assert.assertEquals(12, probNet.getNumNodes());
 		Assert.assertEquals(11, probNet.getLinks().size());
@@ -132,7 +132,7 @@ public class ElviraReaderTest {
 
 	@Test public void testInfUrinarias() throws ParserException {
 		URL url = this.getClass().getClassLoader().getResource("inf-unirarias.elv");
-		ProbNet probNet = elviraParser.loadProbNet(url.getFile()).getProbNet();
+		ProbNet probNet = elviraParser.loadProbNet(url.getFile());
 		Assert.assertNotNull(probNet);
 		Assert.assertEquals(12, probNet.getNumNodes());
 		Assert.assertEquals(20, probNet.getLinks().size());
@@ -140,7 +140,7 @@ public class ElviraReaderTest {
 
 	@Test public void testInsurance() throws ParserException {
 		URL url = this.getClass().getClassLoader().getResource("insurance.elv");
-		ProbNet probNet = elviraParser.loadProbNet(url.getFile()).getProbNet();
+		ProbNet probNet = elviraParser.loadProbNet(url.getFile());
 		Assert.assertNotNull(probNet);
 		Assert.assertEquals(27, probNet.getNumNodes());
 		Assert.assertEquals(52, probNet.getLinks().size());
@@ -148,7 +148,7 @@ public class ElviraReaderTest {
 
 	@Test public void testJavier1() throws ParserException {
 		URL url = this.getClass().getClassLoader().getResource("javier1.elv");
-		ProbNet probNet = elviraParser.loadProbNet(url.getFile()).getProbNet();
+		ProbNet probNet = elviraParser.loadProbNet(url.getFile());
 		Assert.assertNotNull(probNet);
 		Assert.assertEquals(8, probNet.getNumNodes());
 		Assert.assertEquals(9, probNet.getLinks().size());
@@ -156,7 +156,7 @@ public class ElviraReaderTest {
 
 	@Test public void testJensenDI() throws ParserException {
 		URL url = this.getClass().getClassLoader().getResource("jensendi.elv");
-		ProbNet probNet = elviraParser.loadProbNet(url.getFile()).getProbNet();
+		ProbNet probNet = elviraParser.loadProbNet(url.getFile());
 		Assert.assertNotNull(probNet);
 		Assert.assertEquals(8, probNet.getNumNodes());
 		Assert.assertEquals(10, probNet.getLinks().size());
@@ -164,7 +164,7 @@ public class ElviraReaderTest {
 
 	@Test public void testLink() throws ParserException {
 		URL url = this.getClass().getClassLoader().getResource("Link.elv");
-		ProbNet probNet = elviraParser.loadProbNet(url.getFile()).getProbNet();
+		ProbNet probNet = elviraParser.loadProbNet(url.getFile());
 		Assert.assertNotNull(probNet);
 		Assert.assertEquals(724, probNet.getNumNodes());
 		Assert.assertEquals(1125, probNet.getLinks().size());
@@ -172,7 +172,7 @@ public class ElviraReaderTest {
 
 	@Test public void testMediastinoBasico3() throws ParserException {
 		URL url = this.getClass().getClassLoader().getResource("mediastino-basico-3.elv");
-		ProbNet probNet = elviraParser.loadProbNet(url.getFile()).getProbNet();
+		ProbNet probNet = elviraParser.loadProbNet(url.getFile());
 		Assert.assertNotNull(probNet);
 		Assert.assertEquals(15, probNet.getNumNodes());
 		Assert.assertEquals(28, probNet.getLinks().size());
@@ -180,7 +180,7 @@ public class ElviraReaderTest {
 
 	@Test public void testMildew() throws ParserException {
 		URL url = this.getClass().getClassLoader().getResource("Mildew.elv");
-		ProbNet probNet = elviraParser.loadProbNet(url.getFile()).getProbNet();
+		ProbNet probNet = elviraParser.loadProbNet(url.getFile());
 		Assert.assertNotNull(probNet);
 		Assert.assertEquals(35, probNet.getNumNodes());
 		Assert.assertEquals(46, probNet.getLinks().size());
@@ -188,7 +188,7 @@ public class ElviraReaderTest {
 
 	@Test public void testOil() throws ParserException {
 		URL url = this.getClass().getClassLoader().getResource("oil.elv");
-		ProbNet probNet = elviraParser.loadProbNet(url.getFile()).getProbNet();
+		ProbNet probNet = elviraParser.loadProbNet(url.getFile());
 		Assert.assertNotNull(probNet);
 		Assert.assertEquals(6, probNet.getNumNodes());
 		Assert.assertEquals(6, probNet.getLinks().size());
@@ -196,7 +196,7 @@ public class ElviraReaderTest {
 
 	@Test public void testPigs() throws ParserException {
 		URL url = this.getClass().getClassLoader().getResource("Pigs.elv");
-		ProbNet probNet = elviraParser.loadProbNet(url.getFile()).getProbNet();
+		ProbNet probNet = elviraParser.loadProbNet(url.getFile());
 		Assert.assertNotNull(probNet);
 		Assert.assertEquals(441, probNet.getNumNodes());
 		Assert.assertEquals(592, probNet.getLinks().size());
@@ -204,7 +204,7 @@ public class ElviraReaderTest {
 
 	@Test public void testProstanetE() throws ParserException {
 		URL url = this.getClass().getClassLoader().getResource("prostanetE.elv");
-		ProbNet probNet = elviraParser.loadProbNet(url.getFile()).getProbNet();
+		ProbNet probNet = elviraParser.loadProbNet(url.getFile());
 		Assert.assertNotNull(probNet);
 		Assert.assertEquals(47, probNet.getNumNodes());
 		Assert.assertEquals(81, probNet.getLinks().size());

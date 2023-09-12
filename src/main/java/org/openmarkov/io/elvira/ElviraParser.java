@@ -163,11 +163,16 @@ import org.openmarkov.core.model.network.type.InfluenceDiagramType;
 		return auxVariables;
 	}
 
+	@Override
+	public ProbNetInfo loadProbNetInfo(String netName, InputStream file) throws ParserException {
+		return null;
+	}
+
 	/** Reads the probNet type, creates the right compound constraint and
 	 *  associate that constraint to <code>probNet</code> 
 	 * @throws ParserException */
 
-	public ProbNetInfo loadProbNet(String fileName) throws ParserException {
+	public ProbNetInfo loadProbNetInfo(String fileName) throws ParserException {
 		this.fileName = fileName;
 		try {
 			scanner.initializeScanner(fileName);
@@ -204,23 +209,16 @@ import org.openmarkov.core.model.network.type.InfluenceDiagramType;
 		return new ProbNetInfo(probNet, null);
 	}
 
-	@Override
-	/**
-	 * When file.length == 0 returns an object ProbNetInfo with the network stored in netName, otherwise returns null
-	 * Called by org.openmarkov.gui.dialog.io.NetsIO.openNetworkFile(String)
-	 * See also {@link org.openmarkov.gui.dialog.io.NetsIO#openNetworkFile(String)}.
-	 *
-	 */ public ProbNetInfo loadProbNetInfo(String netName, InputStream... file) throws ParserException {
 
-		if (file.length == 0) {
-			return loadProbNet(netName);
-		}
 
-		return null;
+
+	@Override public ProbNet loadProbNet(String netName, InputStream file) throws ParserException {
+		return loadProbNetInfo(netName, file).getProbNet();
 	}
 
-	@Override public ProbNet loadProbNet(String netName, InputStream... file) throws ParserException {
-		return loadProbNetInfo(netName, file).getProbNet();
+	@Override
+	public ProbNet loadProbNet(String netName) throws ParserException {
+		return loadProbNetInfo(netName).getProbNet();
 	}
 
 	/**

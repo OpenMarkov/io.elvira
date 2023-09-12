@@ -25,7 +25,7 @@ public class ElviraNameAndTitleTest {
 	@Before
 	/** Create a ElviraScanner and opens a file for tests */ public void setUp() throws Exception {
 		URL url = this.getClass().getClassLoader().getResource(testFile);
-		probNet = new ElviraParser().loadProbNet(url.getFile()).getProbNet();
+		probNet = new ElviraParser().loadProbNet(url.getFile());
 	}
 
 	@Test public void testTitleAndName() throws NodeNotFoundException {
