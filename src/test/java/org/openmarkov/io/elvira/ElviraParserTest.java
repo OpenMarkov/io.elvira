@@ -7,15 +7,18 @@
 
 package org.openmarkov.io.elvira;
 
-import static org.junit.Assert.assertEquals;
-import static org.junit.Assert.assertNotNull;
-import static org.junit.Assert.assertTrue;
+import org.junit.jupiter.api.Assertions;
+import org.junit.jupiter.api.BeforeAll;
+import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.BeforeAll;
+
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertNotNull;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import java.net.URL;
 import java.util.List;
 
-import org.junit.Before;
-import org.junit.Test;
 import org.openmarkov.core.exception.ConstraintViolationException;
 import org.openmarkov.core.model.network.Node;
 import org.openmarkov.core.model.network.ProbNet;
@@ -40,7 +43,7 @@ public class ElviraParserTest {
 	private ProbNet probNet;
 	private ElviraParser elviraParser;
 
-	@Before
+	@BeforeAll
 	/** Create a ElviraScanner and opens a file for tests */ public void setUp() throws Exception {
 		URL url = this.getClass().getClassLoader().getResource(testFile);
 		elviraParser = new ElviraParser();

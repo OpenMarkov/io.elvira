@@ -7,16 +7,19 @@
 
 package org.openmarkov.io.elvira;
 
-import static org.junit.Assert.assertEquals;
-import static org.junit.Assert.assertNotNull;
+import org.junit.jupiter.api.Assertions;
+import org.junit.jupiter.api.BeforeAll;
+import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.BeforeAll;
+
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertNotNull;
 
 import java.io.FileNotFoundException;
 import java.io.IOException;
 import java.net.URL;
 import java.util.List;
 
-import org.junit.Before;
-import org.junit.Test;
 import org.openmarkov.core.exception.ConstraintViolationException;
 import org.openmarkov.core.exception.ParserException;
 import org.openmarkov.core.exception.NodeNotFoundException;
@@ -55,7 +58,7 @@ public class ElviraReaderCanonicModelsTest {
 			"deslu_post", "fv_global_post", "fv_global_pre", "catarata_contral",
 			"deslu_global_pre", "deslu_global_post"}; */
 
-	@Before public void setUp() throws Exception {
+	@BeforeAll public void setUp() throws Exception {
 		elviraParser = new ElviraParser();
 	}
 

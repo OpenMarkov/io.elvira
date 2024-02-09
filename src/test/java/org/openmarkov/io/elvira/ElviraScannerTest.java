@@ -7,13 +7,20 @@
 
 package org.openmarkov.io.elvira;
 
-import static org.junit.Assert.*;
+import org.junit.jupiter.api.Assertions;
+import org.junit.jupiter.api.BeforeAll;
+import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.BeforeAll;
+
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertNotNull;
+import static org.junit.jupiter.api.Assertions.assertTrue;
+import static org.junit.jupiter.api.Assertions.fail;
 
 import java.io.FileNotFoundException;
 import java.net.URL;
 
-import org.junit.Before;
-import org.junit.Test;
 
 /**
  * @author marias
@@ -28,7 +35,7 @@ public class ElviraScannerTest {
 	private ElviraScanner elviraScanner;
 	private ElviraToken token;
 
-	@Before
+	@BeforeAll
 	/** Create a ElviraScanner and opens a file for tests */ public void setUp() throws Exception {
 		try {
 			elviraScanner = ElviraScanner.getUniqueInstance();

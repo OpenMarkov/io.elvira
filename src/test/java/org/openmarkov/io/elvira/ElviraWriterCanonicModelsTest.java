@@ -7,15 +7,16 @@
 
 package org.openmarkov.io.elvira;
 
-import static org.junit.Assert.fail;
+import static org.junit.jupiter.api.Assertions.fail;
 
 import java.io.File;
 import java.io.FileNotFoundException;
 import java.net.URL;
 import java.util.ArrayList;
 
-import org.junit.Before;
-import org.junit.Test;
+import org.junit.jupiter.api.Assertions;
+import org.junit.jupiter.api.BeforeAll;
+import org.junit.jupiter.api.Test;
 import org.openmarkov.core.exception.NodeNotFoundException;
 import org.openmarkov.core.exception.ParserException;
 import org.openmarkov.core.exception.WriterException;
@@ -33,7 +34,7 @@ public class ElviraWriterCanonicModelsTest {
 	private ProbNet miniICI;
 
 	// Methods
-	@Before
+	@BeforeAll
 	/** Creates a small ProbNet */ public void setUp() {
 		//probNet small					
 		//Variables

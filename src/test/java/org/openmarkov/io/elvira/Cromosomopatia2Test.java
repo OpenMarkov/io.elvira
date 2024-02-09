@@ -10,16 +10,18 @@
  */
 package org.openmarkov.io.elvira;
 
-import static org.junit.Assert.assertEquals;
-import static org.junit.Assert.assertNotNull;
-import static org.junit.Assert.assertTrue;
+import org.junit.jupiter.api.Assertions;
+import org.junit.jupiter.api.BeforeAll;
+import org.junit.jupiter.api.Test;
+
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertNotNull;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import java.io.FileNotFoundException;
 import java.net.URL;
 import java.util.List;
 
-import org.junit.Before;
-import org.junit.Test;
 import org.openmarkov.core.exception.ParserException;
 import org.openmarkov.core.exception.NodeNotFoundException;
 import org.openmarkov.core.model.network.ProbNet;
@@ -37,7 +39,7 @@ public class Cromosomopatia2Test {
 	private final double epsilon = 1E-9;
 	private ProbNet probNet;
 
-	@Before
+	@BeforeAll
 	/** Create a ElviraScanner and opens a file for tests */ public void setUp() {
 		try {
 			URL url = this.getClass().getClassLoader().getResource("RedCromosomopatia2.elv");
