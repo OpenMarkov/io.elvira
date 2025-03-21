@@ -7,9 +7,7 @@
 
 package org.openmarkov.io.elvira;
 
-import org.junit.jupiter.api.Assertions;
-import org.junit.jupiter.api.BeforeAll;
-import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.*;
 import org.junit.jupiter.api.BeforeAll;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
@@ -31,6 +29,7 @@ import org.openmarkov.core.model.network.potential.TablePotential;
  * @version 1.1 carmenyago changed the number for finding the TablePotential of U3 from 0 to 1 due to getPotentials put first the potential of the children
  * After reading an influence diagram with super value nodes coded in Elvira format, test general information, links and TablePotential
  */
+@TestInstance(TestInstance.Lifecycle.PER_METHOD)
 public class ElviraParserSVTest {
 
 	// Attributes
@@ -39,7 +38,7 @@ public class ElviraParserSVTest {
 	private double maxError = 1E-5;
 	private ProbNet probNet;
 
-	@BeforeAll
+	@BeforeEach
 	/** Create a ElviraScanner and opens a file for tests */ public void setUp() throws Exception {
 		URL url = this.getClass().getClassLoader().getResource(testFile);
 		probNet = new ElviraParser().loadProbNet(url.getFile());

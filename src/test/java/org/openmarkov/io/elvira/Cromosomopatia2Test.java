@@ -10,9 +10,7 @@
  */
 package org.openmarkov.io.elvira;
 
-import org.junit.jupiter.api.Assertions;
-import org.junit.jupiter.api.BeforeAll;
-import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.*;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
@@ -34,12 +32,13 @@ import org.openmarkov.core.model.network.potential.TablePotential;
 /**
  * @author marias
  */
+@TestInstance(TestInstance.Lifecycle.PER_METHOD)
 public class Cromosomopatia2Test {
 
 	private final double epsilon = 1E-9;
 	private ProbNet probNet;
 
-	@BeforeAll
+	@BeforeEach
 	/** Create a ElviraScanner and opens a file for tests */ public void setUp() {
 		try {
 			URL url = this.getClass().getClassLoader().getResource("RedCromosomopatia2.elv");

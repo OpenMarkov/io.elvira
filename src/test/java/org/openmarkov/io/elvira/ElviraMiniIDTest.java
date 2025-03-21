@@ -7,9 +7,7 @@
 
 package org.openmarkov.io.elvira;
 
-import org.junit.jupiter.api.Assertions;
-import org.junit.jupiter.api.BeforeAll;
-import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.*;
 import org.junit.jupiter.api.BeforeAll;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
@@ -32,6 +30,7 @@ import org.openmarkov.core.model.network.potential.TablePotential;
  * After reading an influence diagram coded in Elvira format,
  * tests the allocation and type of Decision and Utility variables and the allocation of variables in utility potential
  */
+@TestInstance(TestInstance.Lifecycle.PER_METHOD)
 public class ElviraMiniIDTest {
 
 	// Attributes
@@ -55,7 +54,7 @@ public class ElviraMiniIDTest {
 
 	private List<Potential> utilityPotentials;
 
-	@BeforeAll
+	@BeforeEach
 	/** Create a ElviraScanner and opens a file for tests */ public void setUp() throws Exception {
 		URL url = this.getClass().getClassLoader().getResource(testFile);
 		probNet = new ElviraParser().loadProbNet(url.getFile());

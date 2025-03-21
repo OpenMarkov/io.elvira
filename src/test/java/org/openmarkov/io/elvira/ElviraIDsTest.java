@@ -10,11 +10,11 @@ package org.openmarkov.io.elvira;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
 
 import java.net.URL;
-import org.junit.jupiter.api.Assertions;
-import org.junit.jupiter.api.BeforeAll;
-import org.junit.jupiter.api.Test;
+
+import org.junit.jupiter.api.*;
 import org.openmarkov.core.model.network.ProbNet;
 
+@TestInstance(TestInstance.Lifecycle.PER_METHOD)
 public class ElviraIDsTest {
 
 	// Attributes
@@ -22,7 +22,7 @@ public class ElviraIDsTest {
 
 	private ProbNet probNet;
 
-	@BeforeAll
+	@BeforeEach
 	/** Create a ElviraScanner and opens a file for tests */ public void setUp() throws Exception {
 		URL url = this.getClass().getClassLoader().getResource(testFile);
 		System.out.println(testFile);

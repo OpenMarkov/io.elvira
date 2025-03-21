@@ -14,9 +14,7 @@ import java.io.FileNotFoundException;
 import java.net.URL;
 import java.util.ArrayList;
 
-import org.junit.jupiter.api.Assertions;
-import org.junit.jupiter.api.BeforeAll;
-import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.*;
 import org.openmarkov.core.exception.NodeNotFoundException;
 import org.openmarkov.core.exception.ParserException;
 import org.openmarkov.core.exception.WriterException;
@@ -28,13 +26,14 @@ import org.openmarkov.core.model.network.potential.PotentialRole;
 import org.openmarkov.core.model.network.potential.TablePotential;
 import org.openmarkov.core.model.network.potential.canonical.MaxPotential;
 
+@TestInstance(TestInstance.Lifecycle.PER_METHOD)
 public class ElviraWriterCanonicModelsTest {
 
 	// Attributes
 	private ProbNet miniICI;
 
 	// Methods
-	@BeforeAll
+	@BeforeEach
 	/** Creates a small ProbNet */ public void setUp() {
 		//probNet small					
 		//Variables

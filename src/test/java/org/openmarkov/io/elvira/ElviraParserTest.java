@@ -7,9 +7,7 @@
 
 package org.openmarkov.io.elvira;
 
-import org.junit.jupiter.api.Assertions;
-import org.junit.jupiter.api.BeforeAll;
-import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.*;
 import org.junit.jupiter.api.BeforeAll;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
@@ -34,6 +32,7 @@ import org.openmarkov.core.model.network.type.BayesianNetworkType;
  * After reading a Bayesian network coded in Elvira format, tests the allocation of the general info, the nodes, links and potentials in the ProbNet
  * Test two networks, the first with binary variables and the second with a variable with three states
  */
+@TestInstance(TestInstance.Lifecycle.PER_METHOD)
 public class ElviraParserTest {
 
 	// Attributes
@@ -43,7 +42,7 @@ public class ElviraParserTest {
 	private ProbNet probNet;
 	private ElviraParser elviraParser;
 
-	@BeforeAll
+	@BeforeEach
 	/** Create a ElviraScanner and opens a file for tests */ public void setUp() throws Exception {
 		URL url = this.getClass().getClassLoader().getResource(testFile);
 		elviraParser = new ElviraParser();

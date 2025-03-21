@@ -7,9 +7,7 @@
 
 package org.openmarkov.io.elvira;
 
-import org.junit.jupiter.api.Assertions;
-import org.junit.jupiter.api.BeforeAll;
-import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.*;
 import org.junit.jupiter.api.BeforeAll;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
@@ -35,6 +33,7 @@ import org.openmarkov.core.model.network.potential.canonical.ICIPotential;
  * @author marias
  * @vesion 1.0
  */
+@TestInstance(TestInstance.Lifecycle.PER_METHOD)
 public class ElviraReaderCanonicModelsTest {
 
 	// Constants
@@ -58,7 +57,7 @@ public class ElviraReaderCanonicModelsTest {
 			"deslu_post", "fv_global_post", "fv_global_pre", "catarata_contral",
 			"deslu_global_pre", "deslu_global_post"}; */
 
-	@BeforeAll public void setUp() throws Exception {
+	@BeforeEach public void setUp() throws Exception {
 		elviraParser = new ElviraParser();
 	}
 

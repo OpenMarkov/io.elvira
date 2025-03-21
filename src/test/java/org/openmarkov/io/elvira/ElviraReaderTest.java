@@ -10,17 +10,16 @@ package org.openmarkov.io.elvira;
 import java.io.FileNotFoundException;
 import java.net.URL;
 
-import org.junit.jupiter.api.Assertions;
-import org.junit.jupiter.api.BeforeAll;
-import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.*;
 import org.openmarkov.core.exception.ParserException;
 import org.openmarkov.core.model.network.ProbNet;
 
+@TestInstance(TestInstance.Lifecycle.PER_METHOD)
 public class ElviraReaderTest {
 
 	private ElviraParser elviraParser;
 
-	@BeforeAll
+	@BeforeEach
 	/** Creates a small ProbNet */ public void setUp() throws FileNotFoundException {
 		elviraParser = new ElviraParser();
 	}

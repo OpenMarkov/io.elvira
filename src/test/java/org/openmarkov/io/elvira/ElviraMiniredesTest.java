@@ -7,9 +7,7 @@
 
 package org.openmarkov.io.elvira;
 
-import org.junit.jupiter.api.Assertions;
-import org.junit.jupiter.api.BeforeAll;
-import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.*;
 import org.junit.jupiter.api.BeforeAll;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
@@ -29,6 +27,7 @@ import org.openmarkov.core.model.network.potential.TablePotential;
  * @author marias
  * @vesion 1.0
  */
+@TestInstance(TestInstance.Lifecycle.PER_METHOD)
 public class ElviraMiniredesTest {
 
 	// Attributes
@@ -55,7 +54,7 @@ public class ElviraMiniredesTest {
 
 	private List<Potential> potentialsWithC;
 
-	@BeforeAll
+	@BeforeEach
 	/** Create a ElviraScanner and opens a file for tests */ public void setUp() throws Exception {
 		URL url = this.getClass().getClassLoader().getResource(testFile);
 		probNet = new ElviraParser().loadProbNet(url.getFile());

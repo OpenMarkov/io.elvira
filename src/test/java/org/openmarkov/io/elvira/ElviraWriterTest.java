@@ -15,9 +15,7 @@ import java.io.IOException;
 import java.net.URL;
 import java.util.ArrayList;
 
-import org.junit.jupiter.api.Assertions;
-import org.junit.jupiter.api.BeforeAll;
-import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.*;
 
 import org.openmarkov.core.exception.NodeNotFoundException;
 import org.openmarkov.core.exception.ParserException;
@@ -35,6 +33,7 @@ import org.openmarkov.core.model.network.potential.TablePotential;
  * @author marias
  * @vesion 1.0
  */
+@TestInstance(TestInstance.Lifecycle.PER_METHOD)
 public class ElviraWriterTest {
 
 	// Attributes
@@ -46,7 +45,7 @@ public class ElviraWriterTest {
 	private String rootPath = "";
 
 	// Methods
-	@BeforeAll
+	@BeforeEach
 	/** Creates a small ProbNet */ public void setUp() throws IOException {
 		//probNet small					
 		//Variables
@@ -148,6 +147,7 @@ public class ElviraWriterTest {
 		smallTestFile = rootPath + smallTestFile;
 	}
 
+	@Disabled("Temporarily disabled as it uses tests classes from openmarkov.core (ProbNetTest)")
 	@Test public void testBNTwoNodes() {
 		try {
 			new ElviraWriter().writeProbNet(smallTestFile, small);

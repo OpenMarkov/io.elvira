@@ -7,9 +7,7 @@
 
 package org.openmarkov.io.elvira;
 
-import org.junit.jupiter.api.Assertions;
-import org.junit.jupiter.api.BeforeAll;
-import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.*;
 import org.junit.jupiter.api.BeforeAll;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
@@ -26,6 +24,7 @@ import java.net.URL;
  * @author marias
  * @vesion 1.0
  */
+@TestInstance(TestInstance.Lifecycle.PER_METHOD)
 public class ElviraScannerTest {
 
 	// Attributes
@@ -35,7 +34,7 @@ public class ElviraScannerTest {
 	private ElviraScanner elviraScanner;
 	private ElviraToken token;
 
-	@BeforeAll
+	@BeforeEach
 	/** Create a ElviraScanner and opens a file for tests */ public void setUp() throws Exception {
 		try {
 			elviraScanner = ElviraScanner.getUniqueInstance();

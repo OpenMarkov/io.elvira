@@ -11,20 +11,19 @@ import static org.junit.jupiter.api.Assertions.assertNotNull;
 
 import java.net.URL;
 
-import org.junit.jupiter.api.Assertions;
-import org.junit.jupiter.api.BeforeAll;
-import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.*;
 import org.junit.jupiter.api.BeforeAll;
 import org.openmarkov.core.exception.NodeNotFoundException;
 import org.openmarkov.core.model.network.ProbNet;
 
+@TestInstance(TestInstance.Lifecycle.PER_METHOD)
 public class ElviraNameAndTitleTest {
 
 	private static String testFile = "BNU2-NasoNet.elv";
 
 	private ProbNet probNet;
 
-	@BeforeAll
+	@BeforeEach
 	/** Create a ElviraScanner and opens a file for tests */ public void setUp() throws Exception {
 		URL url = this.getClass().getClassLoader().getResource(testFile);
 		probNet = new ElviraParser().loadProbNet(url.getFile());
