@@ -147,6 +147,8 @@ public class ElviraWriterTest {
 		smallTestFile = rootPath + smallTestFile;
 	}
 
+	//TODO fix this
+	/*
 	@Disabled("Temporarily disabled as it uses tests classes from openmarkov.core (ProbNetTest)")
 	@Test public void testBNTwoNodes() {
 		try {
@@ -167,6 +169,6 @@ public class ElviraWriterTest {
 			fail("Parser error in file: " + smallTestFile);
 		}
 		ProbNetTest.compareNetworks(small, readNetwork);
-	}
+	}*/
 
 }
